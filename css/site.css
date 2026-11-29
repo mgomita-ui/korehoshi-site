@@ -715,3 +715,56 @@ footer p{margin:4px 0}
 .plan tbody th{width:118px;color:#0B2A5B;background:#F6F8FC;white-space:nowrap}
 .plan .free{font-size:22px;color:#06a54a}
 @media (max-width:600px){.plan table{font-size:13px}.plan th,.plan td{padding:9px 8px}.plan tbody th{width:64px;white-space:normal}}
+
+/* 2026-11-29 7章に整理：できること・始め方のボタン・もっと知る */
+.can{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:980px;margin:36px auto 0}
+.cn{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.cn-n{display:block;font-family:var(--mincho);font-size:22px;color:#C2922F;line-height:1}
+.cn b{display:block;margin-top:8px;font-size:18px;color:#0B2A5B}
+.cn p{margin:6px 0 0;font-size:15px;line-height:1.75;color:#2b3445}
+.cn-sw{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cn-sw li{font-size:14px;background:#F6F8FC;border-radius:8px;padding:6px 10px}
+.cn-sw i{font-style:normal;font-weight:900;color:#0B2A5B;margin-right:6px}
+.cn-am{margin-top:10px;background:#F6F8FC;border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.8}
+.cn-am span{display:inline-block;min-width:52px;font-weight:700;color:#0B2A5B}
+.start-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;margin:28px 0 0}
+.more-links{margin:36px auto 0;max-width:640px;display:flex;flex-direction:column;gap:2px;text-align:left}
+.more-links span{font-size:13px;font-weight:700;letter-spacing:.1em;color:#7A5510;margin-bottom:6px}
+.more-links a{display:block;padding:10px 4px;border-top:1px solid var(--line);color:#0B2A5B;text-decoration:none;font-weight:700}
+.more-links a:after{content:" →";color:#C2922F}
+@media (max-width:760px){.can{grid-template-columns:1fr}.start-cta .btn{width:100%;text-align:center}}
+.last .more-links span{color:#E8C877}
+.last .more-links a{color:#fff;border-top-color:rgba(255,255,255,.2)}
+.kitbox{max-width:900px;margin:24px auto 0;background:#F6F8FC;border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.kitbox b{color:#0B2A5B;font-size:17px}
+.kitbox ul{margin:8px 0 0;padding-left:1.2em;line-height:1.85;font-size:15px}
+.kitbox p{margin:8px 0 0;font-size:14px;color:#5F6875}
+
+/* 2026-11-29 有料版が劣化して見えないように：会社で使う版の列を強調、2つの箱を並べる */
+.plan.two thead th.rec{background:linear-gradient(90deg,#9a6d1c,#C2922F);position:relative}
+.recb{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;background:#fff;color:#7A5510;border-radius:99px;padding:1px 8px;vertical-align:middle}
+.plan.two td.rec{background:#FBF7EC}
+.plan.two td.rec b{color:#5c3f0c}
+.plan.two td:not(.rec) b{font-size:inherit;color:inherit}
+.kitpair{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin:24px auto 0}
+.kitpair .kitbox{margin:0;display:flex;flex-direction:column}
+.kitpair .kitbox .btn{margin-top:auto;align-self:flex-start;padding:12px 22px;font-size:15px}
+.kitpair .kitbox p{margin-bottom:14px}
+.kitbox.rec{background:#FBF7EC;border:2px solid #C2922F}
+.kitbox.rec b{color:#5c3f0c}
+@media (max-width:760px){.kitpair{grid-template-columns:1fr}.kitpair .kitbox .btn{align-self:stretch;text-align:center}}
+
+/* 2026-11-29 始め方：料金カード2枚だけに（AIっぽい表と箱をやめる） */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px;margin:36px auto 0;align-items:stretch}
+.pl{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 28px 26px;display:flex;flex-direction:column}
+.pl.rec{border:2px solid #0B2A5B;box-shadow:0 18px 40px rgba(11,42,91,.12)}
+.pl h3{margin:0;font-size:18px;color:#0B2A5B;font-family:"Noto Sans JP",sans-serif}
+.pl-price{margin:10px 0 0;font-size:34px;font-weight:900;color:#0B2A5B;line-height:1.2}
+.pl-price span{display:block;font-size:14px;font-weight:500;color:#5F6875;margin-top:4px}
+.pl-who{margin:10px 0 0;font-size:15px;color:#2b3445}
+.pl ul{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+.pl li{position:relative;padding-left:24px;font-size:15px;line-height:1.6}
+.pl li:before{content:"";position:absolute;left:4px;top:7px;width:10px;height:6px;border-left:2px solid #0B2A5B;border-bottom:2px solid #0B2A5B;transform:rotate(-45deg)}
+.pl-note{margin:16px 0 18px;font-size:13px;color:#5F6875;line-height:1.7}
+.pl .btn{margin-top:auto;text-align:center}
+@media (max-width:760px){.plans{grid-template-columns:1fr}}

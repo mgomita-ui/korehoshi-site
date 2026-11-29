@@ -706,3 +706,12 @@ footer p{margin:4px 0}
   .gr-row{grid-template-columns:1fr}
   .gr-ar{transform:rotate(90deg)}
 }
+
+/* 2026-11-29 始め方：無料・有料・自己責任の比較表 */
+.plan{max-width:900px;margin:32px auto 0;overflow-x:auto}
+.plan table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.plan th,.plan td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.65}
+.plan thead th{border-top:0;background:#0B2A5B;color:#fff;font-size:16px}
+.plan tbody th{width:118px;color:#0B2A5B;background:#F6F8FC;white-space:nowrap}
+.plan .free{font-size:22px;color:#06a54a}
+@media (max-width:600px){.plan table{font-size:13px}.plan th,.plan td{padding:9px 8px}.plan tbody th{width:64px;white-space:normal}}

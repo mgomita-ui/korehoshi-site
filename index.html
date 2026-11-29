@@ -9,7 +9,7 @@
 <meta property="og:description" content="仕事を通して、あなたの専属AIが育つ。送るのは、いつもあなた。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261129n">
+<link rel="stylesheet" href="css/site.css?v=20261129p">
 </head>
 <body>
 
@@ -50,128 +50,78 @@
     <a class="btn" href="demo/taiken.html">登録なしで体験する</a>
     <a class="sc-link" href="#start">始め方と料金を見る ↓</a>
     <span class="sc-try">30分・本物の受信箱を、架空のデータで試せます</span>
+    <a class="sc-manga" href="https://oreleve-manga.m-gomita.workers.dev/"><span class="im" style="background-image:url(img/manga-b/ore.jpg)"></span><span class="tx"><small>まず漫画で見る</small><b>『全部、俺がやります。』</b><em>連絡に追われる主人公が、スタコレで専属AIを育てる読み切り →</em></span></a>
   </div>
 </div></section>
 
-<!-- 1-2. 漫画の帯 -->
-<section class="mband"><div class="w">
-  <a class="mb-wrap" href="https://oreleve-manga.m-gomita.workers.dev/">
-    <div class="mb-tx">
-      <small>漫画で読む・全50ページ</small>
-      <b>全部、俺がやります。</b>
-      <p>連絡に追われるフリーランスの佐倉湊が、スタコレで自分専用のAIを育てていく読み切り。どう使うのかが、漫画でつかめます。</p>
-      <span class="mb-btn">漫画を読む →</span>
-    </div>
-    <div class="mb-pages">
-      <img src="img/ore/p01.webp" alt="連絡に追われる主人公" loading="lazy">
-      <img src="img/ore/p09.webp" alt="スタコレの専属AIが目覚める" loading="lazy">
-      <img src="img/ore/p20.webp" alt="専属AIのレベルが上がる" loading="lazy">
-      <img src="img/ore/p50.webp" alt="あなたの専属AIを、育てよう。" loading="lazy">
-    </div>
-  </a>
-</div></section>
-
-<!-- 2. 例：佐藤様との日程調整 -->
-<section class="ex2"><div class="w">
-  <div class="kk">たとえば</div>
-  <h2>佐藤様から、<br>日程調整の依頼が届いたら。</h2>
-  <ol class="ex-steps">
-    <li>
-      <span class="ex-n">1</span><b>佐藤様がLINEで依頼する</b>
+<!-- 中間1. できること -->
+<section class="mid mid-w"><div class="w">
+  <div class="kk">できること</div>
+  <h2><span class="nw">届いた連絡から、</span><span class="nw">やることと返信案を用意。</span></h2>
+  <p class="lead">LINE公式・メール・チャットワークの連絡を一つの受信箱で確認。AIが内容を読み、必要な作業や約束をタスクとして整理し、返信案を用意します。送るのは、あなたが確認したときだけです。</p>
+  <ul class="mpoints">
+    <li><b>開いたら、要点と返信案ができている</b>前のやり取りを探し回らなくていい</li>
+    <li><b>約束したことが、やることに自動で入る</b>「明日送ります」の、その明日を忘れない</li>
+    <li><b>勝手には送らない</b>送るのは、宛先と全文を見てあなたが押したときだけ</li>
+  </ul>
+  <p class="mex">たとえば、佐藤様から日程調整の依頼が届いた場合。</p>
+  <ol class="msteps">
+    <li class="mcard"><span class="mn">1</span><b>依頼が届く</b>
       <div class="lphone"><div class="lph-bar"><span>‹</span><b>あなたの会社（公式）</b></div><div class="lph-body"><div class="lm me"><span>来週、打合せの候補日をいただけますか？資料もお送りします。</span><small>9:12</small></div></div><div class="lph-in">メッセージを入力</div></div>
-      <p class="ex-cap">佐藤様は、いつものLINEで送るだけ。スタコレの受信箱に届きます（メール・チャットワークでも同じ）。</p>
-    </li>
-    <li>
-      <span class="ex-n">2</span><b>AIが予定を確かめて、返信案を出す</b>
-      <div class="ex-card">
-        <span class="ex-sub">カレンダーの空き（午後）</span>
-        <ul class="ex-cal"><li>12月1日（火）14:00〜</li><li>12月2日（水）15:00〜</li><li>12月4日（金）13:00〜</li></ul>
-        <span class="ex-sub">返信案</span>
-        <p class="ex-draft">お打合せは、上の3候補でいかがでしょうか。</p>
-      </div>
-      <p class="ex-cap">あなたの予定を見て、候補日と返信案をそろえます。</p>
-    </li>
-    <li>
-      <span class="ex-n">3</span><b>あなたが確認して送る</b>
+      <p>佐藤様は、いつものLINEで送るだけ。スタコレの受信箱に届きます。</p></li>
+    <li class="mcard"><span class="mn">2</span><b>AIが内容と予定を確認し、返信案を用意する</b>
+      <div class="mbox"><span class="msub">カレンダーの空き（午後）</span><ul class="mcal"><li>12月1日（火）14:00〜</li><li>12月2日（水）15:00〜</li><li>12月4日（金）13:00〜</li></ul><span class="msub">返信案</span><p>お打合せは、上の3候補でいかがでしょうか。</p></div>
+      <p class="msmall">カレンダー連携を設定した例です。</p></li>
+    <li class="mcard"><span class="mn">3</span><b>あなたが確認して送る</b>
       <div class="phone cf"><div class="pbody">
         <div class="to">宛先（LINE・個人宛）<b>佐藤様</b></div>
         <div class="body">いつもお世話になっております。お打合せは、<em>12月1日（火）14:00</em>、<em>12月2日（水）15:00</em>、<em>12月4日（金）13:00</em>の3候補でいかがでしょうか。当日は田中も同席いたします。</div>
         <div class="sendb">佐藤様に送信する</div>
         <p class="nb">押すまで、相手には届きません</p>
       </div></div>
-      <p class="ex-cap">宛先と全文を見て、押したときだけ送ります。</p>
-    </li>
-    <li>
-      <span class="ex-n">4</span><b>佐藤様のLINEに届く</b>
-      <div class="lphone"><div class="lph-bar"><span>‹</span><b>あなたの会社（公式）</b></div><div class="lph-body"><div class="lm me"><span>来週、打合せの候補日をいただけますか？資料もお送りします。</span><small>9:12</small></div><div class="lm op"><i>公</i><span>お打合せは、12月1日（火）14:00〜、12月2日（水）15:00〜、12月4日（金）13:00〜の3候補でいかがでしょうか。</span><small>9:20</small></div><div class="lm me"><span>2日の15時でお願いします！</span><small>9:31</small></div></div><div class="lph-in">メッセージを入力</div></div>
-      <p class="ex-cap">佐藤様からすれば、いつもの会社のLINEから返事が来るだけです。</p>
-    </li>
+      <p>送信すると、佐藤様にはいつもの会社のLINEから返信が届きます。</p></li>
   </ol>
   <p class="note">画面の例は架空のデータです。</p>
 </div></section>
 
 <!-- 3. 育つ（返事の書き方：直すほど、同じことを言わなくてよくなる） -->
-<section class="gr"><div class="w">
-  <div class="kk">だから、あなたのやり方を知るAIに育つ</div>
-  <h2>直すほど、<br>同じことを言わなくてよくなる。</h2>
+<section class="mid mid-b gr"><div class="w">
+  <div class="kk">専属AIが育つ</div>
+  <h2><span class="nw">直すほど、</span><span class="nw">同じことを言わなくてよくなる。</span></h2>
+  <p class="lead">仕事を通し、AIの判断や下書きを直して確かめる。その積み重ねで、あなたの仕事の文脈とやり方が溜まり、専属AIが育ちます。</p>
   <div class="ba">
     <div class="ba-c">
       <span class="ba-h">はじめての下書き</span>
-      <p class="ba-mail">いつも大変お世話になっております。先日はお忙しい中、お打合せのお時間をいただき、誠にありがとうございました。また、資料のご送付につきましても重ねて御礼申し上げます。さて、お見積りの件でございますが、社内で確認いたしましたところ、<mark>ご提示の金額でお受けできます</mark>。</p>
+      <p class="ba-mail">いつも大変お世話になっております。先日はお打合せのお時間をいただき、誠にありがとうございました。……さて、お見積りの件でございますが、<mark>ご提示の金額でお受けできます</mark>。</p>
     </div>
-    <div class="ba-ar" aria-hidden="true">→</div>
     <div class="ba-c fix">
       <span class="ba-h">あなたが直す</span>
       <p class="ba-say">「佐藤様には、<mark>あいさつは短く</mark>、<mark>結論から</mark>」</p>
       <div class="ba-ask"><span>スタコレ</span>佐藤様への返事は「あいさつは短く、結論から」を決まりにしますか？<b class="ba-yes">決まりにする</b></div>
     </div>
-    <div class="ba-ar" aria-hidden="true">→</div>
     <div class="ba-c after">
       <span class="ba-h">次に佐藤様へ返事するとき</span>
       <p class="ba-mail"><mark>お世話になっております。</mark><br><mark>納期は12月18日（金）でお受けできます。</mark>詳しい日程は、追ってお送りします。</p>
       <p class="ba-sm2">決まりどおりの下書きに。送る前に確かめるのは、いつもどおりです。</p>
     </div>
   </div>
-  <p class="note">決まりにするかは、あなたが決めます。いつでも直せます。直して確かめるほど、あなたと会社のやり方が溜まっていきます。画面の例は架空のデータです。</p>
+  <p class="mafter">育った仕事の文脈とやり方は手元に残り、使うAIを替えても引き継いで使えます。</p>
+  <p class="note">決まりにするかは、あなたが決めます。いつでも直せます。画面の例は架空のデータです。</p>
 </div></section>
 
-<!-- 2. こんな毎日に -->
-<section><div class="w">
-  <div class="kk">こんな毎日に</div>
-  <h2>返事そのものより、<br>その前が重い。</h2>
-  <ul class="pain">
-    <li><img src="img/line/a3.jpg" alt=""><p class="q">返事を書くより、前のやり取りを探す方が長い</p><p class="a">開いたら、要点と下書きができている</p></li>
-    <li><img src="img/line/a5.jpg" alt=""><p class="q">LINE・メール・チャットを、行ったり来たりして探す</p><p class="a">1つの受信箱に、返事が要るものだけ並ぶ</p></li>
-    <li><img src="img/line/a1.jpg" alt=""><p class="q">「明日送ります」の、その明日を忘れる</p><p class="a">約束したことが、やることに自動で入る</p></li>
-  </ul>
-</div></section>
-
-<!-- 3. パソコンで回す -->
-<section><div class="w">
-  <div class="kk">パソコンで回す</div>
-  <h2>いつものAIと、受信箱を並べるだけ。</h2>
-  <p class="lead">受信箱はブラウザで開き、となりにいつものAIを置きます。AIに頼めば、受信箱の会話と添付を読んで、要点と下書きを入れます。</p>
-  <div class="pcmain">
-    <figure class="pcshot"><div class="pcbar"><i></i><i></i><i></i><span>パソコンの画面（架空のデータ）</span></div><img src="img/pc-inbox.jpg" alt="AIのチャットと受信箱を並べた画面" width="1800" height="1193" loading="lazy"></figure>
-    <ol class="pcsteps">
-      <li><b>受信箱で開く</b>LINE公式・チャットワーク・メールが1か所に。開くと、覚えている経緯と「聞かれていること・こちらが決めること・次の一手」が出ます</li>
-      <li><b>AIに頼む</b>「この返事を作って」「見積を営業のAIに頼んで」を、ふだんの言葉で</li>
-      <li><b>確かめて送る</b>宛先と全文を見て、本人が押したときだけ送ります</li>
-      <li><b>1台を付けっぱなしに</b>会社のパソコン1台で受信箱を動かしておけば、外からでも止まらずに回ります</li>
-    </ol>
-    <p class="cc-tip"><b>Claude Code・Codex をお使いの方へ</b>受信箱は、そのアプリの中のブラウザで開いてください。AIが同じ受信箱を見ながら、読む・下書きを入れるを手伝えます。</p>
-  </div>
-
-</div></section>
-
-<!-- 5. 約束 -->
-<section><div class="w">
-  <div class="kk">安心して任せられる</div>
-  <h2>準備はAI。決めて送るのは、社長。</h2>
-  <div class="promise">
-    <div class="key"><b>勝手には送らない</b>送信は、確認画面で本人が押したときだけ</div>
-    <div><b>使うほど、任せられる</b>最初は全部確かめる。合い続けた仕分けだけ任せる</div>
-    <div><b>データは自社のもの</b>鍵は本人の画面で入力。データは自社のアカウントに</div>
+<!-- 中間3. 使う環境 -->
+<section class="mid mid-w"><div class="w">
+  <div class="kk">使う環境</div>
+  <h2><span class="nw">会社のパソコンで動かし、</span><span class="nw">外からも使えます。</span></h2>
+  <div class="menv">
+    <div class="menv-fig"><figure class="pcshot"><div class="pcbar"><i></i><i></i><i></i><span>パソコンの画面（架空のデータ）</span></div><img src="img/pc-inbox.jpg" alt="AIのチャットと受信箱を並べた画面" width="1800" height="1193"></figure><a class="mzoom" href="img/pc-inbox.jpg" target="_blank" rel="noopener">画面を拡大して見る</a></div>
+    <div class="menv-tx">
+      <h3>ブラウザで受信箱を開き、つないだAIに頼む</h3><p>「この返事を作って」と、ふだんの言葉で頼めます。</p>
+      <h3>パソコン1台を動かしておく</h3><p>会社のパソコン1台で受信箱を動かしておけば、外からでも止まらずに回ります。</p>
+      <h3>置き場所は会社が決める</h3><p>AI・契約・設定・データの置き場所を、会社が決めて管理できます。</p>
+      <p class="mlink"><a href="more/">詳しい設定方法・安全の考え方 →</a></p>
+      <a class="btn" href="demo/taiken.html">登録なしで体験する</a>
+    </div>
   </div>
 </div></section>
 

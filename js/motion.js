@@ -2,6 +2,7 @@
 (function () {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("motion");
   var targets = document.querySelectorAll(".lt .from, .mini > div, .slots > div, .promise > div, .plan, .grow > div");
   targets.forEach(function (el, i) {
     el.classList.add("rv");

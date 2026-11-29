@@ -887,3 +887,58 @@ footer p{margin:4px 0}
   .mb-pages{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
   .mb-pages img{scroll-snap-align:start}
 }
+
+/* 2026-11-29 中間の3章（できること・専属AIが育つ・使う環境）。冒頭・始め方・最後には効かせない */
+.mid{padding:64px 0}
+.mid.mid-w{background:#fff}
+.mid.mid-b{background:#F4F8FD}
+.mid .w{max-width:1072px}
+.mid .kk{font-size:14px}
+.mid h2{font-size:32px;line-height:1.5;text-align:center;margin-bottom:0}
+.mid .lead{max-width:680px;margin:16px auto 0;text-align:left}
+.mid .note{margin-top:20px}
+.mpoints{list-style:none;padding:16px 20px;margin:32px auto 0;max-width:860px;background:#EEF4FC;border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mpoints li{font-size:14px;line-height:1.7;color:#2b3445}
+.mpoints b{display:block;font-size:15px;color:#0B2A5B;margin-bottom:2px}
+.mex{margin:32px 0 0;font-weight:700;color:#0B2A5B;text-align:left}
+.msteps{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mcard{background:#fff;border:1px solid #d6e3f7;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:none}
+.mcard>b{font-size:16px;color:#0B2A5B;line-height:1.5}
+.mcard>p{margin:0;font-size:14px;line-height:1.7;color:#2b3445}
+.mn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0B2A5B;color:#fff;font-weight:900;font-size:14px}
+.mbox{border:1px solid #e3e9f2;border-radius:10px;padding:12px 14px}
+.mbox p{margin:0;font-size:15px;line-height:1.7}
+.msub{display:block;font-size:12px;font-weight:700;color:#5F6875;margin:2px 0 6px}
+.mcal{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px}
+.mcal li{font-size:14px;background:#FBF5E6;border-left:3px solid #C2922F;border-radius:4px;padding:4px 8px}
+.msmall{font-size:12px !important;color:#5F6875 !important}
+.mcard .lphone,.mcard .phone.cf{max-width:260px;margin:0 auto}
+/* 育つ：3枚を同じ枠に、矢印なし */
+.mid.gr .ba{grid-template-columns:repeat(3,1fr);gap:20px;max-width:none;margin-top:32px}
+.mid.gr .ba-c,.mid.gr .ba-c.fix,.mid.gr .ba-c.after{background:#fff;border:1px solid #d6e3f7;border-radius:12px;padding:24px;box-shadow:none}
+.mid.gr .ba-c.fix{display:block}
+.mafter{max-width:680px;margin:24px auto 0;font-weight:700;color:#0B2A5B;text-align:center}
+/* 使う環境 */
+.menv{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:start;margin-top:32px}
+.menv-fig .pcshot{margin:0}
+.mzoom{display:inline-block;margin-top:8px;font-size:13px;color:#1F5FBF}
+.menv-tx h3{margin:0 0 4px;font-size:17px;color:#0B2A5B;font-family:"Noto Sans JP",sans-serif}
+.menv-tx p{margin:0 0 16px;font-size:15px;line-height:1.7;color:#2b3445}
+.menv-tx .mlink{margin:4px 0 16px}
+.menv-tx .mlink a{font-weight:700;color:#0B2A5B}
+br.pc{display:inline}
+@media (max-width:860px){
+  .mid{padding:40px 0}
+  .mid .w{padding-left:20px;padding-right:20px}
+  .mid h2{font-size:26px}
+  br.pc{display:none}
+  .mid .kk:before,.mid .kk:after{width:24px}
+  .mpoints{grid-template-columns:1fr;gap:12px;margin-top:24px}
+  .msteps,.mid.gr .ba,.menv{grid-template-columns:1fr;gap:16px}
+  .mcard,.mid.gr .ba-c,.mid.gr .ba-c.fix,.mid.gr .ba-c.after{padding:20px}
+  .mex{margin-top:24px}
+}
+/* スクロールの演出が動かなくても中身は見える（演出は .motion のときだけ） */
+html:not(.motion) .rv{opacity:1 !important;transform:none !important}
+.mid.gr .ba-c.fix{margin-top:0}
+.mid h2 .nw{display:inline-block}

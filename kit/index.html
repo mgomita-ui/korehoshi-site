@@ -77,6 +77,10 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 .chlist .add .tag{background:var(--gold-soft);color:var(--gold)}
 .chlist .soon{color:var(--ink2)}
 .gimmicks .card{margin-top:8px}
+
+.agreebox{display:flex;align-items:center;gap:8px;width:100%;font-size:15px;font-weight:700;color:var(--blue);margin:0 0 4px}
+.agreebox input{width:20px;height:20px;accent-color:#0B2A5B}
+.btn.off{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -87,10 +91,12 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
   <h1>スタコレ<br>スターターキット</h1>
   <p class="sub">連絡を1つの受信箱にまとめ、AI が仕事を整理する。その本体と、入れ方・つなぎ方の手順書をここに置いています。手順書を AI に渡せば、AI が1手ずつ案内します。</p>
   <div class="dlbar">
-    <a class="btn" href="files/stakore-self-install_20261126c.zip" download>本体をダウンロード（無料）<small>版 20261126c・手順書入り・ZIP</small></a>
+    <label class="agreebox"><input type="checkbox" id="agree"> <span><a href="g/terms.html">利用規約（版 1.0）</a>を確認し、同意します</span></label>
+    <a class="btn" id="dlbody" href="files/stakore-self-install_20261126c.zip" download aria-disabled="true">同意して本体をダウンロード（無料）<small>版 20261126c・手順書入り・ZIP</small></a>
     <a class="btn line" href="https://line.me/R/ti/p/@232zafzm" target="_blank" rel="noopener">公式LINEで最新情報を受け取る<small>新しい版が出たらお知らせします</small></a>
   </div>
-  <p class="agree">ダウンロードした方は、<a href="g/terms.html">利用条件</a>（自己責任・自己利用に限る・再配布や販売はしない）に同意したものとします。</p>
+  <p class="agree">自分・自社の中で使い、作り変えることができます。配り直す・売る・ほかの会社への導入や設定の支援は、別にライセンス契約が要ります。サポートと動作の保証はありません。</p>
+  <script>(function(){var c=document.getElementById("agree"),a=document.getElementById("dlbody");function u(){a.setAttribute("aria-disabled",c.checked?"false":"true");a.classList.toggle("off",!c.checked)}a.addEventListener("click",function(e){if(!c.checked){e.preventDefault();c.focus();alert("利用規約に同意のチェックを入れてください")}});c.addEventListener("change",u);u()})();</script>
 </div></section>
 <section class="wrap flow">
   <h2>進める順番</h2>

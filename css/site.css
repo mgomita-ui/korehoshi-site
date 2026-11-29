@@ -815,3 +815,5 @@ footer p{margin:4px 0}
   .pl-dl{grid-template-columns:74px 1fr}
 }
 .sc-era{margin:0 0 14px;padding-left:12px;border-left:3px solid #C2922F;font-weight:700;color:#7A5510;font-size:16px;line-height:1.6}
+.cc-tip{margin:14px 0 0;background:#FBF5E6;border-left:3px solid #C2922F;border-radius:6px;padding:10px 14px;font-size:14px;line-height:1.7}
+.cc-tip b{display:block;color:#7A5510}

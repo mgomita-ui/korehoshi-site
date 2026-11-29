@@ -817,3 +817,35 @@ footer p{margin:4px 0}
 .sc-era{margin:0 0 14px;padding-left:12px;border-left:3px solid #C2922F;font-weight:700;color:#7A5510;font-size:16px;line-height:1.6}
 .cc-tip{margin:14px 0 0;background:#FBF5E6;border-left:3px solid #C2922F;border-radius:6px;padding:10px 14px;font-size:14px;line-height:1.7}
 .cc-tip b{display:block;color:#7A5510}
+
+/* 2026-11-29 育つ：一度直せば、次から言わなくていい（前後の比べ） */
+.ba{display:grid;grid-template-columns:1fr 32px 1fr 32px 1fr;gap:10px;align-items:stretch;max-width:1080px;margin:36px auto 0}
+.ba-c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.ba-c.fix{background:#FBF5E6;border-color:#E8D3A2;display:flex;flex-direction:column;justify-content:center}
+.ba-c.after{border:2px solid #0B2A5B}
+.ba-h{display:block;font-size:13px;font-weight:700;color:#5F6875;margin-bottom:6px}
+.ba-c.after .ba-h{color:#0B2A5B}
+.ba-c p{margin:0;font-size:15px;line-height:1.7}
+.ba-c ul{margin:6px 0 0;padding-left:1.2em;font-size:15px;line-height:1.8}
+.ba-c li.x{color:#9aa5b5;text-decoration:line-through}
+.ba-say{font-size:18px !important;font-weight:700;color:#5c3f0c}
+.ba-sm{margin-top:6px !important;font-size:13px !important;color:#7A5510}
+.ba mark{background:#F2E3BF;color:inherit;padding:0 2px;border-radius:3px}
+.ba-ar{display:grid;place-items:center;font-size:22px;font-weight:900;color:#C2922F}
+@media (max-width:860px){.ba{grid-template-columns:1fr}.ba-ar{transform:rotate(90deg);height:28px}}
+
+/* 2026-11-29 例：佐藤様のLINEの画面 */
+.ex-steps{grid-template-columns:repeat(2,1fr) !important;max-width:960px}
+.lphone{width:100%;max-width:300px;margin:0 auto;border:8px solid #1d2533;border-radius:26px;overflow:hidden;background:#8CABD9;box-shadow:0 12px 28px rgba(11,42,91,.18)}
+.lph-bar{display:flex;align-items:center;gap:8px;background:#26344f;color:#fff;padding:9px 12px;font-size:13px}
+.lph-bar span{font-size:18px;line-height:1}
+.lph-body{padding:12px 10px 14px;display:flex;flex-direction:column;gap:10px;min-height:150px}
+.lm{display:flex;align-items:flex-end;gap:6px;max-width:92%}
+.lm span{font-size:13px;line-height:1.6;padding:8px 11px;border-radius:16px;color:#111}
+.lm small{font-size:10px;color:#eef2f8;white-space:nowrap}
+.lm.me{align-self:flex-end;flex-direction:row-reverse}
+.lm.me span{background:#06c755;color:#fff;border-top-right-radius:4px}
+.lm.op span{background:#fff;border-top-left-radius:4px}
+.lm.op i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0B2A5B;color:#fff;font-style:normal;font-size:11px;font-weight:700}
+.lph-in{background:#fff;color:#9aa5b5;font-size:12px;padding:9px 12px;border-top:1px solid #dfe6f1}
+@media (max-width:860px){.ex-steps{grid-template-columns:1fr !important}}

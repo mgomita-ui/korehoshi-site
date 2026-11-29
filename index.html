@@ -9,49 +9,93 @@
 <meta property="og:description" content="仕事を通して、あなたの専属AIが育つ。送るのは、いつもあなた。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261129c">
+<link rel="stylesheet" href="css/site.css?v=20261129d">
 </head>
 <body>
 
 <header class="top"><div class="w">
   <a class="logo" href="#">スタコレ<small>STAKORE</small><span class="pat">特許出願中</span></a>
-  <a class="cta" href="kit/">無料で<span class="long">はじめる</span></a>
+  <a class="cta" href="demo/taiken.html"><span class="long">登録なしで</span>体験する</a>
 </div></header>
 
-<!-- 1. トップ（GPT-6案1：1つの仕事の場面で、集まる・つなげる・育つ） -->
+<!-- 1. トップ（何のサービスか） -->
 <section class="hero scn"><div class="w">
   <div class="sc-copy">
-    <span class="sc-tag">LINE公式・チャットワーク・メールを、ひとつの受信箱へ</span>
-    <h1>連絡をまとめる。<br><span class="mk">あなたのやり方を知るAI</span>に育てる。</h1>
-    <p class="sc-sub">いつものAIが予定や資料も見て、返信の下書きまで。仕事を通すほど、あなたと会社のやり方が溜まっていきます。<b>送る・決めるのは、あなたです。</b></p>
+    <h1>LINE公式・メール・<br>チャットワークを、<br><span class="mk">ひとつの受信箱に。</span></h1>
+    <p class="sc-sub sc-sub-l">AIが返信案をつくり、あなたが確認して送る。</p>
+    <p class="sc-sub">届いた連絡をAIが読み、予定や資料も見て返信案を用意します。勝手には送りません。</p>
   </div>
   <div class="sc-app" aria-label="スタコレの画面の例（架空のデータ）">
     <div class="sc-bar"><i></i><i></i><i></i><span>スタコレ</span></div>
     <div class="sc-body">
       <div class="sc-inbox">
-        <span class="sc-lb">集まる</span>
         <div class="sc-msg on"><span class="ch ln">LINE公式</span><b>佐藤様</b><p>打合せの候補日をいただけますか</p></div>
         <div class="sc-msg"><span class="ch cw">チャットワーク</span><b>社内　田中</b><p>佐藤様との打合せ、私も同席します</p></div>
         <div class="sc-msg"><span class="ch ml">メール</span><b>佐藤様</b><p>打合せ用の資料をお送りします</p></div>
       </div>
       <div class="sc-draft">
-        <div class="sc-refs"><span class="sc-lb">つなげる</span><span class="ref">カレンダー</span><span class="ref">打合せ資料</span><span class="ref">田中の連絡</span></div>
+        <div class="sc-refs"><span class="sc-lb">AIが確認</span><span class="ref">カレンダー</span><span class="ref">打合せ資料</span><span class="ref">田中の連絡</span></div>
         <div class="sc-doc">
           <span class="sc-dt">佐藤様への返信　下書き</span>
           <p>お打合せは、以下の3候補でいかがでしょうか。</p>
           <ul><li>12月2日（火）14:00〜</li><li>12月3日（水）15:00〜</li><li>12月5日（金）13:00〜</li></ul>
           <p>当日は田中も同席いたします。資料、ありがとうございました。</p>
-          <div class="sc-learn"><span class="sc-lb gold">育つ</span>前回の修正を反映：<b>候補日は3つ、午後を優先</b></div>
         </div>
         <div class="sc-send"><span>確認して送信</span><small>押すまで相手には届きません</small></div>
       </div>
     </div>
   </div>
   <div class="sc-cta">
-    <a class="btn" href="kit/">スターターキットを見る（無料）</a>
-    <a class="sc-link" href="#start">会社で使う版を見る →</a>
-    <a class="sc-link small" href="https://line.me/R/ti/p/@232zafzm">公式LINEで相談する</a>
+    <a class="btn" href="demo/taiken.html">登録なしで体験する</a>
+    <a class="sc-link" href="#start">始め方と料金を見る ↓</a>
+    <span class="sc-try">30分・本物の受信箱を、架空のデータで試せます</span>
   </div>
+</div></section>
+
+<!-- 2. 例：佐藤様との日程調整 -->
+<section class="ex2"><div class="w">
+  <div class="kk">たとえば</div>
+  <h2>佐藤様から、<br>日程調整の依頼が届いたら。</h2>
+  <ol class="ex-steps">
+    <li>
+      <span class="ex-n">1</span><b>依頼が届く</b>
+      <div class="ex-card"><span class="ch ln">LINE公式</span><span class="ex-from">佐藤様</span><p class="ex-bub">来週、打合せの候補日をいただけますか？</p></div>
+      <p class="ex-cap">LINE公式・メール・チャットワーク、どこから来ても同じ受信箱に入ります。</p>
+    </li>
+    <li>
+      <span class="ex-n">2</span><b>AIが予定を確かめて、返信案を出す</b>
+      <div class="ex-card">
+        <span class="ex-sub">カレンダーの空き（午後）</span>
+        <ul class="ex-cal"><li>12月2日（火）14:00〜</li><li>12月3日（水）15:00〜</li><li>12月5日（金）13:00〜</li></ul>
+        <span class="ex-sub">返信案</span>
+        <p class="ex-draft">お打合せは、上の3候補でいかがでしょうか。</p>
+      </div>
+      <p class="ex-cap">あなたの予定を見て、候補日と返信案をそろえます。</p>
+    </li>
+    <li>
+      <span class="ex-n">3</span><b>あなたが確認して送る</b>
+      <div class="phone cf"><div class="pbody">
+        <div class="to">宛先（LINE・個人宛）<b>佐藤様</b></div>
+        <div class="body">いつもお世話になっております。お打合せは、<em>12月2日（火）14:00</em>、<em>12月3日（水）15:00</em>、<em>12月5日（金）13:00</em>の3候補でいかがでしょうか。当日は田中も同席いたします。</div>
+        <div class="sendb">佐藤様に送信する</div>
+        <p class="nb">押すまで、相手には届きません</p>
+      </div></div>
+      <p class="ex-cap">宛先と全文を見て、押したときだけ送ります。</p>
+    </li>
+  </ol>
+  <p class="note">画面の例は架空のデータです。</p>
+</div></section>
+
+<!-- 3. 育つ（前回→今回） -->
+<section class="gr"><div class="w">
+  <div class="kk">だから、あなたのやり方を知るAIに育つ</div>
+  <h2>前回指定した「午後の候補を3つ」が、<br>次の下書きにも反映される。</h2>
+  <div class="gr-row">
+    <div class="gr-past"><span class="gr-h">前回、あなたが指定したこと</span><p>「候補は<mark>午後</mark>で<mark>3つ</mark>出して」</p></div>
+    <div class="gr-ar" aria-hidden="true">→</div>
+    <div class="gr-now"><span class="gr-h">次の日程調整の下書き（言わなくても）</span><p>お打合せは、以下の<mark>3候補</mark>でいかがでしょうか。</p><ul><li>12月2日（火）<mark>14:00〜</mark></li><li>12月3日（水）<mark>15:00〜</mark></li><li>12月5日（金）<mark>13:00〜</mark></li></ul></div>
+  </div>
+  <p class="note">同じことを、もう一度言わなくてよくなる。直して確かめるほど、あなたと会社のやり方が溜まっていきます。画面の例は架空のデータです。</p>
 </div></section>
 
 <!-- 2. こんな毎日に -->
@@ -103,34 +147,6 @@
   <p class="note"><b>どれも、まだ送りません。</b>はじいたあとも、7秒以内なら取り消せます。</p>
 </div></section>
 
-<!-- 4. 確かめて、送る -->
-<section class="soft"><div class="w">
-  <div class="kk">確かめて、送る</div>
-  <h2>下書きができたら、<br>全文を見て押すだけ。</h2>
-  <div class="duo">
-    <div class="step2">
-      <span class="n"><i>1</i>知らせが届く（LINEにも）</span>
-      <h3>まだ送っていない下書き</h3>
-      <p>宛先と、送る要点だけ。長い全文をLINEに流しません。</p>
-      <div class="lt">
-        <div class="from"><span class="ic">ス</span><div class="bub"><div class="t">下書きができました。まだ送っていません。</div><span class="k">宛先</span><br><b>佐藤様（LINE・個人宛）</b><br><span class="k">送る要点</span><br>候補日を3つ出し、田中の同席を伝える<div class="bts"><span class="main">全文を見て送信へ</span><span>直す</span><span>あとで</span></div></div></div>
-      </div>
-    </div>
-    <div class="step2">
-      <span class="n"><i>2</i>確認画面で送る</span>
-      <h3>宛先と全文を見て、本人が押す</h3>
-      <p>日付や金額には印。ボタンには宛先の名前が出ます。</p>
-      <div class="phone cf"><div class="pbody">
-        <div class="to">宛先（LINE・個人宛）<b>佐藤様</b></div>
-        <div class="body">いつもお世話になっております。お打合せは、<em>12月2日（火）14:00</em>、<em>12月3日（水）15:00</em>、<em>12月5日（金）13:00</em>の3候補でいかがでしょうか。当日は田中も同席いたします。</div>
-        <div class="sendb">佐藤様に送信する</div>
-        <p class="nb">押すまで、相手には届きません</p>
-      </div></div>
-    </div>
-  </div>
-  <p class="note">画面はすべて架空のデータです。</p>
-</div></section>
-
 <!-- 5. 朝の段取り -->
 <section><div class="w">
   <div class="kk">言われる前に</div>
@@ -155,18 +171,6 @@
   </div>
 </div></section>
 
-<!-- 4. 使うほど育つ（前回→今回） -->
-<section class="gr"><div class="w">
-  <div class="kk">使うほど、育つ</div>
-  <h2>前に伝えた「うちのやり方」が、<br>次の下書きに生きている。</h2>
-  <div class="gr-row">
-    <div class="gr-past"><span class="gr-h">前回、あなたが直したこと</span><p>「候補日は<mark>3つ</mark>。佐藤様は<mark>午後を優先</mark>して」</p></div>
-    <div class="gr-ar" aria-hidden="true">→</div>
-    <div class="gr-now"><span class="gr-h">今回の下書き</span><p>お打合せは、以下の<mark>3候補</mark>でいかがでしょうか。</p><ul><li>12月2日（火）<mark>14:00〜</mark></li><li>12月3日（水）<mark>15:00〜</mark></li><li>12月5日（金）<mark>13:00〜</mark></li></ul></div>
-  </div>
-  <p class="note">同じことを、もう一度言わなくてよくなる。直して確かめるほど、あなたと会社のやり方が溜まっていきます。画面の例は架空のデータです。</p>
-</div></section>
-
 <!-- 5. 約束 -->
 <section><div class="w">
   <div class="kk">安心して任せられる</div>
@@ -186,30 +190,31 @@
   <div class="plans">
     <div class="pl">
       <h3>自分で入れる版</h3>
-      <p class="pl-price">無料</p>
-      <p class="pl-who">まず1人で試したい方へ</p>
-      <ul>
-        <li>本体と手順書、使い方のギミック10個</li>
-        <li>LINE公式・チャットワーク・Gmailをつなげる</li>
-        <li>入れ方はAIが1手ずつ案内</li>
-      </ul>
-      <p class="pl-note">サポートはありません。自己責任でお使いください。</p>
+      <dl class="pl-dl">
+        <dt>対象</dt><dd>まず1人で試したい方</dd>
+        <dt>設定する人</dt><dd>ご自身（手順書をAIに渡すと1手ずつ案内）</dd>
+        <dt>サポート</dt><dd>なし（自己責任）</dd>
+        <dt>費用</dt><dd><b class="pl-big">無料</b><span class="pl-sm">無料なのは、スタコレの本体・手順書・ギミックです。</span></dd>
+        <dt>別途</dt><dd>Cloudflare（受信箱を置く場所）・AI・LINEなどの利用料は、ご自身の契約で別にかかります。</dd>
+      </dl>
       <a class="btn line" href="kit/">スターターキットを見る</a>
     </div>
     <div class="pl rec">
       <h3>会社で使う版</h3>
-      <p class="pl-price">初期3万円<span>＋サーバー代 月3,000円ほど</span></p>
-      <p class="pl-who">社員と一緒に使いたい会社へ</p>
-      <ul>
-        <li>個人LINEやメッセンジャーもつなげる</li>
-        <li>CRM・案件管理などのギミックを足せる</li>
-        <li>構築から導入、その後の伴走まで</li>
-      </ul>
-      <p class="pl-note">12月からのクラウドファンディングでお申し込みいただけます。2027年2月からは月額3万円です。</p>
+      <dl class="pl-dl">
+        <dt>対象</dt><dd>社員と一緒に使いたい会社</dd>
+        <dt>設定する人</dt><dd>こちらで構築・導入します</dd>
+        <dt>サポート</dt><dd>あり（導入サポート・伴走）</dd>
+        <dt>費用</dt><dd>
+          <div class="pl-per"><span class="pl-when">先行期間（2026年12月〜、クラウドファンディング）</span>初期費用 <b>3万円</b><br>サーバー代 <b>月3,000円ほど</b><span class="pl-sm">（会社でお使いになるサーバーの費用）</span></div>
+          <div class="pl-per"><span class="pl-when">2027年2月から</span>月額 <b>3万円</b></div>
+        </dd>
+        <dt>別途</dt><dd>先行期間は、AI・LINEなどの利用料が別にかかります。2027年2月からの月額に含まれる範囲は、公式LINEでご案内します。</dd>
+      </dl>
       <a class="btn" href="https://line.me/R/ti/p/@232zafzm">公式LINEで相談する</a>
     </div>
   </div>
-  <p class="note">どちらも、Cloudflare・AI・LINEなどの利用料は別にかかります。スタコレを仕事にしたい方・お客様に届けたい方は <a href="more/#partner">作る人・届ける人へ</a>。</p>
+  <p class="note">スタコレを仕事にしたい方・お客様に届けたい方は <a href="more/#partner">作る人・届ける人へ</a>。</p>
 </div></section>
 
 <!-- 7. 最後 -->

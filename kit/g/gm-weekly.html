@@ -111,23 +111,29 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 <p>「<code>setup/ギミック/05_週のふりかえり.md</code> をやって」</p>
 <h2>AI がやること</h2>
 <ol>
-<li><code>GET /weekly</code> で、この1週間に終わったこと・残っていること・新しく増えたことを読む。</li>
-<li><code>GET /threads</code> で、返事を待たせたままの会話を確かめる。</li>
+<li><code>GET /weekly</code> で、次のものを読む。<ul>
+<li>期限を過ぎた自分のやること（<code>overdueMine</code>）</li>
+<li>1週間以上、相手の返事を待っているもの（<code>longWaits</code>）</li>
+<li>保留にしているもの（<code>holds</code>）・予定の決まっていない古いやること（<code>staleMine</code>）</li>
+<li>3日以上動きのない会話（<code>staleOpen</code>）</li>
+</ul>
+</li>
 <li>次の形でまとめる。</li>
 </ol>
-<pre><code>今週終わったこと（n件）… 大きいもの3つだけ名前を出す
-残っていること（n件）… 期限が近い順に5つ
-待たせている返事（n件）
+<pre><code>期限を過ぎた自分のやること（n件）… 期限の古い順に5つ
+1週間以上の返事待ち（n件）… 催促するか、待つか
+動いていない会話（n件）
 来週まずやる3つ
 気づいたこと … 同じ相手・同じ種類の仕事が続いていれば1行で
 </code></pre>
-<ol start="4">
-<li>「気づいたこと」は、決めつけずに事実だけ書く（例：「見積もりの返事が3件、どれも2日以上かかっている」）。</li>
+<ol start="3">
+<li>「気づいたこと」は、決めつけずに事実だけ書く（例：「見積もりの返事待ちが3件、どれも1週間以上」）。</li>
+<li>この版の <code>/weekly</code> は、今週終わったことは返さない。終わったことも振り返りたいときは、本人に聞く。</li>
 </ol>
 <p>見せるだけ。何も置かない・足さない。</p>
 </article>
 <nav class="pager"><a href="gm-minutes.html">← 議事録からやること</a><a href="gm-person.html">相手のことを思い出す →</a></nav>
 </main>
-<footer class="foot"><div class="wrap">自分で入れる版は無料・自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年11月29日（本体の版 20261126c）</div></footer>
+<footer class="foot"><div class="wrap">自分で入れる版は無料・自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年11月29日（本体の版 20261129a）</div></footer>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>メール（Gmail）｜スタコレ スターターキット</title>
-<meta name="description" content="Gmail・Google Workspace のメールと議事録">
+<meta name="description" content="Gmail・Google Workspace のメール">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -107,7 +107,7 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 </div>
 <article class="doc"><h1>Gmail を、受信箱につなぐ</h1>
 <p>返していないメールを受信箱に入れ、受信箱で確かめて［送信］を押すと、そのメールへの返信として Gmail から送れるようにする。
-Google の会議メモ（ドライブの「Gemini によるメモ」）も議事録として入る。</p>
+Google カレンダーの予定も読み、日程の確認に使う。</p>
 <p>受信箱（Cloudflare）から Gmail には直接届かないので、本人の Google アカウントに小さな Apps Script（橋）を置き、受信箱はその橋を呼ぶ。
 鍵は2つ：橋の URL（<code>GOOGLE_BRIDGE_URL</code>）と合言葉（<code>GOOGLE_BRIDGE_TOKEN</code>）。</p>
 <p>この手順書は、Claude Code に「この手順書を読んで、つないで」と頼めば、Claude がこの順に進める。</p>
@@ -118,7 +118,7 @@ Google の会議メモ（ドライブの「Gemini によるメモ」）も議事
 <li>Gmail で受信トレイから外した（アーカイブした）ものは、受信箱でも片付く（片道。受信箱で片付けても Gmail はそのまま）。</li>
 <li>「自分」と見なすのは、橋を置いた Google アカウントの<strong>元のアドレスだけ</strong>。別名（送信元に足したアドレス）から送ったメールは、自分の発言と見なされない（下の「2つ目のアドレス」を参照）。</li>
 <li>受信箱から送ると、そのスレッドの相手から来た最後のメールへの返信になる。送る前の確認画面に To・CC が全部出る（既定は「全員に返信」）。</li>
-<li>橋は本人の権限で、メール・カレンダー・ドライブを読む。合言葉が合わない呼び出しには何も返さない。</li>
+<li>橋は本人の権限で、メール・カレンダーを読む。合言葉が合わない呼び出しには何も返さない。</li>
 </ul>
 <h2>やること（Claude がこの順に進める）</h2>
 <ol>
@@ -128,8 +128,8 @@ Google の会議メモ（ドライブの「Gemini によるメモ」）も議事
 </code></pre>
 Mac は <code>| pbcopy</code>。値を表示しない・ファイルに書かない。本人が4の3と5で2回貼る。途中でほかのものをコピーしたら、作り直して両方に貼り直す。</li>
 <li><strong>本人に、橋を置いてもらう</strong>（下の「本人に頼むこと」の1〜5）。</li>
-<li><strong>確かめる。</strong> 本人が鍵を保存して1分ほどしたら、受信箱の一覧の上の「メール・議事録をいま取り込む」ボタン（封筒の形。マウスを乗せると名前が出る。見当たらなければ［⋯その他］の中）を押してもらう。
-そのあと［⋯その他］→［接続確認］の「メール・議事録：最後の巡回は」の行に「メール ○件中 ○件」が出ていればよい。エラーの文が出ていたら、その文を読んで直す。<ul>
+<li><strong>確かめる。</strong> 本人が鍵を保存して1分ほどしたら、受信箱の一覧の上の「メールをいま取り込む」ボタン（封筒の形。マウスを乗せると名前が出る。見当たらなければ［⋯その他］の中）を押してもらう。
+そのあと［⋯その他］→［接続確認］の「メール：最後の巡回は」の行に「メール ○件中 ○件」が出ていればよい。エラーの文が出ていたら、その文を読んで直す。<ul>
 <li>「unauthorized」→ Apps Script の <code>TOKEN</code> と Cloudflare の <code>GOOGLE_BRIDGE_TOKEN</code> が違う。3からやり直す。</li>
 <li>「スクリプト プロパティに TOKEN が登録されていません」→ 本人の1の3。</li>
 <li>「橋が古い版です」→ <code>/bridge.gs</code> を貼り直し、［デプロイを管理］→ 鉛筆 → バージョン「新バージョン」。</li>
@@ -142,7 +142,7 @@ Mac は <code>| pbcopy</code>。値を表示しない・ファイルに書かな
 <ol>
 <li><a href="https://script.google.com">https://script.google.com</a> を、つなぎたい Gmail の Google アカウントで開き、［新しいプロジェクト］。<ol>
 <li>エディタの中身を消し、<code>（受信箱のURL）/bridge.gs</code> の中身を全部コピーして貼り、保存。</li>
-<li>エディタの［実行］を1回押し、出てくる許可の画面で自分のアカウントを選んで許可する（メール・カレンダー・ドライブ）。「このアプリは確認されていません」と出たら［詳細］→［（プロジェクト名）に移動］。</li>
+<li>エディタの［実行］を1回押し、出てくる許可の画面で自分のアカウントを選んで許可する（メール・カレンダー）。「このアプリは確認されていません」と出たら［詳細］→［（プロジェクト名）に移動］。</li>
 <li>左の歯車［プロジェクトの設定］→［スクリプト プロパティ］→ プロパティ <code>TOKEN</code>、値に Claude がクリップボードに入れた合言葉を貼って保存。</li>
 </ol>
 </li>
@@ -205,13 +205,13 @@ Mac は <code>| pbcopy</code>。値を表示しない・ファイルに書かな
 <h2>終わったら本人に伝えること</h2>
 <ul>
 <li>どこまでできたか（1〜7）と、本人がすること（残っていれば）。</li>
-<li>確かめ方：［⋯その他］→［接続確認］の「メール・議事録：最後の巡回は ○分前（メール ○件中 ○件…）」。エラーの文が出ていなければ動いている。
+<li>確かめ方：［⋯その他］→［接続確認］の「メール：最後の巡回は ○分前（メール ○件中 ○件…）」。エラーの文が出ていなければ動いている。
 返していないメールが受信箱の一覧に出て、受信箱から返した返事が相手に届けば完了。</li>
 <li>止めたいとき：Cloudflare のシークレット <code>GOOGLE_BRIDGE_URL</code> を消す（巡回が止まる）。橋そのものを止めるなら Apps Script の［デプロイを管理］でアーカイブする。</li>
 </ul>
 </article>
 <nav class="pager"><a href="chatwork.html">← チャットワーク</a><a href="terms.html">利用規約 →</a></nav>
 </main>
-<footer class="foot"><div class="wrap">自分で入れる版は無料・自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年11月29日（本体の版 20261126c）</div></footer>
+<footer class="foot"><div class="wrap">自分で入れる版は無料・自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年11月29日（本体の版 20261129a）</div></footer>
 </body>
 </html>

@@ -860,3 +860,30 @@ footer p{margin:4px 0}
 .ba-yes{display:inline-block;margin-top:6px;background:#0B2A5B;color:#fff;font-size:12px;border-radius:6px;padding:3px 10px}
 .ba-sm2{margin-top:8px !important;font-size:13px !important;color:#5F6875}
 .ba-mail{font-size:14px !important;line-height:1.8 !important;color:#2b3445}
+.pl .btn.pl-sub{margin-top:10px;background:#fff}
+.pl-when a{color:#7A5510}
+
+/* 2026-11-29 会社で使う版を、クラファン版と月額版の2枚に */
+.plans{grid-template-columns:repeat(3,1fr) !important;max-width:1120px !important}
+.pl-tag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;color:#7A5510;background:#F7F0DF;border-radius:99px;padding:1px 10px;margin-bottom:6px}
+.pl h3 small{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#5F6875}
+.pl-note2{margin:0 0 16px;background:#FBF5E6;border-left:3px solid #C2922F;border-radius:6px;padding:8px 12px;font-size:14px;line-height:1.6;font-weight:700;color:#5c3f0c}
+@media (max-width:980px){.plans{grid-template-columns:1fr !important;max-width:560px !important}}
+
+/* 2026-11-29 漫画の帯（大きく横に） */
+.mband{padding:0;background:#0d1c33}
+.mband .w{max-width:1200px}
+.mb-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;align-items:center;padding:40px 0;text-decoration:none;color:#fff}
+.mb-tx small{display:block;font-size:13px;font-weight:700;letter-spacing:.1em;color:#E8C877}
+.mb-tx b{display:block;margin-top:6px;font-family:var(--mincho);font-size:36px;line-height:1.3}
+.mb-tx p{margin:12px 0 0;font-size:15px;line-height:1.8;color:#cfd8e8}
+.mb-btn{display:inline-block;margin-top:18px;background:linear-gradient(90deg,#C2922F,#9a6d1c);color:#fff;font-weight:700;border-radius:99px;padding:12px 26px}
+.mb-pages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mb-pages img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:8px;box-shadow:0 12px 26px rgba(0,0,0,.45);transition:transform .2s}
+.mb-wrap:hover .mb-pages img{transform:translateY(-4px)}
+@media (max-width:860px){
+  .mb-wrap{grid-template-columns:1fr;gap:18px;padding:28px 0}
+  .mb-tx b{font-size:28px}
+  .mb-pages{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .mb-pages img{scroll-snap-align:start}
+}

@@ -768,3 +768,16 @@ footer p{margin:4px 0}
 .pl-note{margin:16px 0 18px;font-size:13px;color:#5F6875;line-height:1.7}
 .pl .btn{margin-top:auto;text-align:center}
 @media (max-width:760px){.plans{grid-template-columns:1fr}}
+
+/* 2026-11-29 一番下：もっと知るをバナーで並べる */
+.bn-h{margin:44px 0 12px;font-size:13px;font-weight:700;letter-spacing:.12em;color:#E8C877;text-align:left}
+.bns{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:left}
+.bn{display:flex;flex-direction:column;background:#fff;border-radius:12px;overflow:hidden;text-decoration:none;color:#2b3445;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .15s}
+.bn:hover{transform:translateY(-3px)}
+.bn-im{display:block;aspect-ratio:16/10;background-size:cover;background-color:#eef2f8}
+.bn-tx{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}
+.bn-tx small{font-size:11px;font-weight:700;color:#7A5510}
+.bn-tx b{font-size:15px;color:#0B2A5B;line-height:1.4}
+.bn-tx em{font-style:normal;font-size:12px;color:#5F6875;line-height:1.5}
+@media (max-width:900px){.bns{grid-template-columns:repeat(2,1fr)}}
+.last .bn-h{text-align:center;color:#E8C877}

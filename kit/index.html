@@ -81,6 +81,20 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 .agreebox{display:flex;align-items:center;gap:8px;width:100%;font-size:15px;font-weight:700;color:var(--blue);margin:0 0 4px}
 .agreebox input{width:20px;height:20px;accent-color:#0B2A5B}
 .btn.off{opacity:.45;cursor:not-allowed}
+
+.mg{padding-top:8px}
+.mg-lead{margin:0 0 14px;color:var(--ink2)}
+.mg-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mg-row a{display:flex;flex-direction:column;text-decoration:none;color:var(--blue);font-weight:700;font-size:14px;gap:6px}
+.mg-row img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);box-shadow:0 8px 20px rgba(11,42,91,.12)}
+.mg-more{display:inline-block;margin-top:14px;font-weight:700;color:var(--sky)}
+@media (max-width:640px){.mg-row{grid-template-columns:repeat(2,1fr)}}
+
+.k3{list-style:none;margin:20px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.k3 li{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px;font-weight:700;color:var(--blue);font-size:15px}
+.k3 span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:var(--bg);font-size:13px}
+.dlsec{margin-top:8px;padding:28px 24px;border:2px solid var(--blue);border-radius:16px}
+.dlsec h2{margin-top:0}
 </style>
 </head>
 <body>
@@ -88,8 +102,31 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 <main>
 <section class="hero"><div class="wrap">
   <p class="eyebrow">自分で入れる版（無料・自己責任）</p>
-  <h1>スタコレ<br>スターターキット</h1>
-  <p class="sub">連絡を1つの受信箱にまとめ、AI が仕事を整理する。その本体と、入れ方・つなぎ方の手順書をここに置いています。手順書を AI に渡せば、AI が1手ずつ案内します。</p>
+  <h1>スタコレを、<br>自分で入れて試す。</h1>
+  <p class="sub">スタコレの本体と、入れ方の手順書、使い方のギミックを1つにしたセットです。手順書をAIに渡すと、1手ずつ案内してくれます。</p>
+  <ol class="k3">
+    <li><span>1</span>漫画で、使い方を見る</li>
+    <li><span>2</span>利用規約に同意して受け取る</li>
+    <li><span>3</span>手順書をAIに渡して入れる</li>
+  </ol>
+  <div class="dlbar">
+    <a class="btn" href="#dl">受け取る ↓</a>
+    <a class="btn ghost" href="#manga">まず漫画を見る ↓</a>
+  </div>
+</div></section>
+<section class="wrap mg" id="manga">
+  <h2>まず漫画で、使うイメージをつかむ</h2>
+  <p class="mg-lead">連絡に追われるフリーランスの佐倉湊が、スタコレで自分専用のAIを育てていく読み切りです（全50ページ）。</p>
+  <div class="mg-row">
+    <a href="https://oreleve-manga.m-gomita.workers.dev/" target="_blank" rel="noopener"><img src="assets/manga/p01.webp" alt="連絡に追われて夜中まで机に向かう主人公" loading="lazy"><span>連絡に追われる毎日</span></a>
+    <a href="https://oreleve-manga.m-gomita.workers.dev/" target="_blank" rel="noopener"><img src="assets/manga/p09.webp" alt="スタコレの専属AIが目覚める場面" loading="lazy"><span>スタコレをつなぐ</span></a>
+    <a href="https://oreleve-manga.m-gomita.workers.dev/" target="_blank" rel="noopener"><img src="assets/manga/p20.webp" alt="専属AIのレベルが上がる場面" loading="lazy"><span>直すほど、AIが育つ</span></a>
+    <a href="https://oreleve-manga.m-gomita.workers.dev/" target="_blank" rel="noopener"><img src="assets/manga/p50.webp" alt="あなたの専属AIを、育てよう。の最後のページ" loading="lazy"><span>仲間と一緒に使う</span></a>
+  </div>
+  <a class="mg-more" href="https://oreleve-manga.m-gomita.workers.dev/" target="_blank" rel="noopener">漫画『全部、俺がやります。』を最初から読む →</a>
+</section>
+<section class="wrap dlsec" id="dl">
+  <h2>受け取る</h2>
   <div class="dlbar">
     <label class="agreebox"><input type="checkbox" id="agree"> <span><a href="g/terms.html">利用規約（版 1.0）</a>を確認し、同意します</span></label>
     <a class="btn" id="dlbody" href="files/stakore-self-install_20261126c.zip" download aria-disabled="true">同意して本体をダウンロード（無料）<small>版 20261126c・手順書入り・ZIP</small></a>
@@ -97,7 +134,7 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
   </div>
   <p class="agree">自分・自社の中で使い、作り変えることができます。配り直す・売る・ほかの会社への導入や設定の支援は、別にライセンス契約が要ります。サポートと動作の保証はありません。</p>
   <script>(function(){var c=document.getElementById("agree"),a=document.getElementById("dlbody");function u(){a.setAttribute("aria-disabled",c.checked?"false":"true");a.classList.toggle("off",!c.checked)}a.addEventListener("click",function(e){if(!c.checked){e.preventDefault();c.focus();alert("利用規約に同意のチェックを入れてください")}});c.addEventListener("change",u);u()})();</script>
-</div></section>
+</section>
 <section class="wrap flow">
   <h2>進める順番</h2>
   <ol class="steps">

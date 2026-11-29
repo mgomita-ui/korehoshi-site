@@ -70,6 +70,13 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 .agree{margin:8px 0 0;font-size:14px;color:var(--ink2)}
 .more{margin:16px 0 0;font-size:15px}
 .top .upd{text-decoration:none}
+.chlist{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.chlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.chlist .tag{flex:none;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--blue)}
+.chlist .in .tag{background:var(--blue);color:var(--bg)}
+.chlist .add .tag{background:var(--gold-soft);color:var(--gold)}
+.chlist .soon{color:var(--ink2)}
+.gimmicks .card{margin-top:8px}
 </style>
 </head>
 <body>
@@ -93,11 +100,22 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
     <li><span class="sn">3</span><div><b>連絡をつなぐ</b>（ふだん一番使うものから1つずつ）<div class="grid"><a class="card" href="g/line-official.html"><span class="ct"><b>LINE公式アカウント</b><span>公式LINEの連絡を受け取り、受信箱から送る</span></span><span class="go">→</span></a><a class="card" href="g/chatwork.html"><span class="ct"><b>チャットワーク</b><span>自分あての未返信を取り込み、受信箱から送る</span></span><span class="go">→</span></a><a class="card" href="g/gmail.html"><span class="ct"><b>メール（Gmail）</b><span>Gmail・Google Workspace のメールと議事録</span></span><span class="go">→</span></a></div></div></li>
   </ol>
 </section>
+<section class="wrap chans">
+  <h2>つなげる連絡</h2>
+  <p>この版に入っているものは、手順書を見てすぐつなげます。ほかの連絡は、ギミックで足せます（足し方は公式LINEでご案内します）。</p>
+  <ul class="chlist"><li class="in"><a href="g/line-official.html">LINE公式アカウント（1対1・グループ）</a><span class="tag">この版で使える</span></li><li class="in"><a href="g/chatwork.html">チャットワーク</a><span class="tag">この版で使える</span></li><li class="in"><a href="g/gmail.html">Gmail・Google Workspace（メール・議事録）</a><span class="tag">この版で使える</span></li><li class="in"><a href="g/gmail.html">Googleカレンダー（日程・仮押さえ）</a><span class="tag">この版で使える</span></li><li class="add">個人のLINE（パソコンの通知から）<span class="tag">ギミックで足せる</span></li><li class="add">メッセンジャー（Facebookページ）<span class="tag">ギミックで足せる</span></li><li class="add">メッセンジャー（個人・Muse 経由）<span class="tag">ギミックで足せる</span></li><li class="add">LINE WORKS（読むだけ）<span class="tag">ギミックで足せる</span></li><li class="add">Zoom の議事録<span class="tag">ギミックで足せる</span></li><li class="soon">Slack<span class="tag">準備中</span></li></ul>
+</section>
+<section class="wrap gimmicks">
+  <h2>使い方を良くするギミック（お試し）</h2>
+  <p>ギミックは、AI に渡すとそのとおりに動く指示書です。本体の ZIP の中の <code>setup/ギミック/</code> にも入っています。送るのはいつも人で、ギミックは読む・まとめる・下書きを作るところまでです。</p>
+  <a class="card" href="g/gm-howto.html"><span class="ct"><b>ギミックの使い方</b><span>AI に渡して動かす。共通の決まりと受信箱の読み方</span></span><span class="go">→</span></a>
+  <div class="grid"><a class="card" href="g/gm-morning.html"><span class="ct"><b>朝の段取り</b><span>今日やることを3つに絞る</span></span><span class="go">→</span></a><a class="card" href="g/gm-drafts.html"><span class="ct"><b>返信の下書きまとめ</b><span>返事が要る会話の下書きをまとめて作る</span></span><span class="go">→</span></a><a class="card" href="g/gm-nudge.html"><span class="ct"><b>催促の文面</b><span>止まっているお願いに、角の立たない催促を</span></span><span class="go">→</span></a><a class="card" href="g/gm-minutes.html"><span class="ct"><b>議事録からやること</b><span>打ち合わせのメモから、やることを抜き出す</span></span><span class="go">→</span></a><a class="card" href="g/gm-weekly.html"><span class="ct"><b>週のふりかえり</b><span>1週間をまとめて、来週の3つを決める</span></span><span class="go">→</span></a><a class="card" href="g/gm-person.html"><span class="ct"><b>相手のことを思い出す</b><span>久しぶりの相手との、これまでのやりとり</span></span><span class="go">→</span></a><a class="card" href="g/gm-check.html"><span class="ct"><b>抜け漏れ点検</b><span>返し忘れ・やり忘れを見つける</span></span><span class="go">→</span></a><a class="card" href="g/gm-schedule.html"><span class="ct"><b>日程調整の返事</b><span>候補日をそろえた返事を作る</span></span><span class="go">→</span></a><a class="card" href="g/gm-style.html"><span class="ct"><b>返事の型を育てる</b><span>送った文から、自分らしい書き方の決まりを作る</span></span><span class="go">→</span></a><a class="card" href="g/gm-night.html"><span class="ct"><b>夜の片付け</b><span>明日の朝のために、受信箱を3つに分ける</span></span><span class="go">→</span></a></div>
+</section>
 <section class="wrap how">
-  <h2>手順書だけ取る</h2>
+  <h2>手順書とギミックだけ取る</h2>
   <div class="dlbar">
-    <a class="btn ghost" href="files/stakore-starter-kit_md.zip" download>手順書をまとめて（MD）<small>AI に渡す用・ZIP</small></a>
-    <a class="btn ghost" href="files/stakore-starter-kit_pdf.zip" download>手順書をまとめて（PDF）<small>人が読む用・ZIP</small></a>
+    <a class="btn ghost" href="files/stakore-starter-kit_md.zip" download>まとめて（MD）<small>AI に渡す用・ZIP</small></a>
+    <a class="btn ghost" href="files/stakore-starter-kit_pdf.zip" download>まとめて（PDF）<small>人が読む用・ZIP</small></a>
   </div>
   <table><tr><th>MD</th><td>AI（Claude Code など）に渡す用。展開したスタコレのフォルダを開いて「この手順書を読んで、つないで」と頼むと、AI がこの順に進め、人がやること（ログイン・承認・鍵を貼る）だけを頼んできます。</td></tr>
   <tr><th>PDF</th><td>人が目で見て進める用。中身は MD と同じです。</td></tr></table>

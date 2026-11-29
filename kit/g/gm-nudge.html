@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>催促の文面｜スタコレ スターターキット</title>
+<meta name="description" content="止まっているお願いに、角の立たない催促を">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>:root{--blue:#0B2A5B;--sky:#1F5FBF;--soft:#EEF4FC;--ink:#2b3445;--ink2:#5F6875;--line:#dfe6f1;--gold:#C2922F;--gold-soft:#F7F0DF;--bg:#fff;--code:#f4f6fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#9db8e6;--sky:#7fa8ec;--soft:#18223a;--ink:#e6eaf2;--ink2:#a7b0c0;--line:#2b3550;--gold:#d9ae55;--gold-soft:#2c2616;--bg:#0f1524;--code:#1a2236}}
+:root[data-theme="dark"]{--blue:#9db8e6;--sky:#7fa8ec;--soft:#18223a;--ink:#e6eaf2;--ink2:#a7b0c0;--line:#2b3550;--gold:#d9ae55;--gold-soft:#2c2616;--bg:#0f1524;--code:#1a2236}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:16px;line-height:1.8}
+a{color:var(--sky)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.brand{color:var(--blue);text-decoration:none;font-weight:700;display:flex;align-items:center;gap:8px}
+.brand b{font-weight:900}
+.mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--blue);color:var(--bg);font-size:15px;font-weight:900}
+.upd{font-size:13px;color:var(--ink2)}
+.hero{background:var(--soft);padding:48px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;margin:0 0 12px;padding:2px 12px;border-radius:99px;background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:14px}
+h1{margin:0 0 16px;color:var(--blue);font-size:clamp(32px,6vw,48px);line-height:1.25;font-weight:900}
+.sub{max-width:640px;margin:0 0 24px;color:var(--ink)}
+.dlbar{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 18px;border-radius:10px;background:var(--blue);color:var(--bg);text-decoration:none;font-weight:700;line-height:1.35}
+.btn small{font-weight:400;font-size:12px;opacity:.85}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.steps>li{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.steps>li>div{min-width:0}
+.sn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font-weight:900}
+.card{display:flex;align-items:center;gap:12px;margin-top:8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover{border-color:var(--sky)}
+.card .ct{display:flex;flex-direction:column;flex:1;min-width:0}
+.card .ct b{color:var(--blue)}
+.card .ct span{font-size:14px;color:var(--ink2);line-height:1.6}
+.card .go{color:var(--sky);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 12px}
+.how table{border-collapse:collapse;width:100%}
+.how th{width:64px;text-align:left;vertical-align:top;color:var(--blue);padding:10px 8px 10px 0;border-top:1px solid var(--line)}
+.how td{padding:10px 0;border-top:1px solid var(--line)}
+.note{margin:16px 0 0;padding:12px 16px;border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:0 8px 8px 0;font-size:15px}
+.page{padding-top:16px;padding-bottom:40px}
+.crumb{font-size:14px;color:var(--ink2);margin-bottom:16px}
+.doc{min-width:0;overflow-wrap:anywhere}
+.doc h1{font-size:clamp(26px,5vw,34px);margin:16px 0}
+.doc h2{font-size:22px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.doc h3{color:var(--blue);font-size:18px;margin:24px 0 8px}
+.doc table{display:block;overflow-x:auto;border-collapse:collapse;margin:12px 0;font-size:15px;max-width:100%}
+.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--soft)}
+.doc code{background:var(--code);padding:1px 6px;border-radius:4px;font-size:.92em}
+.doc pre{background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;line-height:1.5}
+.doc pre code{padding:0;background:none}
+.doc blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--gold);background:var(--gold-soft)}
+.doc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.pager a{font-weight:700;text-decoration:none}
+.foot{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--ink2);font-size:13px}
+.print .doc{font-size:14px}
+@media print{.top,.foot,.dlbar,.pager,.crumb{display:none}body{background:#fff;color:#222}.doc pre,.doc code{background:#f4f6fa}}
+@media (max-width:560px){.hero{padding:32px 0 28px}.btn{flex:1 1 100%}}
+.btn.line{background:#06c755;color:#fff}
+.agree{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.more{margin:16px 0 0;font-size:15px}
+.top .upd{text-decoration:none}
+.chlist{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.chlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.chlist .tag{flex:none;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--blue)}
+.chlist .in .tag{background:var(--blue);color:var(--bg)}
+.chlist .add .tag{background:var(--gold-soft);color:var(--gold)}
+.chlist .soon{color:var(--ink2)}
+.gimmicks .card{margin-top:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><span class="mark">ス</span>スタコレ <b>スターターキット</b></a><a class="upd" href="../../">スタコレのサイトへ</a></div></header>
+<main class="wrap page">
+<nav class="crumb"><a href="../">スターターキット</a> ／ 催促の文面</nav>
+<div class="dlbar">
+  <a class="btn" href="../files/%E3%82%AE%E3%83%9F%E3%83%83%E3%82%AF_03_%E5%82%AC%E4%BF%83%E3%81%AE%E6%96%87%E9%9D%A2.md" download="ギミック_03_催促の文面.md">MD をダウンロード<small>AI に渡す用</small></a>
+  <a class="btn ghost" href="../files/%E3%82%AE%E3%83%9F%E3%83%83%E3%82%AF_03_%E5%82%AC%E4%BF%83%E3%81%AE%E6%96%87%E9%9D%A2.pdf" download="ギミック_03_催促の文面.pdf">PDF をダウンロード<small>人が読む用</small></a>
+</div>
+<article class="doc"><h1>ギミック：催促の文面</h1>
+<p>相手にお願いしたまま止まっていることを見つけ、角の立たない催促の下書きを作ります。</p>
+<h2>頼み方</h2>
+<p>「<code>setup/ギミック/03_催促の文面.md</code> をやって」</p>
+<h2>AI がやること</h2>
+<ol>
+<li><code>GET /m/tasks</code> で、<strong>相手にやってもらうこと</strong>のうち、期限を過ぎたもの・3日以上動きがないものを集める。</li>
+<li>それぞれの会話を <code>node scripts/read-thread.mjs</code> で読み、<ul>
+<li>最後に何をお願いしたか</li>
+<li>相手から何か返ってきているか（返っていれば催促しない）
+を確かめる。</li>
+</ul>
+</li>
+<li>催促が要るものだけ、<code>POST /draft</code> に <code>{&quot;id&quot;:&quot;&lt;会話ID&gt;&quot;,&quot;instruction&quot;:&quot;催促。責めずに、何をいつまでにお願いしたいかを1つだけ&quot;,&quot;skill&quot;:&quot;nudge&quot;}</code> で下書きを作る。</li>
+<li>一覧で見せる：相手・お願いしたこと・止まっている日数・下書きの全文。</li>
+</ol>
+<h2>決まり</h2>
+<ul>
+<li>1回の催促で頼むことは1つだけ。</li>
+<li>「何度も」「至急」など、相手を責める言葉は使わない。</li>
+<li>置くのは本人が OK したものだけ。送るのは本人。</li>
+</ul>
+</article>
+<nav class="pager"><a href="gm-drafts.html">← 返信の下書きまとめ</a><a href="gm-minutes.html">議事録からやること →</a></nav>
+</main>
+<footer class="foot"><div class="wrap">自分で入れる版は自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年11月29日（本体の版 20261126c）</div></footer>
+</body>
+</html>

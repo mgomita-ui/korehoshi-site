@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チャットワーク｜スタコレ スターターキット</title>
+<meta name="description" content="自分あての未返信を取り込み、受信箱から送る">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>:root{--blue:#0B2A5B;--sky:#1F5FBF;--soft:#EEF4FC;--ink:#2b3445;--ink2:#5F6875;--line:#dfe6f1;--gold:#C2922F;--gold-soft:#F7F0DF;--bg:#fff;--code:#f4f6fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#9db8e6;--sky:#7fa8ec;--soft:#18223a;--ink:#e6eaf2;--ink2:#a7b0c0;--line:#2b3550;--gold:#d9ae55;--gold-soft:#2c2616;--bg:#0f1524;--code:#1a2236}}
+:root[data-theme="dark"]{--blue:#9db8e6;--sky:#7fa8ec;--soft:#18223a;--ink:#e6eaf2;--ink2:#a7b0c0;--line:#2b3550;--gold:#d9ae55;--gold-soft:#2c2616;--bg:#0f1524;--code:#1a2236}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:16px;line-height:1.8}
+a{color:var(--sky)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.brand{color:var(--blue);text-decoration:none;font-weight:700;display:flex;align-items:center;gap:8px}
+.brand b{font-weight:900}
+.mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--blue);color:var(--bg);font-size:15px;font-weight:900}
+.upd{font-size:13px;color:var(--ink2)}
+.hero{background:var(--soft);padding:48px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;margin:0 0 12px;padding:2px 12px;border-radius:99px;background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:14px}
+h1{margin:0 0 16px;color:var(--blue);font-size:clamp(32px,6vw,48px);line-height:1.25;font-weight:900}
+.sub{max-width:640px;margin:0 0 24px;color:var(--ink)}
+.dlbar{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 18px;border-radius:10px;background:var(--blue);color:var(--bg);text-decoration:none;font-weight:700;line-height:1.35}
+.btn small{font-weight:400;font-size:12px;opacity:.85}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.steps>li{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.steps>li>div{min-width:0}
+.sn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font-weight:900}
+.card{display:flex;align-items:center;gap:12px;margin-top:8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover{border-color:var(--sky)}
+.card .ct{display:flex;flex-direction:column;flex:1;min-width:0}
+.card .ct b{color:var(--blue)}
+.card .ct span{font-size:14px;color:var(--ink2);line-height:1.6}
+.card .go{color:var(--sky);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 12px}
+.how table{border-collapse:collapse;width:100%}
+.how th{width:64px;text-align:left;vertical-align:top;color:var(--blue);padding:10px 8px 10px 0;border-top:1px solid var(--line)}
+.how td{padding:10px 0;border-top:1px solid var(--line)}
+.note{margin:16px 0 0;padding:12px 16px;border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:0 8px 8px 0;font-size:15px}
+.page{padding-top:16px;padding-bottom:40px}
+.crumb{font-size:14px;color:var(--ink2);margin-bottom:16px}
+.doc{min-width:0;overflow-wrap:anywhere}
+.doc h1{font-size:clamp(26px,5vw,34px);margin:16px 0}
+.doc h2{font-size:22px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.doc h3{color:var(--blue);font-size:18px;margin:24px 0 8px}
+.doc table{display:block;overflow-x:auto;border-collapse:collapse;margin:12px 0;font-size:15px;max-width:100%}
+.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--soft)}
+.doc code{background:var(--code);padding:1px 6px;border-radius:4px;font-size:.92em}
+.doc pre{background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;line-height:1.5}
+.doc pre code{padding:0;background:none}
+.doc blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--gold);background:var(--gold-soft)}
+.doc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.pager a{font-weight:700;text-decoration:none}
+.foot{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--ink2);font-size:13px}
+.print .doc{font-size:14px}
+@media print{.top,.foot,.dlbar,.pager,.crumb{display:none}body{background:#fff;color:#222}.doc pre,.doc code{background:#f4f6fa}}
+@media (max-width:560px){.hero{padding:32px 0 28px}.btn{flex:1 1 100%}}
+.btn.line{background:#06c755;color:#fff}
+.agree{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.more{margin:16px 0 0;font-size:15px}
+.top .upd{text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><span class="mark">ス</span>スタコレ <b>スターターキット</b></a><a class="upd" href="../../">スタコレのサイトへ</a></div></header>
+<main class="wrap page">
+<nav class="crumb"><a href="../">スターターキット</a> ／ チャットワーク</nav>
+<div class="dlbar">
+  <a class="btn" href="../files/03_%E3%83%81%E3%83%A3%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF.md" download="03_チャットワーク.md">MD をダウンロード<small>AI に渡す用</small></a>
+  <a class="btn ghost" href="../files/03_%E3%83%81%E3%83%A3%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF.pdf" download="03_チャットワーク.pdf">PDF をダウンロード<small>人が読む用</small></a>
+</div>
+<article class="doc"><h1>チャットワークを、受信箱につなぐ</h1>
+<p>チャットワークで<strong>自分あてに来ていて、まだ返していないもの</strong>を受信箱に入れ、受信箱で確かめて［送信］を押すと、そのチャットに送れるようにする。
+社内の雑談まで全部入れると受信箱が埋まるので、拾うものを絞っている（下の「何が入るか」）。</p>
+<p>鍵は1つ：チャットワークの API トークン（<code>CHATWORK_API_TOKEN</code>）。トークンは本人のアカウントのもの。受信箱から送ると、本人の名前で発言される。</p>
+<p>この手順書は、Claude Code に「この手順書を読んで、つないで」と頼めば、Claude がこの順に進める。</p>
+<h2>何が入るか（src/chatwork.ts の作り）</h2>
+<ul>
+<li><strong>10分おき</strong>に見に行く（チャットワークの Webhook は使わない。「そのあと返したか」が分からないため）。</li>
+<li><strong>はじめての巡回は直近1週間</strong>だけ見る。そのあとは、前の巡回から動いた部屋だけ。</li>
+<li>見る部屋：参加している部屋すべて。<strong>マイチャットは除く。</strong> 1回に最大40部屋（自分あての TO・未読の1対1がある部屋から先に）。</li>
+<li>入るもの：<ul>
+<li>グループの部屋：自分あての <strong>TO</strong>（<code>[To:自分]</code>）か、自分への<strong>返信</strong>が来ていて、そのあと自分が発言していないもの。<strong>全員あて（TO ALL）は自分あてと見なさない。</strong></li>
+<li><strong>1対1のチャット</strong>：TO が無くても全部こちらあて。相手の発言のあと自分が発言していなければ入る。</li>
+</ul>
+</li>
+<li>チャットワークで直接返すと、次の巡回で受信箱の会話にもその発言が足され、返していれば片付く（誰がすることかがはっきりしないときは要対応に残る）。</li>
+<li>一度受信箱に入った部屋は、そのあとの発言も（TO の有無にかかわらず）記録が追いつく。</li>
+<li>受信箱から送るときは、返す相手に TO を付けられる（全員あても選べる）。</li>
+</ul>
+<h2>やること（Claude がこの順に進める）</h2>
+<ol>
+<li><strong>受信箱のフォルダを確かめる。</strong> <code>.inbox-base</code>・<code>.inbox-token</code> があること。無ければ止めて本人に聞く。<code>.inbox-token</code> の中身は表示しない。</li>
+<li><strong>本人に、API トークンを出して Cloudflare のフォームに貼ってもらう</strong>（下の「本人に頼むこと」）。Claude は値を聞かない・表示しない。</li>
+<li><strong>確かめる。</strong> 保存して1分ほどしたら、受信箱の［⋯その他］→［接続確認］で「チャットワーク: OK」と「（名前）（ID …）に繋がりました」。名前が本人であること。<ul>
+<li>NG で「トークンが設定されていません」→ シークレットの名前が <code>CHATWORK_API_TOKEN</code> か。</li>
+<li>NG でほかの文 → トークンの貼り間違い（前後の空白・途中で切れている）。本人に貼り直してもらう。</li>
+</ul>
+</li>
+<li><strong>いま一度見に行く。</strong> 受信箱の一覧の上の「チャットワークをいま巡回する」ボタン（吹き出しの形。マウスを乗せると名前が出る。見当たらなければ［⋯その他］の中）を押してもらう。「○部屋を見て、未返信 ○件」と出る（押したときは直近24時間をさかのぼる）。</li>
+<li><strong>試しに1件。</strong> 同じ事務所の人に、本人あての TO を1件付けてもらう（または1対1で1通）。受信箱に出たら、受信箱から短い返事を［送信］してもらい、チャットワークに届くのを確かめる。</li>
+</ol>
+<h2>本人に頼むこと（Claude はしない）</h2>
+<ol>
+<li>チャットワークにログインし、右上の自分の名前 →［サービス連携］→［API トークン］。パスワードを聞かれたら本人が入れる。表示されたトークンをコピーする。<ul>
+<li>組織の設定で API が使えないことがある。そのときは組織の管理者に、API の利用を許可してもらう。</li>
+</ul>
+</li>
+<li>Cloudflare ダッシュボード →［Workers &amp; Pages］→ 受信箱 →［設定］→［変数とシークレット］→［追加］→ 種類「シークレット」、名前 <code>CHATWORK_API_TOKEN</code>、値に1のトークンを貼って［保存］。
+<strong>PowerShell の <code>wrangler secret put</code> は使わない</strong>（貼り付けが効かず1文字しか入らない事故がある）。</li>
+</ol>
+<h2>終わったら本人に伝えること</h2>
+<ul>
+<li>どこまでできたか（1〜5）と、本人がすること（残っていれば）。</li>
+<li>確かめ方：［⋯その他］→［接続確認］で「チャットワーク: OK」、取り込みの状態の「チャットワーク：最後の巡回は ○分前」が10分以内。</li>
+<li>入らないと思ったとき：TO が全員あて（TO ALL）だけになっていないか、そのあと自分が発言していないか、マイチャットではないか。</li>
+<li>止めたいとき：Cloudflare のシークレット <code>CHATWORK_API_TOKEN</code> を消す（巡回が止まる）。トークンそのものは、チャットワークの［API トークン］の画面で作り直すと古いものが使えなくなる。</li>
+</ul>
+</article>
+<nav class="pager"><a href="line-official.html">← LINE公式アカウント</a><a href="gmail.html">メール（Gmail） →</a></nav>
+</main>
+<footer class="foot"><div class="wrap">自分で入れる版は自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年11月29日（本体の版 20261126c）</div></footer>
+</body>
+</html>

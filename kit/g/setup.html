@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スタコレを立ち上げる｜スタコレ スターターキット</title>
+<meta name="description" content="自分の Cloudflare に受信箱を立てる（最初に1回）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>:root{--blue:#0B2A5B;--sky:#1F5FBF;--soft:#EEF4FC;--ink:#2b3445;--ink2:#5F6875;--line:#dfe6f1;--gold:#C2922F;--gold-soft:#F7F0DF;--bg:#fff;--code:#f4f6fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#9db8e6;--sky:#7fa8ec;--soft:#18223a;--ink:#e6eaf2;--ink2:#a7b0c0;--line:#2b3550;--gold:#d9ae55;--gold-soft:#2c2616;--bg:#0f1524;--code:#1a2236}}
+:root[data-theme="dark"]{--blue:#9db8e6;--sky:#7fa8ec;--soft:#18223a;--ink:#e6eaf2;--ink2:#a7b0c0;--line:#2b3550;--gold:#d9ae55;--gold-soft:#2c2616;--bg:#0f1524;--code:#1a2236}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:16px;line-height:1.8}
+a{color:var(--sky)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.brand{color:var(--blue);text-decoration:none;font-weight:700;display:flex;align-items:center;gap:8px}
+.brand b{font-weight:900}
+.mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--blue);color:var(--bg);font-size:15px;font-weight:900}
+.upd{font-size:13px;color:var(--ink2)}
+.hero{background:var(--soft);padding:48px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;margin:0 0 12px;padding:2px 12px;border-radius:99px;background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:14px}
+h1{margin:0 0 16px;color:var(--blue);font-size:clamp(32px,6vw,48px);line-height:1.25;font-weight:900}
+.sub{max-width:640px;margin:0 0 24px;color:var(--ink)}
+.dlbar{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 18px;border-radius:10px;background:var(--blue);color:var(--bg);text-decoration:none;font-weight:700;line-height:1.35}
+.btn small{font-weight:400;font-size:12px;opacity:.85}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.steps>li{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.steps>li>div{min-width:0}
+.sn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font-weight:900}
+.card{display:flex;align-items:center;gap:12px;margin-top:8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover{border-color:var(--sky)}
+.card .ct{display:flex;flex-direction:column;flex:1;min-width:0}
+.card .ct b{color:var(--blue)}
+.card .ct span{font-size:14px;color:var(--ink2);line-height:1.6}
+.card .go{color:var(--sky);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 12px}
+.how table{border-collapse:collapse;width:100%}
+.how th{width:64px;text-align:left;vertical-align:top;color:var(--blue);padding:10px 8px 10px 0;border-top:1px solid var(--line)}
+.how td{padding:10px 0;border-top:1px solid var(--line)}
+.note{margin:16px 0 0;padding:12px 16px;border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:0 8px 8px 0;font-size:15px}
+.page{padding-top:16px;padding-bottom:40px}
+.crumb{font-size:14px;color:var(--ink2);margin-bottom:16px}
+.doc{min-width:0;overflow-wrap:anywhere}
+.doc h1{font-size:clamp(26px,5vw,34px);margin:16px 0}
+.doc h2{font-size:22px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.doc h3{color:var(--blue);font-size:18px;margin:24px 0 8px}
+.doc table{display:block;overflow-x:auto;border-collapse:collapse;margin:12px 0;font-size:15px;max-width:100%}
+.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--soft)}
+.doc code{background:var(--code);padding:1px 6px;border-radius:4px;font-size:.92em}
+.doc pre{background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;line-height:1.5}
+.doc pre code{padding:0;background:none}
+.doc blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--gold);background:var(--gold-soft)}
+.doc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.pager a{font-weight:700;text-decoration:none}
+.foot{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--ink2);font-size:13px}
+.print .doc{font-size:14px}
+@media print{.top,.foot,.dlbar,.pager,.crumb{display:none}body{background:#fff;color:#222}.doc pre,.doc code{background:#f4f6fa}}
+@media (max-width:560px){.hero{padding:32px 0 28px}.btn{flex:1 1 100%}}
+.btn.line{background:#06c755;color:#fff}
+.agree{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.more{margin:16px 0 0;font-size:15px}
+.top .upd{text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><span class="mark">ス</span>スタコレ <b>スターターキット</b></a><a class="upd" href="../../">スタコレのサイトへ</a></div></header>
+<main class="wrap page">
+<nav class="crumb"><a href="../">スターターキット</a> ／ スタコレを立ち上げる</nav>
+<div class="dlbar">
+  <a class="btn" href="../files/01_%E3%82%B9%E3%82%BF%E3%82%B3%E3%83%AC%E3%82%92%E7%AB%8B%E3%81%A1%E4%B8%8A%E3%81%92%E3%82%8B.md" download="01_スタコレを立ち上げる.md">MD をダウンロード<small>AI に渡す用</small></a>
+  <a class="btn ghost" href="../files/01_%E3%82%B9%E3%82%BF%E3%82%B3%E3%83%AC%E3%82%92%E7%AB%8B%E3%81%A1%E4%B8%8A%E3%81%92%E3%82%8B.pdf" download="01_スタコレを立ち上げる.pdf">PDF をダウンロード<small>人が読む用</small></a>
+</div>
+<article class="doc"><h1>スタコレ（受信箱）立ち上げ手順</h1>
+<p>この受信箱の仕組みを、ご自分の公式LINE用に立てる手順です。
+データ・ログイン・鍵はすべて別になります。ほかの受信箱とは何も共有しません。</p>
+<p>所要時間の目安：1〜2時間（LINE と Cloudflare の登録が済んでいれば30分ほど）</p>
+<hr>
+<h2>0. 全体像</h2>
+<pre><code>お客様の LINE ──▶ あなたの公式LINE ──▶ Cloudflare（受信箱）──▶ AI が整理・下書き
+                                              │
+                                              └─ 画面で人が確認して［送信］
+</code></pre>
+<ul>
+<li>AI が勝手に返事を送ることはありません。送るのは必ず人です。</li>
+<li>届いたことだけを知らせる短い受付文は、自動で返ります（文面は画面で変えられます）。</li>
+</ul>
+<p><strong>かかる費用（月額の目安）</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cloudflare Workers 有料プラン</td>
+<td>5ドル</td>
+</tr>
+<tr>
+<td>Claude（Anthropic）の API</td>
+<td>使った分。1日数十件なら数千円程度</td>
+</tr>
+<tr>
+<td>LINE 公式アカウント</td>
+<td>無料プランは月200通まで。超えるならライトプラン</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>1. 用意するもの</h2>
+<ol>
+<li><strong>パソコンに Node.js 22 以上</strong>（<a href="https://nodejs.org">https://nodejs.org</a> 。wrangler が 22 以上を求めます。<code>node --version</code> で確かめる）</li>
+<li><strong>Cloudflare のアカウント</strong>（<a href="https://dash.cloudflare.com%EF%BC%89">https://dash.cloudflare.com）</a><ul>
+<li>［Workers &amp; Pages］→［プラン］で <strong>Workers 有料プラン（5ドル）</strong> にしておく</li>
+</ul>
+</li>
+<li><strong>Claude の API キー</strong>（<a href="https://console.anthropic.com">https://console.anthropic.com</a> →［API Keys］）</li>
+<li><strong>LINE 公式アカウント</strong>と、<strong>LINE Developers の Messaging API チャネル</strong><ul>
+<li>LINE Official Account Manager で公式アカウントを作る</li>
+<li>［設定］→［Messaging API］→「Messaging API を利用する」</li>
+<li>LINE Developers（<a href="https://developers.line.biz%EF%BC%89%E3%81%A7%E3%80%81%E3%81%9D%E3%81%AE%E3%83%81%E3%83%A3%E3%83%8D%E3%83%AB%E3%82%92%E9%96%8B%E3%81%91%E3%82%8B%E3%81%93%E3%81%A8%E3%82%92%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B">https://developers.line.biz）で、そのチャネルを開けることを確かめる</a></li>
+</ul>
+</li>
+<li>（使うなら）チャットワークの API トークン、Google Workspace</li>
+</ol>
+<blockquote>
+<p>入口の振り分け（Jev）は Cloudflare の Workers AI を使います。<code>wrangler.jsonc</code> の <code>&quot;ai&quot;: { &quot;binding&quot;: &quot;AI&quot; }</code> があれば、デプロイで自動的につながります。
+ただし Jev は AI Gateway のクレジットを使います。「2021: Insufficient AI Gateway credits」で失敗するときは、Cloudflare のダッシュボードで AI Gateway にクレジットを入金してください（コードの変更はいりません）。モデルの説明は <a href="https://developers.cloudflare.com/ai/models/typesafe/jev/">https://developers.cloudflare.com/ai/models/typesafe/jev/</a> にあります。
+入金して Jev が動き出すと、返事が要らないと見た発言（相槌など）は要対応に出なくなります。任せ具合の「相槌として外す」が最初から自動になっているためです。外されたものはアーカイブから見られます。出したいときは、任せ具合で「相槌として外す」を確認に変えてください。
+使えないあいだは「返事が要る」とみなして下書きまで作るので、受信箱は止まりません（ステータス画面の「ミワケ」が封印中と出ます）。</p>
+</blockquote>
+<hr>
+<h2>2. フォルダを置いて、部品を入れる</h2>
+<p>受け取った zip を、好きな場所（例：デスクトップ）に展開します。
+そのフォルダで PowerShell かターミナルを開き：</p>
+<pre><code>npm install
+</code></pre>
+<hr>
+<h2>3. Cloudflare にログイン</h2>
+<pre><code>npx wrangler login
+</code></pre>
+<p>ブラウザが開くので、Cloudflare にログインして［許可］を押します。</p>
+<hr>
+<h2>4. 受信箱を立てる（1コマンド）</h2>
+<pre><code>node scripts/setup-instance.mjs --name yamada-ai-secretary --owner 山田 --label &quot;山田太郎&quot; --staff 佐藤 --aliases &quot;山田　太郎&quot;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>引数</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--name</code></td>
+<td>受信箱の名前。URL の一部になる（半角小文字・数字・ハイフン）</td>
+</tr>
+<tr>
+<td><code>--owner</code></td>
+<td>受信箱の持ち主。AI が「本人」として扱う人</td>
+</tr>
+<tr>
+<td><code>--label</code></td>
+<td>画面に出る事業の名前</td>
+</tr>
+<tr>
+<td><code>--staff</code></td>
+<td>同じ事務所の人（カンマ区切り）。グループでの発言を「こちら側」として扱う</td>
+</tr>
+<tr>
+<td><code>--aliases</code></td>
+<td>ご自分の別名（LINEの表示名など）。本文で名指しされたときに気づくため</td>
+</tr>
+</tbody></table>
+<p>データの置き場所を作り、テーブルを用意し、公開まで自動で進みます。
+最後に <strong>受信箱のURL</strong> と <strong>LINE の Webhook URL</strong> が表示されるので、控えてください。
+何度実行しても大丈夫です（済んだところは飛ばします）。</p>
+<hr>
+<h2>5. 鍵を入れる（ダッシュボードで）</h2>
+<p>Cloudflare ダッシュボード →［Workers &amp; Pages］→ 立てた受信箱 →［設定］→［変数とシークレット］→［追加］</p>
+<p>種類は <strong>「シークレット」</strong> を選び、名前と値を貼って［保存］します。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>値</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ANTHROPIC_API_KEY</code></td>
+<td>Claude の API キー</td>
+<td>必須</td>
+</tr>
+<tr>
+<td><code>LINE_CHANNEL_SECRET</code></td>
+<td>LINE Developers →［チャネル基本設定］→ チャネルシークレット</td>
+<td>必須</td>
+</tr>
+<tr>
+<td><code>LINE_CHANNEL_ACCESS_TOKEN</code></td>
+<td>LINE Developers →［Messaging API設定］→ チャネルアクセストークン（長期）を発行</td>
+<td>必須</td>
+</tr>
+<tr>
+<td><code>INBOX_API_TOKEN</code></td>
+<td>このフォルダの <code>.inbox-token</code> の中身（Windows はメモ帳で開いてコピー。Mac・Linux はターミナルで <code>cat .inbox-token</code> と打ち、出た文字をコピー）</td>
+<td>必須</td>
+</tr>
+<tr>
+<td><code>CHATWORK_API_TOKEN</code></td>
+<td>チャットワーク →［サービス連携］→ API トークン</td>
+<td>使うなら</td>
+</tr>
+<tr>
+<td><code>GOOGLE_BRIDGE_URL</code> / <code>GOOGLE_BRIDGE_TOKEN</code></td>
+<td>8. を参照</td>
+<td>使うなら</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>PowerShell の <code>wrangler secret put</code> は使わないでください。</strong> 伏せ字入力で貼り付けが効かず、1文字しか入らない事故が起きています。必ずダッシュボードのフォームで入れてください。</p>
+</blockquote>
+<hr>
+<h2>6. LINE 側の設定</h2>
+<p>LINE Developers →［Messaging API設定］</p>
+<ol>
+<li><strong>Webhook URL</strong> に、4. で表示された <code>https://…workers.dev/line/webhook</code> を入れて［更新］→［検証］で「成功」</li>
+<li><strong>Webhook の利用</strong> を ON</li>
+</ol>
+<p>LINE Official Account Manager →［設定］→［応答設定］</p>
+<ol start="3">
+<li><strong>応答メッセージ</strong> を OFF（受信箱の受付文と二重になるため）</li>
+<li><strong>あいさつメッセージ</strong> を OFF（友だち追加のあいさつは受信箱から返すため）</li>
+<li><strong>Webhook</strong> を ON</li>
+</ol>
+<p>グループでも使うなら、LINE Developers の［Messaging API設定］で「グループトーク・複数人トークへの参加を許可する」を ON にします。</p>
+<hr>
+<h2>7. 受信箱を開く</h2>
+<ol>
+<li><ol start="4">
+<li>で表示された <code>…/inbox</code> を開き、<strong>パスワードを決める</strong></li>
+</ol>
+</li>
+<li>右上の［接続確認］で、LINE・Claude が「繋がりました」になっているか確かめる</li>
+<li>スマホから自分の公式LINEを友だち追加して、ひとこと送る → 受信箱に出れば成功</li>
+</ol>
+<p><strong>自分の LINE userId を入れる（本人への名指しに気づくため）</strong></p>
+<pre><code>node scripts/my-line-id.mjs
+</code></pre>
+<p>出てきた自分の行の <code>U…</code> を、<code>wrangler.jsonc</code> の <code>&quot;OWNER_USER_ID&quot;: &quot;&quot;</code> に入れて：</p>
+<pre><code>npm run deploy
+</code></pre>
+<hr>
+<h2>8. （使うなら）メール：Google の橋</h2>
+<p>受信箱からは Gmail に直接届かないので、Google Workspace に小さな Apps Script を置いて橋にします。</p>
+<ol>
+<li><a href="https://script.google.com">https://script.google.com</a> →［新しいプロジェクト］</li>
+<li><code>https://（あなたの受信箱）/bridge.gs</code> を開いて中身を全部コピーし、エディタに貼る</li>
+<li>左の歯車［プロジェクトの設定］→［スクリプト プロパティ］→ <code>TOKEN</code> に長いランダムな文字列を入れる</li>
+<li>［デプロイ］→［新しいデプロイ］→ 種類「ウェブアプリ」、実行ユーザー「自分」、アクセス「全員」→ 承認</li>
+<li>出てきた <code>/exec</code> の URL を <code>GOOGLE_BRIDGE_URL</code> に、3. の文字列を <code>GOOGLE_BRIDGE_TOKEN</code> に（5. と同じくダッシュボードで）</li>
+<li>受信箱の［接続確認］で「（メールアドレス）として繋がりました」になれば完了</li>
+</ol>
+<p><strong>コードを直したときは</strong>［デプロイを管理］→ 鉛筆 → バージョン「新バージョン」で更新します。
+［新しいデプロイ］を使うと URL が変わるので使わないでください。</p>
+<hr>
+<h2>9. Claude Code で使う</h2>
+<p>このフォルダを Claude Code で開くと、<code>CLAUDE.md</code> が自動で読まれます。
+<code>.inbox-token</code> と <code>.inbox-base</code> がこのフォルダにあるので、Claude が受信箱を読んで下書きを作れます。</p>
+<p><strong>送信の鉄則</strong>：相手に送る前に、必ず文面を全文見せてもらい、明示の了承をしてから送る。</p>
+<hr>
+<h2>10. 新しい版を受け取ったとき</h2>
+<p>新しい版の zip を手に入れたら、<code>src</code> <code>scripts</code> <code>public</code> <code>google-apps-script</code> <code>setup</code> を差し替えて：</p>
+<pre><code>npm install
+npm run deploy
+</code></pre>
+<p><code>wrangler.jsonc</code> <code>.inbox-token</code> <code>.inbox-base</code> <code>.instance.json</code> は <strong>上書きしない</strong> でください（あなたの受信箱の設定です）。
+テーブルが増える版のときは、zip に <code>setup/migrate-*.sql</code> が入っていて、この手順書に当て方を書き足します。</p>
+<hr>
+<h2>困ったとき</h2>
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>見るところ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LINE で送っても受信箱に出ない</td>
+<td>LINE の Webhook URL と「利用」ON、<code>LINE_CHANNEL_SECRET</code></td>
+</tr>
+<tr>
+<td>下書きが作れない</td>
+<td><code>ANTHROPIC_API_KEY</code>、Anthropic のクレジット残高</td>
+</tr>
+<tr>
+<td>送信で「月200通」の案内が出る</td>
+<td>LINE の無料枠切れ。公式アカウントの画面から手で送るか、プラン変更</td>
+</tr>
+<tr>
+<td>画面に入れない</td>
+<td>パスワードを忘れたら、ダッシュボードでシークレット <code>ADMIN_PASSWORD</code> を入れるとその値で入れる</td>
+</tr>
+<tr>
+<td>デプロイで止まる</td>
+<td>表示された型エラー・画面の検査の結果を、そのまま Claude に見せる</td>
+</tr>
+</tbody></table>
+</article>
+<nav class="pager"><a href="start.html">← はじめに</a><a href="line-official.html">LINE公式アカウント →</a></nav>
+</main>
+<footer class="foot"><div class="wrap">自分で入れる版は自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年11月29日（本体の版 20261126c）</div></footer>
+</body>
+</html>

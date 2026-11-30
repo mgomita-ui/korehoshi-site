@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>直しから決まりを作る｜スタコレ スターターキット</title>
+<meta name="description" content="直して送ったら、その場で決まりにするかを聞く">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>:root{--blue:#0B2A5B;--sky:#1F5FBF;--soft:#EEF4FC;--ink:#2b3445;--ink2:#5F6875;--line:#dfe6f1;--gold:#C2922F;--gold-soft:#F7F0DF;--bg:#fff;--code:#f4f6fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#9db8e6;--sky:#7fa8ec;--soft:#18223a;--ink:#e6eaf2;--ink2:#a7b0c0;--line:#2b3550;--gold:#d9ae55;--gold-soft:#2c2616;--bg:#0f1524;--code:#1a2236}}
+:root[data-theme="dark"]{--blue:#9db8e6;--sky:#7fa8ec;--soft:#18223a;--ink:#e6eaf2;--ink2:#a7b0c0;--line:#2b3550;--gold:#d9ae55;--gold-soft:#2c2616;--bg:#0f1524;--code:#1a2236}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:16px;line-height:1.8}
+a{color:var(--sky)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.brand{color:var(--blue);text-decoration:none;font-weight:700;display:flex;align-items:center;gap:8px}
+.brand b{font-weight:900}
+.mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--blue);color:var(--bg);font-size:15px;font-weight:900}
+.upd{font-size:13px;color:var(--ink2)}
+.hero{background:var(--soft);padding:48px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;margin:0 0 12px;padding:2px 12px;border-radius:99px;background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:14px}
+h1{margin:0 0 16px;color:var(--blue);font-size:clamp(32px,6vw,48px);line-height:1.25;font-weight:900}
+.sub{max-width:640px;margin:0 0 24px;color:var(--ink)}
+.dlbar{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 18px;border-radius:10px;background:var(--blue);color:var(--bg);text-decoration:none;font-weight:700;line-height:1.35}
+.btn small{font-weight:400;font-size:12px;opacity:.85}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.steps>li{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.steps>li>div{min-width:0}
+.sn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font-weight:900}
+.card{display:flex;align-items:center;gap:12px;margin-top:8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover{border-color:var(--sky)}
+.card .ct{display:flex;flex-direction:column;flex:1;min-width:0}
+.card .ct b{color:var(--blue)}
+.card .ct span{font-size:14px;color:var(--ink2);line-height:1.6}
+.card .go{color:var(--sky);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 12px}
+.how table{border-collapse:collapse;width:100%}
+.how th{width:64px;text-align:left;vertical-align:top;color:var(--blue);padding:10px 8px 10px 0;border-top:1px solid var(--line)}
+.how td{padding:10px 0;border-top:1px solid var(--line)}
+.note{margin:16px 0 0;padding:12px 16px;border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:0 8px 8px 0;font-size:15px}
+.page{padding-top:16px;padding-bottom:40px}
+.crumb{font-size:14px;color:var(--ink2);margin-bottom:16px}
+.doc{min-width:0;overflow-wrap:anywhere}
+.doc h1{font-size:clamp(26px,5vw,34px);margin:16px 0}
+.doc h2{font-size:22px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.doc h3{color:var(--blue);font-size:18px;margin:24px 0 8px}
+.doc table{display:block;overflow-x:auto;border-collapse:collapse;margin:12px 0;font-size:15px;max-width:100%}
+.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--soft)}
+.doc code{background:var(--code);padding:1px 6px;border-radius:4px;font-size:.92em}
+.doc pre{background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;line-height:1.5}
+.doc pre code{padding:0;background:none}
+.doc blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--gold);background:var(--gold-soft)}
+.doc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.pager a{font-weight:700;text-decoration:none}
+.foot{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--ink2);font-size:13px}
+.print .doc{font-size:14px}
+@media print{.top,.foot,.dlbar,.pager,.crumb{display:none}body{background:#fff;color:#222}.doc pre,.doc code{background:#f4f6fa}}
+@media (max-width:560px){.hero{padding:32px 0 28px}.btn{flex:1 1 100%}}
+.btn.line{background:#06c755;color:#fff}
+.agree{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.more{margin:16px 0 0;font-size:15px}
+.top .upd{text-decoration:none}
+.chlist{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.chlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.chlist .tag{flex:none;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--blue)}
+.chlist .in .tag{background:var(--blue);color:var(--bg)}
+.chlist .add .tag{background:var(--gold-soft);color:var(--gold)}
+.chlist .soon{color:var(--ink2)}
+.gimmicks .card{margin-top:8px}
+
+.agreebox{display:flex;align-items:center;gap:8px;width:100%;font-size:15px;font-weight:700;color:var(--blue);margin:0 0 4px}
+.agreebox input{width:20px;height:20px;accent-color:#0B2A5B}
+.btn.off{opacity:.45;cursor:not-allowed}
+
+.mg{padding-top:8px}
+.mg-lead{margin:0 0 14px;color:var(--ink2)}
+.mg-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mg-row a{display:flex;flex-direction:column;text-decoration:none;color:var(--blue);font-weight:700;font-size:14px;gap:6px}
+.mg-row img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);box-shadow:0 8px 20px rgba(11,42,91,.12)}
+.mg-more{display:inline-block;margin-top:14px;font-weight:700;color:var(--sky)}
+@media (max-width:640px){.mg-row{grid-template-columns:repeat(2,1fr)}}
+
+.k3{list-style:none;margin:20px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.k3 li{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px;font-weight:700;color:var(--blue);font-size:15px}
+.k3 span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:var(--bg);font-size:13px}
+.dlsec{margin-top:8px;padding:28px 24px;border:2px solid var(--blue);border-radius:16px}
+.dlsec h2{margin-top:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><span class="mark">ス</span>スタコレ <b>スターターキット</b></a><a class="upd" href="../../">スタコレのサイトへ</a></div></header>
+<main class="wrap page">
+<nav class="crumb"><a href="../">スターターキット</a> ／ 直しから決まりを作る</nav>
+<div class="dlbar">
+  <a class="btn" href="../files/%E3%82%AE%E3%83%9F%E3%83%83%E3%82%AF_11_%E7%9B%B4%E3%81%97%E3%81%8B%E3%82%89%E6%B1%BA%E3%81%BE%E3%82%8A%E3%82%92%E4%BD%9C%E3%82%8B.md" download="ギミック_11_直しから決まりを作る.md">MD をダウンロード<small>AI に渡す用</small></a>
+  <a class="btn ghost" href="../files/%E3%82%AE%E3%83%9F%E3%83%83%E3%82%AF_11_%E7%9B%B4%E3%81%97%E3%81%8B%E3%82%89%E6%B1%BA%E3%81%BE%E3%82%8A%E3%82%92%E4%BD%9C%E3%82%8B.pdf" download="ギミック_11_直しから決まりを作る.pdf">PDF をダウンロード<small>人が読む用</small></a>
+</div>
+<article class="doc"><h1>ギミック：直しから決まりを作る</h1>
+<p>AI の下書きを直して送ったら、その直しを決まりにするかを、その場で聞きます。</p>
+<p>「返事の型を育てる」は、送った文をまとめて見返して型を作ります。こちらは、送るたびにその場で聞きます。</p>
+<h2>頼み方</h2>
+<p>「<code>setup/ギミック/11_直しから決まりを作る.md</code> を読んでおいて」</p>
+<p>そのチャットで下書きを置き、受信箱で直して送ったら、チャットに「送った」と言う。</p>
+<p>あとからでもよい：「さっき送った○○さんの分を見て」</p>
+<h2>AI がやること</h2>
+<ol>
+<li>見比べる2つをそろえる。<ul>
+<li><strong>AI の下書き</strong>：このチャットで置いた送る前の下書き。<code>GET /prep-set?id=&lt;会話ID&gt;&amp;setId=&lt;setId&gt;</code> の <code>set.text</code>（<code>setId</code> は <code>prep-send.mjs</code> が置いたときに出したもの。送ったあとも14日残る）。</li>
+<li><strong>送った文</strong>：<code>node scripts/read-thread.mjs &quot;&lt;会話ID&gt;&quot;</code> で、下書きを置いたあとにこちらが送った発言。</li>
+</ul>
+</li>
+<li>違いを拾い、確かさで3つに分ける。迷ったら1つ下にする。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>確かさ</th>
+<th>どんな直しか</th>
+<th>声のかけ方</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>高</td>
+<td>同じ向きの直しが前にもある（その相手のメモ、前に送った文、きまりの候補に前例がある）</td>
+<td>先に入れて「〜を決まりにしました。違ったら言ってください」</td>
+</tr>
+<tr>
+<td>中</td>
+<td>初めて見る直しで、次からも効きそうなこと（触れた・触れなかった、順番、長さ、相手の扱い）</td>
+<td>「〜を決まりにしますか？」と聞く。入れるのは OK のあと</td>
+</tr>
+<tr>
+<td>低</td>
+<td>言い回し・誤字・その回だけの日付や金額や名前</td>
+<td>何も言わない</td>
+</tr>
+</tbody></table>
+<ol start="3">
+<li>入れる先を分ける。<ul>
+<li><strong>その相手だけに効く</strong> → 相手ごとのメモ：<code>POST /rule</code> 本文 <code>{&quot;text&quot;:&quot;&lt;一文&gt;&quot;,&quot;scope&quot;:&quot;thread&quot;,&quot;id&quot;:&quot;&lt;会話ID&gt;&quot;}</code></li>
+<li><strong>どの相手にも効く</strong> → 共通のきまり：<code>POST /rule</code> 本文 <code>{&quot;text&quot;:&quot;&lt;一文&gt;&quot;,&quot;scope&quot;:&quot;common&quot;}</code></li>
+<li>事業を分けて使っていて、その事業だけに効く → <code>&quot;scope&quot;:&quot;account&quot;</code>（<code>id</code> に会話ID）</li>
+</ul>
+</li>
+<li>入れたら、入れた先と一文を1行で知らせる。</li>
+</ol>
+<p>決まりの一文は「〜する」「〜しない」の形で、30〜80字。1回の送信で1つまで。</p>
+<h2>取り消し</h2>
+<p>「違う」「取り消して」と言われたら、その1行だけを消す。</p>
+<ol>
+<li>入れた先を読み直す（メモ：<code>GET /thread?id=&lt;会話ID&gt;</code> の <code>note.human</code>／共通のきまり：<code>GET /house-note</code>）。</li>
+<li>その1行だけを消して、全文を書き戻す（メモ：<code>POST /note</code> 本文 <code>{&quot;id&quot;:&quot;&lt;会話ID&gt;&quot;,&quot;body&quot;:&quot;&lt;消したあとの全文&gt;&quot;}</code>／共通のきまり：<code>POST /house-note</code> 本文 <code>{&quot;body&quot;:&quot;&lt;消したあとの全文&gt;&quot;}</code>）。</li>
+<li>ほかの行は変えない。消した1行を知らせる。</li>
+</ol>
+<h2>決まり</h2>
+<ul>
+<li>送らない。直しを見て、決まりにするところまで。</li>
+<li>「高」のときだけ、聞かずに先に入れる（共通の決まり「置く前に見せる」の例外）。入れたらすぐ知らせ、取り消せるようにする。</li>
+<li>同じことがメモ・きまり・きまりの候補（<code>GET /rules/pending</code>）にあれば言わない。候補にあって「高」なら、<code>POST /rules/pending</code> 本文 <code>{&quot;rule&quot;:&quot;&lt;候補の文&gt;&quot;,&quot;accept&quot;:true}</code> で入れる（二重に持たない）。</li>
+<li>受信箱の画面で作った下書きは、送ると消える。その分は本体が送ったときに見比べて、相手のメモの［学んだこと］と、きまりの候補に入れている。このギミックが受け持つのは、AI がチャットから置いた下書き。</li>
+</ul>
+<h2>本人に貼ってもらうとき</h2>
+<ul>
+<li>送った文が受信箱に見当たらない（受信箱の外から送った など）→ 送った文を貼ってもらう。</li>
+<li>置いた下書きが見つからない（14日を過ぎた、置かずにチャットで見せただけで流れた など）→ 元の下書きを貼ってもらう。どちらも無ければ見比べない。</li>
+</ul>
+</article>
+<nav class="pager"><a href="gm-night.html">← 夜の片付け</a><a href="gm-obsidian.html">決まりをObsidianに写す →</a></nav>
+</main>
+<footer class="foot"><div class="wrap">自分で入れる版は無料・自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年11月30日（本体の版 20261130b）</div></footer>
+</body>
+</html>

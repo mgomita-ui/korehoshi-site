@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スタコレ卸市場｜お客様に合うやり方を、仕入れて届ける</title>
+<meta name="description" content="公式ギミックを載せたスタコレを月額3万円でお使いの代理店向けの、型とパッケージの仕入れ先。顧問先・取引先に合わせて入れ、育ちを伴走して稼ぐ。">
+<meta property="og:title" content="スタコレ卸市場｜お客様に合うやり方を、仕入れて届ける">
+<meta property="og:description" content="担い手向け。型とパッケージを仕入れて、顧問先に合わせて入れる。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261129p">
+<link rel="stylesheet" href="../market/mk2.css?v=20261201">
+<style>
+.ws-flow{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch;margin-top:30px}
+.ws-flow>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.ws-flow>i{display:grid;place-items:center;color:var(--gold);font-style:normal;font-weight:900;font-size:22px}
+.ws-flow b{display:block;color:var(--blue);font-size:19px}
+.ws-flow .who{display:inline-block;font-size:12.5px;font-weight:700;color:var(--gold-deep);background:var(--gold-soft);border-radius:5px;padding:1px 8px;margin-bottom:6px}
+.ws-flow p{font-size:15px;margin:6px 0 0}
+.ws-ledger{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-top:28px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.ws-ledger>div{padding:20px;border-left:1px solid var(--line);min-width:0}
+.ws-ledger>div:first-child{border-left:none}
+.ws-ledger small{display:block;font-size:13px;color:var(--ink2);font-weight:700;letter-spacing:.06em}
+.ws-ledger b{display:block;color:var(--blue);font-size:18px;margin-top:4px}
+.ws-ledger p{font-size:14.5px;margin:6px 0 0}
+.ws-faq{max-width:820px;margin:28px auto 0}
+.ws-faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:10px}
+.ws-faq summary{font-weight:700;color:var(--blue);cursor:pointer}
+.ws-faq p{font-size:15px;margin:8px 0 0}
+.ws-lock{position:relative;margin-top:30px;border-radius:14px;overflow:hidden}
+.ws-lock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;filter:blur(5px);opacity:.75;pointer-events:none}
+.ws-lock-cards .mx-file{position:static;width:auto;transform:none;box-shadow:0 8px 20px rgba(11,42,91,.1)}
+.ws-lock-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:rgba(243,246,251,.55);padding:16px}
+.ws-lock-msg b{font-family:var(--mincho);font-size:24px;color:var(--blue)}
+.ws-lock-msg span{font-size:15px;color:var(--ink2)}
+.ws-lock-msg .btn{margin-top:10px}
+.ws-plan{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;margin-top:30px;align-items:stretch}
+.ws-price{background:var(--night);color:#fff;border-radius:14px;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.ws-price small{color:#E8C46A;font-weight:700;letter-spacing:.12em;font-size:13px}
+.ws-price .big{font-family:var(--mincho);font-size:46px;line-height:1.2;margin-top:6px}
+.ws-price .big span{font-size:20px;margin-left:4px}
+.ws-price ul{margin:14px 0 0;padding-left:1.2em;font-size:15.5px;line-height:1.9;color:rgba(255,255,255,.92)}
+.ws-math{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ws-math .row{display:grid;grid-template-columns:2.2em 1fr;gap:10px;align-items:start}
+.ws-math .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold-soft);color:var(--gold-deep);font-weight:900}
+.ws-math b{color:var(--blue);font-size:17px;display:block}
+.ws-math p{font-size:15px;margin:2px 0 0}
+.ws-math .res{border-top:1px dashed var(--line);padding-top:12px;font-family:var(--mincho);font-size:20px;color:var(--blue)}
+.ws-math .res em{font-style:normal;color:var(--gold-deep)}
+.ws-pro{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.ws-pro div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.ws-pro b{display:block;color:var(--blue);font-size:16.5px}
+.ws-pro p{font-size:14.5px;margin:4px 0 0}
+@media (max-width:860px){
+ .ws-plan,.ws-pro{grid-template-columns:1fr}
+ .ws-price .big{font-size:38px}
+ .ws-lock-cards{grid-template-columns:1fr}
+ .ws-flow{grid-template-columns:1fr}.ws-flow>i{height:30px;transform:rotate(90deg)}
+ .ws-ledger{grid-template-columns:1fr}.ws-ledger>div{border-left:none;border-top:1px solid var(--line)}.ws-ledger>div:first-child{border-top:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="w">
+  <a class="logo" href="../">スタコレ<small>STAKORE</small><span class="pat">特許出願中</span></a>
+  <a class="cta" href="#join">代理店の登録</a>
+</div></header>
+
+<section class="mx-hero"><div class="w">
+  <div>
+    <span class="mx-eyebrow">STAKORE WHOLESALE</span>
+    <h1>お客様に合うやり方を、<br><em>仕入れて届ける。</em></h1>
+    <p class="sub">公式版を月額3万円でお使いの代理店だけが入れる、プロの仕入れ先です。本家が点検したギミックと型を、どの代理店にも同じ中身・同じ卸の価格で届けます。</p>
+    <div class="acts">
+      <a class="btn" href="#join">代理店として登録する</a>
+      <a class="btn line" href="#flow">しくみを見る</a>
+    </div>
+  </div>
+  <div class="mx-stack" aria-hidden="true">
+    <div class="mx-file mx-f1"><div class="fn"><span>koumuten-pack</span><span>パッケージ</span></div><div class="fb"><b>工務店パッケージ</b><small>型3つ＋ギミック1つ</small><div class="ln"></div><div class="ln s"></div><span class="tagp pp">公式版の代理店のみ</span></div></div>
+    <div class="mx-file mx-f2"><div class="fn"><span>josei-toiawase.md</span><span>士業</span></div><div class="fb"><b>助成金の問い合わせへの返し方</b><small>顧問先の数だけ入れられる</small><div class="ln"></div><div class="ln s"></div><span class="tagp pp">公式版の代理店のみ</span></div></div>
+    <div class="mx-file mx-f3"><div class="fn"><span>saiyou-renraku.md</span><span>総務</span></div><div class="fb"><b>採用の応募者への連絡</b><small>顧問先ごとに直して育つ</small><div class="ln"></div><div class="ln s"></div><span class="tagp pp">公式版の代理店のみ</span></div></div>
+  </div>
+</div></section>
+
+<section class="mx-sec" id="flow"><div class="w">
+  <div class="mx-h"><span class="mx-eyebrow">HOW IT WORKS</span><h2>入れて終わりにしない。<br>育ちを伴走する。</h2><p>スタコレのAIは、使う人が確かめた範囲でだけ育ちます。届けた型は、お客様の直しでお客様のやり方に育つので、担い手は導入のあとも伴走で関われます。</p></div>
+  <div class="ws-flow">
+    <div><span class="who">担い手</span><b>仕入れる</b><p>お客様の業種と困りごとに合う型・パッケージを、卸市場から選んで仕入れます。</p></div><i>→</i>
+    <div><span class="who">担い手</span><b>合わせて入れる</b><p>お客様のスタコレに入れ、言い回しや手順をその会社に合わせます。</p></div><i>→</i>
+    <div><span class="who">お客様と担い手</span><b>育ちを伴走する</b><p>お客様が確かめて直すほど育つ。その育ちを見ながら、次の型を一緒に選びます。</p></div>
+  </div>
+  <div class="ws-ledger">
+    <div><small>担い手が受け取るもの</small><b>導入と伴走の対価</b><p>お客様への値段は担い手が決めます（参考の価格はお示しします）。既存のお客様への追加のご提案として届けられます。</p></div>
+    <div><small>仕入れ</small><b>どの代理店にも同じ</b><p>中身と卸の価格は、どの代理店にも同じです。入れる会社1社ごとに仕入れます。</p></div>
+    <div><small>本家が受け持つもの</small><b>場と審査と更新</b><p>型の審査、改訂のお知らせ、体験版。担い手と同じ売り場では競いません。</p></div>
+  </div>
+</div></section>
+
+<section class="mx-sec alt" id="items"><div class="w">
+  <div class="mx-h"><span class="mx-eyebrow">MEMBERS ONLY</span><h2>プロのギミックは、<br>公式版の代理店だけに。</h2><p>並ぶのは、本家が点検した、安定して動くギミックと型・業種ごとのパッケージです。中身と卸の価格は、代理店の画面で見られます。</p></div>
+  <div class="ws-pro">
+    <div><b>ファイルを渡さない</b><p>ギミックの本体はサーバーに置いたまま。お客様のスタコレが、使うたびに読みに行きます。写して配られません。</p></div>
+    <div><b>直せば、全社に効く</b><p>改訂はサーバーで一度だけ。入れた会社すべてに、その日から効きます。解約すれば止まります。</p></div>
+    <div><b>渡すのは、要る分だけ</b><p>お客様の会話から送るのは、そのギミックに要る分だけ。何を送るかは画面で示し、同意をもらいます。</p></div>
+  </div>
+  <div class="ws-lock">
+    <div class="ws-lock-cards" aria-hidden="true">
+      <div class="mx-file"><div class="fn"><span>koumuten-pack</span><span>パッケージ</span></div><div class="fb"><b>工務店パッケージ</b><small>型3つ＋ギミック1つ</small><span class="tagp pp">卸 ¥●●,●●●／1社</span></div></div>
+      <div class="mx-file"><div class="fn"><span>hojokin-gimmick</span><span>ギミック</span></div><div class="fb"><b>補助金・助成金の当たりをつける</b><small>サーバーで動く</small><span class="tagp pp">卸 ¥●●,●●●／1社</span></div></div>
+      <div class="mx-file"><div class="fn"><span>josei-toiawase.md</span><span>型</span></div><div class="fb"><b>助成金の問い合わせへの返し方</b><small>単品でも、パッケージに足しても</small><span class="tagp pp">卸 ¥●,●●●／1社</span></div></div>
+    </div>
+    <div class="ws-lock-msg"><b>公式版の代理店だけが見られます</b><span>中身の目次・卸の価格・入れる手間・改訂の約束</span><a class="btn" href="#join">代理店の登録を相談する</a></div>
+  </div>
+  <p class="mx-note">卸市場は準備中です。上の商品名は、並ぶもののイメージを示す見本です。</p>
+</div></section>
+
+<section class="mx-sec" id="join"><div class="w">
+  <div class="mx-h"><span class="mx-eyebrow">FOR PARTNERS</span><h2>代理店として登録する</h2></div>
+  <div class="mx-two">
+    <div class="mx-box dark">
+      <h3>入れるのは、公式版の代理店</h3>
+      <ul>
+        <li>公式ギミックを載せたスタコレを、月額3万円でお使いの代理店</li>
+        <li>顧問先・取引先にAIの導入を届けたいコンサル・士業・FDE・販売会社が、代理店として登録できます</li>
+        <li>代理店の契約のうえでお使いいただきます（自分で入れる版を使って、お客様向けに入れることはできません）</li>
+      </ul>
+      <a class="btn" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">登録を相談する</a>
+    </div>
+    <div class="mx-box">
+      <h3>届けるときに守ること</h3>
+      <ul>
+        <li>4つの約束：ひとつの窓口／AIが読むのはその案件の記録だけ／役割を変えても読む範囲は広がらない／送るのは本人が確かめて押したときだけ</li>
+        <li>お客様のデータの置き場所と、担い手が見られる範囲を、入れる前にお客様と決める</li>
+        <li>法律・税・社会保険の判断が要るものは、資格のある専門家が受け持つ</li>
+      </ul>
+      <a class="btn line" href="../market/maker/">作る人・届ける人へのご案内</a>
+    </div>
+  </div>
+  <div class="ws-faq">
+    <details><summary>自社の商品を、卸市場で売れますか？</summary><p>売れます。自社で作るか、提携の開発会社に作ってもらい、スタコレの点検（安全・説明どおり・続けられる）を通ったものが卸市場に並びます。ほかの代理店が仕入れて、それぞれのお客様に届けます。</p></details>
+    <details><summary>お客様ごとに、型を直してよいですか？</summary><p>直せます。むしろ、お客様の直しで育つのがスタコレの使い方です。直した中身は、そのお客様の手元に残ります。</p></details>
+    <details><summary>本家と、売り先がぶつかりませんか？</summary><p>本家は場を運営し、型の審査と改訂を受け持ちます。担い手のお客様に、本家が直接売り込むことはしません。</p></details>
+    <details><summary>どうすれば卸市場に入れますか？</summary><p>公式ギミックを載せたスタコレを月額3万円でお使いいただき、代理店として契約すると入れます。</p></details>
+    <details><summary>仕入れの価格は、どこで見られますか？</summary><p>中身・卸の価格・契約の条件は、代理店だけが見られる画面でご案内します。どの代理店にも同じです。お客様への値段は代理店が決めます。</p></details>
+    <details><summary>一般の方向けのマーケットと、何が違いますか？</summary><p>マーケットは、だれでも出品できる個人どうしの売り買いの場で、値段も中身も作り手それぞれです。卸市場は、本家が点検した安定して動くギミックと型を、公式版（月額3万円）の代理店に同じ条件で届ける場です。マーケットに並ぶのはMDファイルの型、卸市場に並ぶのはサーバーで動くギミックが中心です。</p></details>
+  </div>
+</div></section>
+
+<section class="mx-cross"><div class="w">
+  <div><b>自分の仕事に使いたい方は、スタコレマーケットへ</b><span>やり方を1つずつ、無料から買い切りで。</span></div>
+  <a class="btn line" href="../market/">スタコレマーケットへ</a>
+</div></section>
+
+<section class="last"><div class="w">
+  <h2>まず、届けるものを触ってみる。</h2>
+  <p>体験版は登録なしで触れます。お客様への説明にもお使いください。</p>
+  <a class="btn" href="../demo/taiken.html">登録なしで体験する</a>
+  <div style="margin-top:12px"><a class="btn line" href="https://line.me/R/ti/p/@792rwave">代理店の登録を相談する</a></div>
+</div></section>
+
+<footer><div class="w">
+  <p>スタコレ卸市場</p>
+  <p>商品・作り手・価格は、出品のイメージを示す架空の見本です。スタコレは特許出願中です（特許権は未成立）。<a href="../">スタコレのトップへ</a>　<a href="../market/">スタコレマーケット</a></p>
+</div></footer>
+
+</body>
+</html>

@@ -1,39 +1,167 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-reading="h">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>今日は、早く帰れる。｜スタコレの漫画</title>
-<meta name="description" content="残業続きで子どもと遊べない一般事務が、スタコレで専属AIを育て、家族の時間と自分の席を守る読み切り（全20ページ）。">
-<meta property="og:title" content="今日は、早く帰れる。｜スタコレの漫画">
-<meta property="og:description" content="一般事務が、専属AIを育てて家族の時間を取り戻す読み切り（全20ページ）。">
-<meta property="og:image" content="https://mgomita-ui.github.io/korehoshi-site/img/manga-b/jimu.jpg">
-<style>
-:root{--bg:#F4F6FA;--ink:#0B2A5B;--sub:#5F6875;--line:#DCE3EE;--gold:#C2922F}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
-header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
-header .w{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-header a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
-header b{font-size:15px}
-.pages{max-width:760px;margin:0 auto;padding:12px 0 8px}
-.pages img{display:block;width:100%;height:auto;margin:0 auto 10px;background:#fff}
-.end{max-width:760px;margin:0 auto;padding:8px 16px 40px;text-align:center}
-.end p{font-size:15px;line-height:1.8;color:var(--sub);margin-bottom:14px}
-.btn{display:inline-block;background:linear-gradient(135deg,#D9B25A,#9A6B17);color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:14px 28px;font-size:16px}
-.alt{display:block;margin-top:14px;color:var(--ink);font-weight:700;font-size:14px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>今日は、早く帰れる。｜読み切り · 全20ページ</title>
+  <style>
+    :root { color-scheme: dark; font: 100%/1.5 system-ui, "Yu Gothic", Meiryo, sans-serif;
+      color: #f7f6f1; background: #161a18; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { position: sticky; top: 0; z-index: 1; padding: .7rem 1rem; background: #202622;
+      border-bottom: 1px solid #3d4a42; }
+    .header-inner { max-width: 48rem; margin: 0 auto; display: flex; gap: .65rem 1rem;
+      flex-wrap: wrap; justify-content: space-between; align-items: center; }
+    h1 { font-size: clamp(1rem, 4vw, 1.25rem); line-height: 1.2; margin: 0; }
+    p { margin: .15rem 0 0; color: #bccac0; font-size: .9rem; }
+    label { display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; }
+    select { min-height: 2.75rem; min-width: 6.5rem; border: 1px solid #66796d; border-radius: 6px;
+      padding: .45rem .6rem; font: inherit; background: #2f3a34; color: inherit; }
+    main { width: min(100%, 48rem); margin: .8rem auto 2rem; }
+    figure { margin: 0 0 1rem; scroll-margin-top: 8rem; }
+    figure img { display: block; width: 100%; height: auto; background: #262e28; }
+    figcaption { padding: .35rem .75rem 0; text-align: right; font-size: .85rem; color: #bccac0; }
+    .work-cover { margin: 0 0 1.25rem; padding: clamp(1rem, 4.5vw, 2.5rem); background: #f4f0e5; color: #202821;
+      border-top: .3rem solid #637862; scroll-margin-top: 8rem; }
+    .work-cover > * { max-width: 36rem; margin-inline: auto; }
+    .work-cover h2 { margin-block: 0 .6rem; font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: clamp(1.55rem, 6vw, 2.85rem); line-height: 1.24; overflow-wrap: anywhere; }
+    .work-cover p { margin-block: .65rem; color: #27342c; font-size: clamp(.9rem, 3.7vw, 1.05rem); line-height: 1.55; }
+    .work-cover .cover-ratios { margin-block: .8rem; display: grid; gap: .55rem; }
+    .cover-ratios > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .35rem;
+      align-items: end; font-size: clamp(.8rem, 3.5vw, .95rem); }
+    .cover-ratios dt { font-weight: 700; }
+    .cover-ratios dd { margin: 0; white-space: nowrap; }
+    .cover-ratios .ratio-track { grid-column: 1 / -1; height: .38rem; border-radius: 1px;
+      background: linear-gradient(to right, #4e6854 0 var(--manga), #c4b58d var(--manga) 100%); }
+    .cover-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin-block: .9rem 0; }
+    .cover-actions a { color: #2e4937; font-weight: 700; font-size: .9rem; text-underline-offset: .2em; }
+    .cover-actions .read-first { padding: .55rem .8rem; background: #304c39; color: #fff; text-decoration: none; border-radius: .2rem; }
+    .reader-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .7rem; }
+    #reading-mode { min-height: 2.75rem; padding: .4rem .7rem; border: 1px solid #66796d; border-radius: 6px;
+      background: #2f3a34; color: inherit; font: inherit; font-size: .9rem; cursor: pointer; }
+    html[data-reading="h"] body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+    html[data-reading="h"] header { flex: none; }
+    html[data-reading="h"] main { flex: 1; min-height: 0; display: flex; direction: rtl; margin: 0 auto;
+      overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    html[data-reading="h"] main::-webkit-scrollbar { display: none; }
+    html[data-reading="h"] main > * { flex: 0 0 100%; width: 100%; height: 100%; direction: ltr;
+      scroll-margin: 0; scroll-snap-align: start; scroll-snap-stop: always; margin: 0; }
+    html[data-reading="h"] figure { display: grid; grid-template-rows: minmax(0,1fr) auto; }
+    html[data-reading="h"] figure img { height: 100%; min-height: 0; object-fit: contain; background: transparent; }
+    html[data-reading="h"] figcaption { padding-bottom: .3rem; }
+    html[data-reading="h"] .work-cover { height: auto; max-height: 100%; align-self: center; overflow: auto; }
+    @media (max-height: 630px) {
+      .work-cover { padding: .9rem clamp(.9rem, 4vw, 1.75rem); }
+      .work-cover h2 { margin-bottom: .4rem; }
+      .work-cover p { margin-block: .45rem; line-height: 1.5; }
+      .work-cover .cover-ratios { gap: .45rem; margin-block: .55rem; }
+      .cover-actions { margin-top: .6rem; }
+    }
+    @media (max-height: 480px) and (min-width: 570px) {
+      .work-cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        grid-template-areas: "title title" "intro context" "ratios context" "actions context";
+        gap: .35rem 1.15rem; }
+      .work-cover > * { width: 100%; margin: 0 auto; }
+      .work-cover h2 { grid-area: title; font-size: 1.8rem; }
+      .work-cover .cover-intro { grid-area: intro; }
+      .work-cover .cover-ratios { grid-area: ratios; margin: 0; }
+      .work-cover .cover-context { grid-area: context; }
+      .work-cover .cover-actions { grid-area: actions; }
+    }
+    .example-download { color: #d7f0db; text-underline-offset: .2em; }
+  </style>
 </head>
 <body>
-<header><div class="w"><a href="../../">← スタコレ</a><b>今日は、早く帰れる。</b></div></header>
-<main class="pages" id="pages"></main>
-<div class="end">
-  <p>連絡をひとつにまとめて、AIが返信案をつくり、あなたが確認して送る。<br>使うほど、あなたの仕事を覚えた専属AIに育ちます。</p>
-  <a class="btn" href="../../demo/taiken.html">登録なしで体験する →</a>
-  <a class="alt" href="https://oreleve-manga.m-gomita.workers.dev/">もう一つの漫画『全部、俺がやります。』を読む →</a>
-</div>
-<script>
-(function(){var m=document.getElementById('pages');for(var i=1;i<=20;i++){var n=(i<10?'0':'')+i,im=document.createElement('img');im.src='../../img/manga-jimu/p'+n+'.jpg';im.alt=i+'ページ目';im.width=1024;im.height=1536;if(i>2)im.loading='lazy';m.appendChild(im);}})();
-</script>
+  <header><div class="header-inner"><div><h1>今日は、早く帰れる。</h1><p>読み切り · 全20ページ</p></div>
+  <div class="reader-controls"><button id="reading-mode" type="button" aria-label="縦読みに切り替える">縦読み</button><label for="jump">ページへ移動 <select id="jump"><option value="cover">表紙</option><option value="p01">1ページ</option><option value="p02">2ページ</option><option value="p03">3ページ</option><option value="p04">4ページ</option><option value="p05">5ページ</option><option value="p06">6ページ</option><option value="p07">7ページ</option><option value="p08">8ページ</option><option value="p09">9ページ</option><option value="p10">10ページ</option><option value="p11">11ページ</option><option value="p12">12ページ</option><option value="p13">13ページ</option><option value="p14">14ページ</option><option value="p15">15ページ</option><option value="p16">16ページ</option><option value="p17">17ページ</option><option value="p18">18ページ</option><option value="p19">19ページ</option><option value="p20">20ページ</option></select></label></div></div></header>
+  <main><section class="work-cover" id="cover" aria-labelledby="work-cover-title">
+    <h2 id="work-cover-title">今日は、早く帰れる。</h2>
+    <p class="cover-intro">残業続きで子どもと遊べない工務店の事務・高野誠が、スタコレで専属AIを育て、家族の時間と自分の席を守っていく読み切りです。</p>
+    <div class="cover-actions"><a class="read-first" href="#p01">1ページ目を読む</a><a href="https://mgomita-ui.github.io/korehoshi-site/">スタコレのサイトへ</a></div>
+  </section><figure id="p01"><img src="pages/p01.webp" alt="漫画の1ページ目" width="1024" height="1536" loading="eager" decoding="async"><figcaption>1ページ</figcaption></figure><figure id="p02"><img src="pages/p02.webp" alt="漫画の2ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>2ページ</figcaption></figure><figure id="p03"><img src="pages/p03.webp" alt="漫画の3ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>3ページ</figcaption></figure><figure id="p04"><img src="pages/p04.webp" alt="漫画の4ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>4ページ</figcaption></figure><figure id="p05"><img src="pages/p05.webp" alt="漫画の5ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>5ページ</figcaption></figure><figure id="p06"><img src="pages/p06.webp" alt="漫画の6ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>6ページ</figcaption></figure><figure id="p07"><img src="pages/p07.webp" alt="漫画の7ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>7ページ</figcaption></figure><figure id="p08"><img src="pages/p08.webp" alt="漫画の8ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>8ページ</figcaption></figure><figure id="p09"><img src="pages/p09.webp" alt="漫画の9ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>9ページ</figcaption></figure><figure id="p10"><img src="pages/p10.webp" alt="漫画の10ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>10ページ</figcaption></figure><figure id="p11"><img src="pages/p11.webp" alt="漫画の11ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>11ページ</figcaption></figure><figure id="p12"><img src="pages/p12.webp" alt="漫画の12ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>12ページ</figcaption></figure><figure id="p13"><img src="pages/p13.webp" alt="漫画の13ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>13ページ</figcaption></figure><figure id="p14"><img src="pages/p14.webp" alt="漫画の14ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>14ページ</figcaption></figure><figure id="p15"><img src="pages/p15.webp" alt="漫画の15ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>15ページ</figcaption></figure><figure id="p16"><img src="pages/p16.webp" alt="漫画の16ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>16ページ</figcaption></figure><figure id="p17"><img src="pages/p17.webp" alt="漫画の17ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>17ページ</figcaption></figure><figure id="p18"><img src="pages/p18.webp" alt="漫画の18ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>18ページ</figcaption></figure><figure id="p19"><img src="pages/p19.webp" alt="漫画の19ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>19ページ</figcaption></figure><figure id="p20"><img src="pages/p20.webp" alt="漫画の20ページ目" width="1024" height="1536" loading="lazy" decoding="async"><figcaption>20ページ</figcaption></figure></main>
+  <script>
+    const select = document.querySelector('#jump');
+    const modeButton = document.querySelector('#reading-mode');
+    const reader = document.querySelector('main');
+    const pages = Array.from(reader.children);
+    let mode = 'h';
+    try { if (localStorage.getItem('readmode2') === 'v') mode = 'v'; } catch {}
+    function showPage(id) {
+      const page = document.getElementById(id);
+      if (page?.parentElement === reader) {
+        page.scrollIntoView({block: mode === 'h' ? 'nearest' : 'start', inline: 'start'});
+        select.value = id;
+      }
+    }
+    function followHash() {
+      showPage(location.hash.slice(1) || pages[0].id);
+    }
+    function navigate(id) {
+      if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+      showPage(id);
+    }
+    function updatePage() {
+      const readerPosition = reader.getBoundingClientRect();
+      const center = (readerPosition.left + readerPosition.right) / 2;
+      const page = pages.find(item => {
+        const rect = item.getBoundingClientRect();
+        return mode === 'h' ? rect.left <= center && rect.right > center : rect.bottom > innerHeight * .42;
+      });
+      if (page) select.value = page.id;
+    }
+    function applyMode() {
+      document.documentElement.dataset.reading = mode;
+      modeButton.textContent = mode === 'h' ? '縦読み' : '横読み';
+      modeButton.setAttribute('aria-label', mode === 'h' ? '縦読みに切り替える' : '横読みに切り替える');
+    }
+    function step(direction) {
+      const index = pages.findIndex(page => page.id === select.value);
+      const next = pages[index + direction];
+      if (next) showPage(next.id);
+    }
+    select.addEventListener('change', () => navigate(select.value));
+    modeButton.addEventListener('click', () => {
+      const current = select.value;
+      mode = mode === 'h' ? 'v' : 'h';
+      try { localStorage.setItem('readmode2', mode); } catch {}
+      applyMode();
+      showPage(current);
+    });
+    reader.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigate(link.hash.slice(1));
+    });
+    document.addEventListener('keydown', event => {
+      if (mode !== 'h' || event.target.closest('button, select, input, textarea, a') || event.altKey || event.ctrlKey || event.metaKey) return;
+      const direction = {ArrowLeft: 1, ArrowRight: -1, PageDown: 1, PageUp: -1}[event.key];
+      if (direction) {
+        event.preventDefault();
+        step(direction);
+      }
+    });
+    let lastWheel = -Infinity;
+    reader.addEventListener('wheel', event => {
+      if (mode !== 'h' || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || Math.abs(event.deltaY) < 4) return;
+      const cover = event.target.closest('.work-cover');
+      const canScroll = cover && (event.deltaY > 0 ? cover.scrollTop + cover.clientHeight < cover.scrollHeight - 1 : cover.scrollTop > 0);
+      if (canScroll) return;
+      event.preventDefault();
+      if (performance.now() - lastWheel < 280) return;
+      lastWheel = performance.now();
+      step(Math.sign(event.deltaY));
+    }, {passive: false});
+    reader.addEventListener('scroll', updatePage, {passive: true});
+    window.addEventListener('scroll', updatePage, {passive: true});
+    window.addEventListener('resize', updatePage);
+    window.addEventListener('hashchange', followHash);
+    window.addEventListener('popstate', followHash);
+    applyMode();
+    followHash();
+  </script>
 </body>
 </html>

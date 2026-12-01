@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案件の予定をカレンダーに入れる｜スタコレ スターターキット</title>
+<meta name="description" content="受注が決まった会話の撮影日・締切・公開日を、確かめてから入れる（雨来ズ。さん作）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>:root{--blue:#0B2A5B;--sky:#1F5FBF;--soft:#EEF4FC;--ink:#2b3445;--ink2:#5F6875;--line:#dfe6f1;--gold:#C2922F;--gold-soft:#F7F0DF;--bg:#fff;--code:#f4f6fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#9db8e6;--sky:#7fa8ec;--soft:#18223a;--ink:#e6eaf2;--ink2:#a7b0c0;--line:#2b3550;--gold:#d9ae55;--gold-soft:#2c2616;--bg:#0f1524;--code:#1a2236}}
+:root[data-theme="dark"]{--blue:#9db8e6;--sky:#7fa8ec;--soft:#18223a;--ink:#e6eaf2;--ink2:#a7b0c0;--line:#2b3550;--gold:#d9ae55;--gold-soft:#2c2616;--bg:#0f1524;--code:#1a2236}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:16px;line-height:1.8}
+a{color:var(--sky)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.brand{color:var(--blue);text-decoration:none;font-weight:700;display:flex;align-items:center;gap:8px}
+.brand b{font-weight:900}
+.mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--blue);color:var(--bg);font-size:15px;font-weight:900}
+.upd{font-size:13px;color:var(--ink2)}
+.hero{background:var(--soft);padding:48px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;margin:0 0 12px;padding:2px 12px;border-radius:99px;background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:14px}
+h1{margin:0 0 16px;color:var(--blue);font-size:clamp(32px,6vw,48px);line-height:1.25;font-weight:900}
+.sub{max-width:640px;margin:0 0 24px;color:var(--ink)}
+.dlbar{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 18px;border-radius:10px;background:var(--blue);color:var(--bg);text-decoration:none;font-weight:700;line-height:1.35}
+.btn small{font-weight:400;font-size:12px;opacity:.85}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.steps>li{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.steps>li>div{min-width:0}
+.sn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font-weight:900}
+.card{display:flex;align-items:center;gap:12px;margin-top:8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover{border-color:var(--sky)}
+.card .ct{display:flex;flex-direction:column;flex:1;min-width:0}
+.card .ct b{color:var(--blue)}
+.card .ct span{font-size:14px;color:var(--ink2);line-height:1.6}
+.card .go{color:var(--sky);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 12px}
+.how table{border-collapse:collapse;width:100%}
+.how th{width:64px;text-align:left;vertical-align:top;color:var(--blue);padding:10px 8px 10px 0;border-top:1px solid var(--line)}
+.how td{padding:10px 0;border-top:1px solid var(--line)}
+.note{margin:16px 0 0;padding:12px 16px;border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:0 8px 8px 0;font-size:15px}
+.page{padding-top:16px;padding-bottom:40px}
+.crumb{font-size:14px;color:var(--ink2);margin-bottom:16px}
+.doc{min-width:0;overflow-wrap:anywhere}
+.doc h1{font-size:clamp(26px,5vw,34px);margin:16px 0}
+.doc h2{font-size:22px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.doc h3{color:var(--blue);font-size:18px;margin:24px 0 8px}
+.doc table{display:block;overflow-x:auto;border-collapse:collapse;margin:12px 0;font-size:15px;max-width:100%}
+.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--soft)}
+.doc code{background:var(--code);padding:1px 6px;border-radius:4px;font-size:.92em}
+.doc pre{background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;line-height:1.5}
+.doc pre code{padding:0;background:none}
+.doc blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--gold);background:var(--gold-soft)}
+.doc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.pager a{font-weight:700;text-decoration:none}
+.foot{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--ink2);font-size:13px}
+.print .doc{font-size:14px}
+@media print{.top,.foot,.dlbar,.pager,.crumb{display:none}body{background:#fff;color:#222}.doc pre,.doc code{background:#f4f6fa}}
+@media (max-width:560px){.hero{padding:32px 0 28px}.btn{flex:1 1 100%}}
+.btn.line{background:#06c755;color:#fff}
+.agree{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.more{margin:16px 0 0;font-size:15px}
+.top .upd{text-decoration:none}
+.chlist{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.chlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.chlist .tag{flex:none;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--blue)}
+.chlist .in .tag{background:var(--blue);color:var(--bg)}
+.chlist .add .tag{background:var(--gold-soft);color:var(--gold)}
+.chlist .soon{color:var(--ink2)}
+.gimmicks .card{margin-top:8px}
+
+.agreebox{display:flex;align-items:center;gap:8px;width:100%;font-size:15px;font-weight:700;color:var(--blue);margin:0 0 4px}
+.agreebox input{width:20px;height:20px;accent-color:#0B2A5B}
+.btn.off{opacity:.45;cursor:not-allowed}
+
+.mg{padding-top:8px}
+.mg-lead{margin:0 0 14px;color:var(--ink2)}
+.mg-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mg-row a{display:flex;flex-direction:column;text-decoration:none;color:var(--blue);font-weight:700;font-size:14px;gap:6px}
+.mg-row img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);box-shadow:0 8px 20px rgba(11,42,91,.12)}
+.mg-more{display:inline-block;margin-top:14px;font-weight:700;color:var(--sky)}
+@media (max-width:640px){.mg-row{grid-template-columns:repeat(2,1fr)}}
+
+.k3{list-style:none;margin:20px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.k3 li{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px;font-weight:700;color:var(--blue);font-size:15px}
+.k3 span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:var(--bg);font-size:13px}
+.dlsec{margin-top:8px;padding:28px 24px;border:2px solid var(--blue);border-radius:16px}
+.dlsec h2{margin-top:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><span class="mark">ス</span>スタコレ <b>スターターキット</b></a><a class="upd" href="../../">スタコレのサイトへ</a></div></header>
+<main class="wrap page">
+<nav class="crumb"><a href="../">スターターキット</a> ／ 案件の予定をカレンダーに入れる</nav>
+<div class="dlbar">
+  <a class="btn" href="../files/%E3%82%AE%E3%83%9F%E3%83%83%E3%82%AF_13_%E6%A1%88%E4%BB%B6%E3%81%AE%E4%BA%88%E5%AE%9A%E3%82%92%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B.md" download="ギミック_13_案件の予定をカレンダーに入れる.md">MD をダウンロード<small>AI に渡す用</small></a>
+  <a class="btn ghost" href="../files/%E3%82%AE%E3%83%9F%E3%83%83%E3%82%AF_13_%E6%A1%88%E4%BB%B6%E3%81%AE%E4%BA%88%E5%AE%9A%E3%82%92%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B.pdf" download="ギミック_13_案件の予定をカレンダーに入れる.pdf">PDF をダウンロード<small>人が読む用</small></a>
+</div>
+<article class="doc"><h1>ギミック：案件の予定をカレンダーに入れる</h1>
+<p>受注が決まった会話から、撮影日・締切・公開日などの決まった日付を拾い、確かめてからカレンダーに入れます。</p>
+<p>雨来ズ。さんが自分の版で作った改良をもとに、ギミックの形にしたものです。</p>
+<h2>頼み方</h2>
+<p>「<code>setup/ギミック/13_案件の予定をカレンダーに入れる.md</code> をやって」</p>
+<p>会話を決めて頼むとき：「○○の案件の予定をカレンダーに入れて」</p>
+<h2>最初に1回だけ決めること</h2>
+<ul>
+<li><strong>入れ先のカレンダー</strong>を本人に聞き、<code>.deal-calendar</code> に書いておく。<ul>
+<li>Claude に Google カレンダーのコネクタがあれば、共有カレンダーにも入れられます。共有カレンダーは、コネクタでつないだアカウントに「予定の変更」の権限で共有しておきます（共有していないと「カレンダーが見つかりません」になります）。</li>
+<li>コネクタが無ければ、受信箱の橋のアカウントの、いつものカレンダーに入れます（下の「コネクタが無いとき」）。</li>
+</ul>
+</li>
+</ul>
+<h2>AI がやること</h2>
+<ol>
+<li><strong>会話を選ぶ。</strong> 名前を言われたらその会話。言われなければ <code>GET /threads</code> で最近動いた会話から、<strong>受注が決まったもの</strong>だけを選ぶ。<ul>
+<li>受注が決まった＝相手が正式に発注した、またはこちらが条件をのんで受けると伝えた。</li>
+<li>相談中・見積もり中・候補日を出しただけの会話は選ばない。</li>
+</ul>
+</li>
+<li><strong>最初から最後まで読む。</strong> <code>node scripts/read-thread.mjs &quot;&lt;会話ID&gt;&quot;</code> で読み、決まった日付を拾う。<ul>
+<li>撮影日・初稿の締切・納品日・公開日・競合の制限期間 など。</li>
+<li>こちらが最後に送った返事も読む（決まった日付は、こちらのまとめの返事に書かれていることが多い）。</li>
+<li>「〜あたり」「調整中」の日付は拾わない。</li>
+</ul>
+</li>
+<li><strong>一覧で見せる。</strong> 種類・題・日付・根拠になった一文を並べ、入れるものを本人に選んでもらう。<ul>
+<li>題は「【撮影】相手の名前 案件名」の形。</li>
+<li>共有カレンダーは他の人も見るので、題と説明に金額を書かない。</li>
+</ul>
+</li>
+<li><strong>選ばれたものだけ入れる。</strong><ul>
+<li>コネクタがあるとき：<code>.deal-calendar</code> のカレンダーに、<strong>終日の予定</strong>で入れる。競合の制限期間のような期間は、その期間ずっとにする。説明に「スタコレの会話「○○」から入れました」と書く。</li>
+</ul>
+</li>
+<li><strong>控えをメモに足す。</strong> 入れた予定（題・日付・入れ先・予定のID）を、その会話のメモの末尾に足す。<ul>
+<li><code>GET /thread?id=&lt;会話ID&gt;</code> の <code>note.human</code>（人のメモ）を読んでから、末尾に足した全文を <code>POST /note</code> で保存する（<code>POST /note</code> は人のメモを丸ごと置き換えるため）。</li>
+<li>次にこの会話を見るときは、先にメモの控えを読み、<strong>同じ予定を二度入れない</strong>。日付が変わっていたら、前の予定を動かすか消すかを本人に聞く。</li>
+</ul>
+</li>
+<li><strong>取り消すとき。</strong> 控えの予定のIDで消す（コネクタなら削除、コネクタが無いときは下の口）。消したら控えにも「取り消し」と書く。</li>
+</ol>
+<h2>コネクタが無いとき</h2>
+<p>受信箱の口 <code>POST $BASE/calendar/ask</code> に <code>{&quot;id&quot;:&quot;&lt;会話ID&gt;&quot;,&quot;title&quot;:&quot;&lt;題&gt;&quot;,&quot;start&quot;:&quot;2026-12-05 10:00&quot;,&quot;end&quot;:&quot;2026-12-05 10:30&quot;}</code> で入れます。</p>
+<ul>
+<li>入るのは、橋のアカウントのいつものカレンダーです。共有カレンダーと終日の予定には入れられません。</li>
+<li>時刻は本人に決めてもらう（例：その日の 9:00〜9:15 を目印にする）。</li>
+<li>期間（競合の制限期間など）は、始まりの日と終わりの日の2つの予定に分ける。</li>
+<li>返ってくる <code>entry.eventId</code> を控えに書く。取り消しは <code>POST $BASE/calendar/auto/undo</code> に <code>{&quot;eventId&quot;:&quot;&lt;予定のID&gt;&quot;}</code>。</li>
+</ul>
+<h2>決まり</h2>
+<ul>
+<li>黙って入れない。一覧を見せて、本人が選んだものだけ入れる。</li>
+<li>受注が決まっていない会話の日付は入れない。</li>
+<li>相手に何かを送ることはしない。</li>
+</ul>
+</article>
+<nav class="pager"><a href="gm-obsidian.html">← 決まりをObsidianに写す</a><span></span></nav>
+</main>
+<footer class="foot"><div class="wrap">自分で入れる版は無料・自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年12月2日（本体の版 20261130b）</div></footer>
+</body>
+</html>

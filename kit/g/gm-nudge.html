@@ -109,27 +109,39 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 <p>相手にお願いしたまま止まっていることを見つけ、角の立たない催促の下書きを作ります。</p>
 <h2>頼み方</h2>
 <p>「<code>setup/ギミック/03_催促の文面.md</code> をやって」</p>
+<p>日数を変えるとき：「5日返事がない会話で、催促の文面をやって」（言われなければ3日）</p>
 <h2>AI がやること</h2>
 <ol>
-<li><code>GET /threads</code> の <code>tasks</code> で、<strong>相手にやってもらうこと</strong>（<code>side</code> が <code>theirs</code>）のうち、期限を過ぎたもの・3日以上動きがないものを集める。</li>
-<li>それぞれの会話を <code>node scripts/read-thread.mjs</code> で読み、<ul>
+<li><strong>止まっているものを2つの道で集める。</strong><ul>
+<li><strong>やることから</strong>：<code>GET /threads</code> の <code>tasks</code> で、<strong>相手にやってもらうこと</strong>（<code>side</code> が <code>theirs</code>）のうち、期限を過ぎたもの・3日以上動きがないもの。</li>
+<li><strong>返事が来ない会話から</strong>：<code>GET /threads</code> の会話のうち、最後の動き（<code>last_message_at</code>）が3日以上前で30日以内のもの。それぞれ <code>node scripts/read-thread.mjs</code> で読み、<strong>最後の発言がこちら</strong>で、そのあと相手から返事が無いものだけ残す。保留にしている会話（<code>hold_until</code> が入っているもの）は外す。</li>
+<li>同じ会話が両方に入ったら、1つにまとめる。</li>
+</ul>
+</li>
+<li>それぞれの会話を読み、<ul>
 <li>最後に何をお願いしたか</li>
-<li>相手から何か返ってきているか（返っていれば催促しない）
+<li>相手から何か返ってきているか（返っていれば催促しない）</li>
+<li>「ありがとうございました」のように、こちらのお礼で終わっているだけではないか（それなら催促しない）
 を確かめる。</li>
 </ul>
 </li>
 <li>催促が要るものだけ、<code>POST /draft</code> に <code>{&quot;id&quot;:&quot;&lt;会話ID&gt;&quot;,&quot;instruction&quot;:&quot;催促。責めずに、何をいつまでにお願いしたいかを1つだけ&quot;,&quot;skill&quot;:&quot;nudge&quot;}</code> で下書きを作る。</li>
 <li>一覧で見せる：相手・お願いしたこと・止まっている日数・下書きの全文。</li>
 </ol>
+<h2>気をつけること</h2>
+<ul>
+<li>Gmail のアプリから直接返したメールは、受信箱に「こちらの送信」として残らないことがあります。返事が来ていない一覧に、もう返した会話が出ていたら、本人に聞いてから外す。</li>
+</ul>
 <h2>決まり</h2>
 <ul>
 <li>1回の催促で頼むことは1つだけ。</li>
 <li>「何度も」「至急」など、相手を責める言葉は使わない。</li>
 <li>置くのは本人が OK したものだけ。送るのは本人。</li>
 </ul>
+<p>「返事が来ない会話から」の見つけ方は、雨来ズ。さんの改良をもとにしています。</p>
 </article>
 <nav class="pager"><a href="gm-drafts.html">← 返信の下書きまとめ</a><a href="gm-minutes.html">議事録からやること →</a></nav>
 </main>
-<footer class="foot"><div class="wrap">自分で入れる版は無料・自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年11月30日（本体の版 20261130b）</div></footer>
+<footer class="foot"><div class="wrap">自分で入れる版は無料・自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年12月2日（本体の版 20261130b）</div></footer>
 </body>
 </html>

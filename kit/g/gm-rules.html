@@ -111,7 +111,7 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 <h2>AI がやること</h2>
 <ol>
 <li>見比べる2つをそろえる。<ul>
-<li><strong>AI の下書き</strong>：このチャットで置いた送る前の下書き。<code>GET /prep-set?id=&lt;会話ID&gt;&amp;setId=&lt;setId&gt;</code> の <code>set.text</code>（<code>setId</code> は <code>prep-send.mjs</code> が置いたときに出したもの。送ったあとも14日残る）。</li>
+<li><strong>AI の下書き</strong>：このチャットで置いた送る前の下書きの本文。受信箱で送ると下書きは消えるので、<code>GET /prep-set</code> ではあとから読めない。下書きを置くときに、置いた本文をこのチャットに残しておき、それを使う。</li>
 <li><strong>送った文</strong>：<code>node scripts/read-thread.mjs &quot;&lt;会話ID&gt;&quot;</code> で、下書きを置いたあとにこちらが送った発言。</li>
 </ul>
 </li>
@@ -168,7 +168,7 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 <h2>本人に貼ってもらうとき</h2>
 <ul>
 <li>送った文が受信箱に見当たらない（受信箱の外から送った など）→ 送った文を貼ってもらう。</li>
-<li>置いた下書きが見つからない（14日を過ぎた、置かずにチャットで見せただけで流れた など）→ 元の下書きを貼ってもらう。どちらも無ければ見比べない。</li>
+<li>置いた本文がこのチャットに残っていない（別のチャットで置いた、会話が長くなって流れた など）→ 元の下書きを貼ってもらう。どちらも無ければ見比べない。</li>
 </ul>
 </article>
 <nav class="pager"><a href="gm-night.html">← 夜の片付け</a><a href="gm-obsidian.html">決まりをObsidianに写す →</a></nav>

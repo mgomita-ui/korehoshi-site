@@ -102,7 +102,7 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 <main class="wrap page">
 <nav class="crumb"><a href="../">スターターキット</a> ／ スタコレを立ち上げる</nav>
 <article class="doc"><h1>スタコレ（受信箱）立ち上げ手順</h1>
-<p>この受信箱の仕組みを、ご自分の公式LINE用に立てる手順です。
+<p>この受信箱の仕組みを、ご自分用に立てる手順です。公式LINE・チャットワーク・メールのうち、使うものだけをつなぎます（LINE は無くても使えます）。
 データ・ログイン・鍵はすべて別になります。ほかの受信箱とは何も共有しません。</p>
 <p>所要時間の目安：1〜2時間（LINE と Cloudflare の登録が済んでいれば30分ほど）</p>
 <hr>
@@ -132,10 +132,13 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 <td>使った分。1日数十件なら数千円程度</td>
 </tr>
 <tr>
-<td>LINE 公式アカウント</td>
+<td>LINE 公式アカウント（使うなら）</td>
 <td>無料プランは月200通まで。超えるならライトプラン</td>
 </tr>
 </tbody></table>
+<blockquote>
+<p>Cloudflare の無料プランでも、試しに動かすことはできます。ただし毎日使うなら、Workers 有料プラン（月5ドルほど）を前提にしてください。無料プランは、データの書き込みが1日1,000回まで、1回の処理の時間（CPU）が10ミリ秒までなので、連絡が増えると取り込みや AI の処理が途中で止まることがあります。</p>
+</blockquote>
 <hr>
 <h2>1. 用意するもの</h2>
 <ol>
@@ -145,7 +148,7 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 </ul>
 </li>
 <li><strong>Claude の API キー</strong>（<a href="https://console.anthropic.com">https://console.anthropic.com</a> →［API Keys］）</li>
-<li><strong>LINE 公式アカウント</strong>と、<strong>LINE Developers の Messaging API チャネル</strong><ul>
+<li>（LINE を使うなら）<strong>LINE 公式アカウント</strong>と、<strong>LINE Developers の Messaging API チャネル</strong><ul>
 <li>LINE Official Account Manager で公式アカウントを作る</li>
 <li>［設定］→［Messaging API］→「Messaging API を利用する」</li>
 <li>LINE Developers（<a href="https://developers.line.biz">https://developers.line.biz</a>）で、そのチャネルを開けることを確かめる</li>
@@ -203,7 +206,7 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 </tr>
 </tbody></table>
 <p>データの置き場所を作り、テーブルを用意し、公開まで自動で進みます。
-最後に <strong>受信箱のURL</strong> と <strong>LINE の Webhook URL</strong> が表示されるので、控えてください。
+最後に <strong>受信箱のURL</strong> と <strong>LINE の Webhook URL</strong>（LINE を使うときだけ使います）が表示されるので、控えてください。
 何度実行しても大丈夫です（済んだところは飛ばします）。</p>
 <hr>
 <h2>5. 鍵を入れる（ダッシュボードで）</h2>
@@ -225,12 +228,12 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 <tr>
 <td><code>LINE_CHANNEL_SECRET</code></td>
 <td>LINE Developers →［チャネル基本設定］→ チャネルシークレット</td>
-<td>必須</td>
+<td>LINE を使うなら</td>
 </tr>
 <tr>
 <td><code>LINE_CHANNEL_ACCESS_TOKEN</code></td>
 <td>LINE Developers →［Messaging API設定］→ チャネルアクセストークン（長期）を発行</td>
-<td>必須</td>
+<td>LINE を使うなら</td>
 </tr>
 <tr>
 <td><code>INBOX_API_TOKEN</code></td>
@@ -252,7 +255,8 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 <p><strong>PowerShell の <code>wrangler secret put</code> は使わないでください。</strong> 伏せ字入力で貼り付けが効かず、1文字しか入らない事故が起きています。必ずダッシュボードのフォームで入れてください。</p>
 </blockquote>
 <hr>
-<h2>6. LINE 側の設定</h2>
+<h2>6. LINE 側の設定（LINE を使う方だけ）</h2>
+<p>LINE を使わないなら、6. は飛ばして 7. へ進んでください。</p>
 <p>LINE Developers →［Messaging API設定］</p>
 <ol>
 <li><strong>Webhook URL</strong> に、4. で表示された <code>https://…workers.dev/line/webhook</code> を入れて［更新］→［検証］で「成功」</li>
@@ -272,10 +276,16 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 <li>で表示された <code>…/inbox</code> を開き、<strong>パスワードを決める</strong></li>
 </ol>
 </li>
-<li>右上の［接続確認］で、LINE・Claude が「繋がりました」になっているか確かめる</li>
-<li>スマホから自分の公式LINEを友だち追加して、ひとこと送る → 受信箱に出れば成功</li>
+<li>右上の［接続確認］で、Claude が「繋がりました」になっているか確かめる（LINE を使うなら LINE も）。LINE を使わないときは、LINE の行が「つないでいません」のままで問題ありません</li>
+<li>（LINE を使うなら）スマホから自分の公式LINEを友だち追加して、ひとこと送る → 受信箱に出れば成功</li>
 </ol>
-<p><strong>自分の LINE userId を入れる（本人への名指しに気づくため）</strong></p>
+<p><strong>LINE を使わないときの確かめ方</strong></p>
+<ul>
+<li>メールなら、8. で Google の橋をつなぎ、自分の別のアドレスから1通送ります。受信箱の一覧の上の「メールをいま取り込む」（封筒の形）を押して、受信箱に出れば成功です</li>
+<li>チャットワークなら、<code>CHATWORK_API_TOKEN</code> を入れ、ほかの人に自分あて（TO）で1通送ってもらいます。受信箱の一覧の上の「チャットワークをいま巡回」（マウスを乗せると名前が出ます）を押して、受信箱に出れば成功です。［接続確認］で「チャットワーク: OK」も確かめます</li>
+<li>くわしくは <code>setup/つなぐ/</code> の「メール_Gmail」「チャットワーク」の手順書を見てください</li>
+</ul>
+<p><strong>（LINE を使う方だけ）自分の LINE userId を入れる（本人への名指しに気づくため）</strong></p>
 <pre><code>node scripts/my-line-id.mjs
 </code></pre>
 <p>出てきた自分の行の <code>U…</code> を、<code>wrangler.jsonc</code> の <code>&quot;OWNER_USER_ID&quot;: &quot;&quot;</code> に入れて：</p>
@@ -290,7 +300,7 @@ h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
 <li>左の歯車［プロジェクトの設定］→［スクリプト プロパティ］→ <code>TOKEN</code> に長いランダムな文字列を入れる</li>
 <li>［デプロイ］→［新しいデプロイ］→ 種類「ウェブアプリ」、実行ユーザー「自分」、アクセス「全員」→ 承認</li>
 <li>出てきた <code>/exec</code> の URL を <code>GOOGLE_BRIDGE_URL</code> に、3. の文字列を <code>GOOGLE_BRIDGE_TOKEN</code> に（5. と同じくダッシュボードで）</li>
-<li>受信箱の［接続確認］で「（メールアドレス）として繋がりました」になれば完了</li>
+<li>鍵を保存して1分ほどしたら、受信箱の一覧の上の「メールをいま取り込む」（封筒の形。見当たらなければ［⋯その他］の中）を押し、［⋯その他］→［接続確認］で確かめる。「メール: OK」と「（メールアドレス）として繋がりました」が出て、「メール：最後の巡回は」の行に「メール ○件中 ○件」が出ていれば完了。エラーの文が出たら、<code>setup/つなぐ/メール_Gmail.md</code> のやること5を見る</li>
 </ol>
 <p><strong>コードを直したときは</strong>［デプロイを管理］→ 鉛筆 → バージョン「新バージョン」で更新します。
 ［新しいデプロイ］を使うと URL が変わるので使わないでください。</p>
@@ -340,6 +350,6 @@ npm run deploy
 </article>
 <nav class="pager"><a href="start.html">← はじめに</a><a href="line-official.html">LINE公式アカウント →</a></nav>
 </main>
-<footer class="foot"><div class="wrap">自分で入れる版は自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年12月2日（本体の版 20261130b）</div></footer>
+<footer class="foot"><div class="wrap">自分で入れる版は自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年12月3日（本体の版 20261203b）</div></footer>
 </body>
 </html>

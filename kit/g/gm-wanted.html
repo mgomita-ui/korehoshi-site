@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>受けたい営業を拾い直す｜スタコレ スターターキット</title>
+<meta name="description" content="受けたい営業を拾い直す">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>:root{--blue:#0B2A5B;--sky:#1F5FBF;--soft:#EEF4FC;--ink:#2b3445;--ink2:#5F6875;--line:#dfe6f1;--gold:#C2922F;--gold-soft:#F7F0DF;--bg:#fff;--code:#f4f6fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#9db8e6;--sky:#7fa8ec;--soft:#18223a;--ink:#e6eaf2;--ink2:#a7b0c0;--line:#2b3550;--gold:#d9ae55;--gold-soft:#2c2616;--bg:#0f1524;--code:#1a2236}}
+:root[data-theme="dark"]{--blue:#9db8e6;--sky:#7fa8ec;--soft:#18223a;--ink:#e6eaf2;--ink2:#a7b0c0;--line:#2b3550;--gold:#d9ae55;--gold-soft:#2c2616;--bg:#0f1524;--code:#1a2236}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:16px;line-height:1.8}
+a{color:var(--sky)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.brand{color:var(--blue);text-decoration:none;font-weight:700;display:flex;align-items:center;gap:8px}
+.brand b{font-weight:900}
+.mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--blue);color:var(--bg);font-size:15px;font-weight:900}
+.upd{font-size:13px;color:var(--ink2)}
+.hero{background:var(--soft);padding:48px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;margin:0 0 12px;padding:2px 12px;border-radius:99px;background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:14px}
+h1{margin:0 0 16px;color:var(--blue);font-size:clamp(32px,6vw,48px);line-height:1.25;font-weight:900}
+.sub{max-width:640px;margin:0 0 24px;color:var(--ink)}
+.dlbar{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 18px;border-radius:10px;background:var(--blue);color:var(--bg);text-decoration:none;font-weight:700;line-height:1.35}
+.btn small{font-weight:400;font-size:12px;opacity:.85}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.steps>li{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.steps>li>div{min-width:0}
+.sn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font-weight:900}
+.card{display:flex;align-items:center;gap:12px;margin-top:8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover{border-color:var(--sky)}
+.card .ct{display:flex;flex-direction:column;flex:1;min-width:0}
+.card .ct b{color:var(--blue)}
+.card .ct span{font-size:14px;color:var(--ink2);line-height:1.6}
+.card .go{color:var(--sky);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 12px}
+.how table{border-collapse:collapse;width:100%}
+.how th{width:64px;text-align:left;vertical-align:top;color:var(--blue);padding:10px 8px 10px 0;border-top:1px solid var(--line)}
+.how td{padding:10px 0;border-top:1px solid var(--line)}
+.note{margin:16px 0 0;padding:12px 16px;border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:0 8px 8px 0;font-size:15px}
+.page{padding-top:16px;padding-bottom:40px}
+.crumb{font-size:14px;color:var(--ink2);margin-bottom:16px}
+.doc{min-width:0;overflow-wrap:anywhere}
+.doc h1{font-size:clamp(26px,5vw,34px);margin:16px 0}
+.doc h2{font-size:22px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.doc h3{color:var(--blue);font-size:18px;margin:24px 0 8px}
+.doc table{display:block;overflow-x:auto;border-collapse:collapse;margin:12px 0;font-size:15px;max-width:100%}
+.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--soft)}
+.doc code{background:var(--code);padding:1px 6px;border-radius:4px;font-size:.92em}
+.doc pre{background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;line-height:1.5}
+.doc pre code{padding:0;background:none}
+.doc blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--gold);background:var(--gold-soft)}
+.doc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.pager a{font-weight:700;text-decoration:none}
+.foot{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--ink2);font-size:13px}
+.print .doc{font-size:14px}
+@media print{.top,.foot,.dlbar,.pager,.crumb{display:none}body{background:#fff;color:#222}.doc pre,.doc code{background:#f4f6fa}}
+@media (max-width:560px){.hero{padding:32px 0 28px}.btn{flex:1 1 100%}}
+.btn.line{background:#06c755;color:#fff}
+.agree{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.more{margin:16px 0 0;font-size:15px}
+.top .upd{text-decoration:none}
+.chlist{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.chlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.chlist .tag{flex:none;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--blue)}
+.chlist .in .tag{background:var(--blue);color:var(--bg)}
+.chlist .add .tag{background:var(--gold-soft);color:var(--gold)}
+.chlist .soon{color:var(--ink2)}
+.gimmicks .card{margin-top:8px}
+
+.agreebox{display:flex;align-items:center;gap:8px;width:100%;font-size:15px;font-weight:700;color:var(--blue);margin:0 0 4px}
+.agreebox input{width:20px;height:20px;accent-color:#0B2A5B}
+.btn.off{opacity:.45;cursor:not-allowed}
+
+.mg{padding-top:8px}
+.mg-lead{margin:0 0 14px;color:var(--ink2)}
+.mg-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mg-row a{display:flex;flex-direction:column;text-decoration:none;color:var(--blue);font-weight:700;font-size:14px;gap:6px}
+.mg-row img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);box-shadow:0 8px 20px rgba(11,42,91,.12)}
+.mg-more{display:inline-block;margin-top:14px;font-weight:700;color:var(--sky)}
+@media (max-width:640px){.mg-row{grid-template-columns:repeat(2,1fr)}}
+
+.k3{list-style:none;margin:20px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.k3 li{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px;font-weight:700;color:var(--blue);font-size:15px}
+.k3 span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:var(--bg);font-size:13px}
+.dlsec{margin-top:8px;padding:28px 24px;border:2px solid var(--blue);border-radius:16px}
+.dlsec h2{margin-top:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><span class="mark">ス</span>スタコレ <b>スターターキット</b></a><a class="upd" href="../../">スタコレのサイトへ</a></div></header>
+<main class="wrap page">
+<nav class="crumb"><a href="../">スターターキット</a> ／ 受けたい営業を拾い直す</nav>
+<article class="doc"><h1>ギミック：受けたい営業を拾い直す</h1>
+<p>受信箱は、営業や一斉の案内を「返信不要」に片付けます。
+その中に、事務所のきまりで「受けたい」「条件を聞く」としている種類の依頼（有償の案件・タイアップ・コラボなど）が混ざっていないかを見直します。</p>
+<p>雨来ズ。さんが自分の版で作った改良をもとに、ギミックの形にしたものです。</p>
+<h2>頼み方</h2>
+<p>「<code>setup/ギミック/15_受けたい営業を拾い直す.md</code> をやって」</p>
+<p>日数を変えるとき：「14日分、受けたい営業を拾い直して」（言われなければ7日）</p>
+<h2>AI がやること</h2>
+<ol>
+<li><strong>きまりを読む。</strong> <code>GET /house-note</code> で共通のきまりを読む。事業を分けて使っていれば <code>GET /house-note?account=&lt;事業のID&gt;</code> も読む。<ul>
+<li>きまりに、受けたい・返事をする・条件を聞く種類の依頼や営業が書かれていなければ、ここで止めて「きまりに受けたい営業の種類が書かれていません」と伝える。書き方の例を1つ見せてもよい（例：「有償のタイアップ・PR案件の依頼には、条件を聞く返事をする」）。</li>
+</ul>
+</li>
+<li><strong>返信不要に片付いた会話を集める。</strong> <code>GET /threads</code> の会話のうち、最後の動きが7日以内で、<code>status</code> が <code>done</code> か <code>archived</code>、保留（<code>hold_until</code>）が空で、次のどちらかに当たるもの。<ul>
+<li>AI の行き先の <code>kind</code> が <code>noreply</code>。<code>prep_dest</code> は JSON の文字列なので、<code>JSON.parse</code> してから <code>kind</code> を見る。</li>
+<li><code>prep_dest</code> が空。メールの返信不要は、行き先を作らずにそのままアーカイブされるため、こちらがいちばん多い。</li>
+<li><code>kind</code> が <code>reply</code>・<code>mine</code>・<code>assign</code>・<code>wait</code>・<code>hold</code> のものは外す（別の形で扱っている）。</li>
+<li>こちらがもう返した会話（<code>read-thread.mjs</code> で最後がこちらの発言）は外す。</li>
+</ul>
+</li>
+<li><strong>きまりと照らす。</strong> 要約で見当がつかないものは <code>node scripts/read-thread.mjs &quot;&lt;会話ID&gt;&quot;</code> で読む。きまりで受けたい種類に当たるものだけ残す。<ul>
+<li>通知・一斉配信・相槌は残さない。</li>
+<li>きまりで「受けない」「断る」とされている種類は、残さない。ただし断りの返事が要りそうなら、別に1行で知らせる。</li>
+</ul>
+</li>
+<li><strong>一覧で見せる。</strong> 相手・届いた日・どんな依頼か（1行）・きまりのどの一文に当たるか。</li>
+<li><strong>本人が選んだものだけ要対応に戻す。</strong> <code>POST /status</code> に <code>{&quot;id&quot;:&quot;&lt;会話ID&gt;&quot;,&quot;status&quot;:&quot;open&quot;}</code>。<ul>
+<li>返事で進められるものは、本人が頼めば下書きを作る（<code>POST /draft</code> 本文 <code>{&quot;id&quot;:&quot;&lt;会話ID&gt;&quot;,&quot;instruction&quot;:&quot;&lt;どう書くか&gt;&quot;}</code>。文面を返すだけなので、全文を見せて OK なら <code>prep-send.mjs</code> で置く）。</li>
+<li>金額や受けるかの判断が先に要るものは、決めることを1行で添えるだけにする。</li>
+</ul>
+</li>
+</ol>
+<h2>決まり</h2>
+<ul>
+<li>黙って要対応に戻さない。一覧を見せて、本人が選んだものだけ戻す。</li>
+<li>送らない。</li>
+<li>同じ相手が何度も拾われるなら、その相手をきまりに書くかを本人に聞く（入れるのは OK のあと。<code>POST /rule</code> 本文 <code>{&quot;text&quot;:&quot;&lt;一文&gt;&quot;,&quot;scope&quot;:&quot;common&quot;}</code>。事業のきまりなら <code>{&quot;text&quot;:&quot;&lt;一文&gt;&quot;,&quot;scope&quot;:&quot;account&quot;,&quot;id&quot;:&quot;&lt;会話ID&gt;&quot;}</code>）。</li>
+</ul>
+</article>
+<nav class="pager"><a href="gm-clash.html">← ほかの案件とのぶつかりを確かめる</a><span></span></nav>
+</main>
+<footer class="foot"><div class="wrap">自分で入れる版は自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年12月3日（本体の版 20261203b）</div></footer>
+</body>
+</html>

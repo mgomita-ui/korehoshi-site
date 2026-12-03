@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ほかの案件とのぶつかりを確かめる｜スタコレ スターターキット</title>
+<meta name="description" content="ほかの案件とのぶつかりを確かめる">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>:root{--blue:#0B2A5B;--sky:#1F5FBF;--soft:#EEF4FC;--ink:#2b3445;--ink2:#5F6875;--line:#dfe6f1;--gold:#C2922F;--gold-soft:#F7F0DF;--bg:#fff;--code:#f4f6fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#9db8e6;--sky:#7fa8ec;--soft:#18223a;--ink:#e6eaf2;--ink2:#a7b0c0;--line:#2b3550;--gold:#d9ae55;--gold-soft:#2c2616;--bg:#0f1524;--code:#1a2236}}
+:root[data-theme="dark"]{--blue:#9db8e6;--sky:#7fa8ec;--soft:#18223a;--ink:#e6eaf2;--ink2:#a7b0c0;--line:#2b3550;--gold:#d9ae55;--gold-soft:#2c2616;--bg:#0f1524;--code:#1a2236}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:16px;line-height:1.8}
+a{color:var(--sky)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.brand{color:var(--blue);text-decoration:none;font-weight:700;display:flex;align-items:center;gap:8px}
+.brand b{font-weight:900}
+.mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--blue);color:var(--bg);font-size:15px;font-weight:900}
+.upd{font-size:13px;color:var(--ink2)}
+.hero{background:var(--soft);padding:48px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;margin:0 0 12px;padding:2px 12px;border-radius:99px;background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:14px}
+h1{margin:0 0 16px;color:var(--blue);font-size:clamp(32px,6vw,48px);line-height:1.25;font-weight:900}
+.sub{max-width:640px;margin:0 0 24px;color:var(--ink)}
+.dlbar{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 18px;border-radius:10px;background:var(--blue);color:var(--bg);text-decoration:none;font-weight:700;line-height:1.35}
+.btn small{font-weight:400;font-size:12px;opacity:.85}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+h2{color:var(--blue);font-size:24px;margin:40px 0 16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.steps>li{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.steps>li>div{min-width:0}
+.sn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font-weight:900}
+.card{display:flex;align-items:center;gap:12px;margin-top:8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover{border-color:var(--sky)}
+.card .ct{display:flex;flex-direction:column;flex:1;min-width:0}
+.card .ct b{color:var(--blue)}
+.card .ct span{font-size:14px;color:var(--ink2);line-height:1.6}
+.card .go{color:var(--sky);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 12px}
+.how table{border-collapse:collapse;width:100%}
+.how th{width:64px;text-align:left;vertical-align:top;color:var(--blue);padding:10px 8px 10px 0;border-top:1px solid var(--line)}
+.how td{padding:10px 0;border-top:1px solid var(--line)}
+.note{margin:16px 0 0;padding:12px 16px;border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:0 8px 8px 0;font-size:15px}
+.page{padding-top:16px;padding-bottom:40px}
+.crumb{font-size:14px;color:var(--ink2);margin-bottom:16px}
+.doc{min-width:0;overflow-wrap:anywhere}
+.doc h1{font-size:clamp(26px,5vw,34px);margin:16px 0}
+.doc h2{font-size:22px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.doc h3{color:var(--blue);font-size:18px;margin:24px 0 8px}
+.doc table{display:block;overflow-x:auto;border-collapse:collapse;margin:12px 0;font-size:15px;max-width:100%}
+.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--soft)}
+.doc code{background:var(--code);padding:1px 6px;border-radius:4px;font-size:.92em}
+.doc pre{background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;line-height:1.5}
+.doc pre code{padding:0;background:none}
+.doc blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--gold);background:var(--gold-soft)}
+.doc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.pager a{font-weight:700;text-decoration:none}
+.foot{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--ink2);font-size:13px}
+.print .doc{font-size:14px}
+@media print{.top,.foot,.dlbar,.pager,.crumb{display:none}body{background:#fff;color:#222}.doc pre,.doc code{background:#f4f6fa}}
+@media (max-width:560px){.hero{padding:32px 0 28px}.btn{flex:1 1 100%}}
+.btn.line{background:#06c755;color:#fff}
+.agree{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.more{margin:16px 0 0;font-size:15px}
+.top .upd{text-decoration:none}
+.chlist{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.chlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.chlist .tag{flex:none;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--blue)}
+.chlist .in .tag{background:var(--blue);color:var(--bg)}
+.chlist .add .tag{background:var(--gold-soft);color:var(--gold)}
+.chlist .soon{color:var(--ink2)}
+.gimmicks .card{margin-top:8px}
+
+.agreebox{display:flex;align-items:center;gap:8px;width:100%;font-size:15px;font-weight:700;color:var(--blue);margin:0 0 4px}
+.agreebox input{width:20px;height:20px;accent-color:#0B2A5B}
+.btn.off{opacity:.45;cursor:not-allowed}
+
+.mg{padding-top:8px}
+.mg-lead{margin:0 0 14px;color:var(--ink2)}
+.mg-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mg-row a{display:flex;flex-direction:column;text-decoration:none;color:var(--blue);font-weight:700;font-size:14px;gap:6px}
+.mg-row img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);box-shadow:0 8px 20px rgba(11,42,91,.12)}
+.mg-more{display:inline-block;margin-top:14px;font-weight:700;color:var(--sky)}
+@media (max-width:640px){.mg-row{grid-template-columns:repeat(2,1fr)}}
+
+.k3{list-style:none;margin:20px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.k3 li{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px;font-weight:700;color:var(--blue);font-size:15px}
+.k3 span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:var(--bg);font-size:13px}
+.dlsec{margin-top:8px;padding:28px 24px;border:2px solid var(--blue);border-radius:16px}
+.dlsec h2{margin-top:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><span class="mark">ス</span>スタコレ <b>スターターキット</b></a><a class="upd" href="../../">スタコレのサイトへ</a></div></header>
+<main class="wrap page">
+<nav class="crumb"><a href="../">スターターキット</a> ／ ほかの案件とのぶつかりを確かめる</nav>
+<article class="doc"><h1>ギミック：ほかの案件とのぶつかりを確かめる</h1>
+<p>新しい依頼に返事をする前に、ほかの会社と進んでいる案件とぶつからないかを確かめます。
+ぶつかるのは、同業・競合の制限期間・独占や専属の約束・撮影日や公開日や締切の重なり、です。</p>
+<p>雨来ズ。さんが自分の版で作った改良をもとに、ギミックの形にしたものです。</p>
+<h2>頼み方</h2>
+<p>「<code>setup/ギミック/14_ほかの案件とのぶつかりを確かめる.md</code> をやって」</p>
+<p>会話を決めて頼むとき：「○○さんの依頼が、ほかの案件とぶつからないか見て」</p>
+<h2>AI がやること</h2>
+<ol>
+<li><strong>新しい依頼を読む。</strong> 名前を言われたらその会話。言われなければ、<code>GET /threads</code> で要対応（<code>status</code> が <code>open</code>）の会話のうち、依頼・案件の相談が来ているものを選んで本人に確かめる。<code>node scripts/read-thread.mjs &quot;&lt;会話ID&gt;&quot;</code> で最初から最後まで読み、業種・内容・希望の日付を拾う。</li>
+<li><strong>進んでいる案件を集める。</strong> <code>GET /threads</code> の会話のうち、アーカイブ（<code>status</code> が <code>archived</code>）でないもので、次のどれかに当たるものを、最後の動きが新しい順に最大15件。いま見ている会話は除く。<ul>
+<li>AI の行き先の <code>kind</code> が <code>reply</code>・<code>mine</code>・<code>assign</code>・<code>wait</code>（<code>status</code> は問わない。行き先を実行すると会話は <code>done</code> になるため）。<code>prep_dest</code> は JSON の文字列なので、<code>JSON.parse</code> してから <code>kind</code> を見る。</li>
+<li><code>tasks</code> に、済んでいない（<code>done</code> が 0 の）やることが付いている。</li>
+<li>直近120日に、こちらから送ったことがある（<code>read-thread.mjs</code> で確かめる）。</li>
+<li>通知や一斉配信（<code>noreply</code>）は入れない。</li>
+<li><code>GET /threads</code> は新しい200件まで。足りなければ <code>GET /search?q=&lt;相手の名前や業種の言葉&gt;</code> で探す。事業を分けて使っていれば <code>GET /threads?account=&lt;事業のID&gt;</code> で絞る。</li>
+</ul>
+</li>
+<li><strong>案件ごとに、決まった条件を拾う。</strong> それぞれ <code>read-thread.mjs</code> で読み、要約・メモに加えて、<strong>こちらが最後に送った返事</strong>を必ず読む。<ul>
+<li>撮影日・公開日・締切・競合の制限期間・独占や専属の約束は、要約には残らず、こちらのまとめの返事に書かれていることが多い。</li>
+<li>メモに予定の控え（ギミック13「案件の予定をカレンダーに入れる」で足した行）があれば、それを先に使う。「ぶつかり：」で始まる行（このギミックの控え）は、決まった日付として扱わない。</li>
+</ul>
+</li>
+<li><strong>ぶつかるものを一覧で見せる。</strong> ぶつかる案件ごとに1行：案件名（会話ID）・何が重なるか（日付や条件を入れて50字まで）。3件まで。ぶつからなければ「ぶつかる案件はありません」とだけ言う。</li>
+<li><strong>どうするかを本人に聞く。</strong> 断る・条件を付ける・確認として残す、のどれか。決まったら、その向きで返事の下書きを作る（<code>POST /draft</code> に <code>{&quot;id&quot;:&quot;&lt;会話ID&gt;&quot;,&quot;instruction&quot;:&quot;&lt;決めた向き&gt;。ほかの会社の名前・金額・条件は書かない&quot;}</code>）。<code>POST /draft</code> は文面を返すだけなので、全文を本人に見せ、OK なら <code>node scripts/prep-send.mjs</code> で送る前の下書きに置く。</li>
+</ol>
+<h2>書き分け</h2>
+<ul>
+<li><strong>本人に見せる一覧・メモ</strong>：どの案件の何と重なるかを名指しで書く（「他案件」とぼかさない）。</li>
+<li><strong>相手への文</strong>：ほかの会社の名前・金額・条件を書かない。「同業の企業様とお取り組み中のため」のようにぼかす。</li>
+</ul>
+<h2>控えを残すとき（任意）</h2>
+<p>本人が OK したら、ぶつかりの1行を、新しい依頼の会話のメモの末尾に「ぶつかり：（社内メモ・相手への文には書かない）○○の案件と撮影12/5が重なる」の形で足す。メモは下書きの材料にそのまま入るので、この見出しを必ず付ける。
+<code>GET /thread?id=&lt;会話ID&gt;</code> の <code>note.human</code> を読んでから、末尾に足した全文を <code>POST /note</code> で保存する（<code>POST /note</code> は人のメモを丸ごと置き換えるため）。</p>
+<h2>決まり</h2>
+<ul>
+<li>送らない。確かめて、一覧と下書きを作るところまで。</li>
+<li>決まっていない日付（「〜あたり」「調整中」）は、ぶつかりの根拠にしない。</li>
+<li>ぶつかるかどうか迷うものは、ぶつかる側に入れて本人に聞く。</li>
+</ul>
+</article>
+<nav class="pager"><a href="gm-dealcal.html">← 案件の予定をカレンダーに入れる</a><a href="gm-wanted.html">受けたい営業を拾い直す →</a></nav>
+</main>
+<footer class="foot"><div class="wrap">自分で入れる版は自己責任です。動作の保証と個別のサポートはありません。手順は予告なく更新されます。最終更新 2026年12月3日（本体の版 20261203b）</div></footer>
+</body>
+</html>

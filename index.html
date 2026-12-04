@@ -1,208 +1,307 @@
-<!DOCTYPE html>
-<html lang="ja">
+<!doctype html>
+<html lang="ja" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>スタコレ｜入れるだけで、AIがレベルアップ。</title>
-<meta name="description" content="LINE・メール・チャットワークの連絡をスタコレに通すだけ。AIが判断して下書きまで用意し、直して確かめるほど、あなたの仕事のやり方を覚えていきます。送る前に、必ず確認が入る。">
-<meta property="og:title" content="スタコレ｜入れるだけで、AIがレベルアップ。">
-<meta property="og:description" content="手直しが激減する、ブーストメモリー。自動で経緯を覚え、ノウハウを貯め、タスクを管理する。">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261129p">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スタコレ｜手直しが激減する、ブーストメモリー</title>
+<meta name="description" content="入れるだけで、AIがレベルアップ。連絡の場所はそのまま、つないだやり取りを覚え、ふと相談したときには経緯を踏まえて答える。">
+<link rel="icon" href="assets/star.png">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.className="js";</script>
 </head>
 <body>
 
-<header class="top"><div class="w">
-  <a class="logo" href="#">スタコレ<small>STAKORE</small><span class="pat">特許出願中</span></a>
-  <a class="cta" href="demo/taiken.html"><span class="long">登録なしで</span>体験する</a>
-</div></header>
-
-<!-- 1. トップ（何のサービスか） -->
-<section class="hero scn"><div class="w">
-  <div class="sc-copy">
-    <p class="sc-era">家族と大切な人を守る、時間と力を。<br>AIと自分を鍛え、AI時代の2歩先へ。</p>
-    <h1>LINE公式・メール・<br>チャットワークを、<br><span class="mk">ひとつの受信箱に。</span></h1>
-    <p class="sc-sub sc-sub-l">AIが返信案をつくり、あなたが確認して送る。</p>
-    <p class="sc-sub">届いた連絡をAIが読み、予定や資料も見て返信案を用意します。AIの下書きを、勝手には送りません。</p>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="hd-logo" href="#top"><img class="s" src="assets/star.png" alt=""><img class="w" src="assets/wordmark.png" alt="STAKORE スタコレ"></a>
+    <nav class="hd-nav" aria-label="ページ内">
+      <a href="#demo">答えの違い</a><a href="#why">仕組み</a><a href="#work">できる仕事</a><a href="#plans">料金</a><a href="#faq">よくある質問</a>
+    </nav>
+    <a class="hd-btn" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINE</a>
   </div>
-  <div class="sc-app" aria-label="スタコレの画面の例（架空のデータ）">
-    <div class="sc-bar"><i></i><i></i><i></i><span>スタコレ</span></div>
-    <div class="sc-body">
-      <div class="sc-inbox">
-        <div class="sc-msg on"><span class="ch ln">LINE公式</span><b>佐藤様</b><p>打合せの候補日をいただけますか</p></div>
-        <div class="sc-msg"><span class="ch cw">チャットワーク</span><b>社内　田中</b><p>佐藤様との打合せ、私も同席します</p></div>
-        <div class="sc-msg"><span class="ch ml">メール</span><b>佐藤様</b><p>打合せ用の資料をお送りします</p></div>
+</header>
+
+<main id="top">
+
+<!-- 1 FV -->
+<section class="fv">
+  <span class="cn cn-tl" aria-hidden="true"><i></i><i></i><i></i></span>
+  <div class="wrap fv-in">
+    <div class="fv-l">
+      <p class="fv-kick"><img src="assets/star.png" alt="">AI活用の新しい提案</p>
+      <h1>入れるだけで、<br><span>AIがレベルアップ。</span></h1>
+      <p class="fv-sub">手直しが激減する、ブーストメモリー。<img class="fv-wm" src="assets/wordmark.png" alt="スタコレ"></p>
+      <p class="fv-txt">連絡の場所は、そのまま。<br>つないだやり取りを覚え、ふと相談したときには、経緯を踏まえて答える。</p>
+      <div class="fv-btns">
+        <a class="btn btn-pri" href="#plans">自分で入れる版を見る<span class="free">無料</span></a>
+        <a class="btn btn-line" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINEに登録する</a>
       </div>
-      <div class="sc-draft">
-        <div class="sc-refs"><span class="sc-lb">AIが確認</span><span class="ref">カレンダー</span><span class="ref">打合せ資料</span><span class="ref">田中の連絡</span></div>
-        <div class="sc-doc">
-          <span class="sc-dt">佐藤様への返信　下書き</span>
-          <p>お打合せは、以下の3候補でいかがでしょうか。</p>
-          <ul><li>1月12日（火）14:00〜</li><li>1月13日（水）15:00〜</li><li>1月15日（金）13:00〜</li></ul>
-          <p>当日は田中も同席いたします。資料、ありがとうございました。</p>
+      <p class="fv-meta">自分で入れる版は2027年1月から提供予定です。公式LINEでは、最新情報・更新のお知らせを受け取れます。</p>
+      <a class="fv-down" href="#demo">答えが変わる様子を見る ↓</a>
+    </div>
+    <div class="fv-r">
+      <div class="chat" aria-label="会話の例">
+        <div class="chat-bar"><span></span><span></span><span></span><b>AIへの相談</b></div>
+        <div class="chat-body">
+          <div class="msg me"><small>あなた</small>この件、どうなってた？</div>
+          <div class="msg ai"><small>AI</small>120ケースのご依頼で、来週対応とお返事しています。見積もりは、まだ送っていません。</div>
+          <details class="ref">
+            <summary>参照したやり取り（2件）</summary>
+            <ul class="recs">
+              <li><span class="src">LINE</span><span class="dt">9/12 森田さん</span>新しい包装ラインの資材を120ケース。見積もりと、来週どこかで現場確認をお願いしたい。</li>
+              <li><span class="src">メール</span><span class="dt">9/12 あなた</span>承知しました。来週、現場に伺います。見積もりは追ってお送りします。</li>
+            </ul>
+          </details>
         </div>
-        <div class="sc-send"><span>確認して送信</span><small>押すまで相手には届きません</small></div>
+      </div>
+      <div class="links"><span class="links-h">つなぐ先</span><span>LINE</span><span>Chatwork</span><span>メール</span><span>LINEグループ</span><span class="free2">つなぎ放題</span></div>
+      <p class="cap">説明用の架空の例です（会社・人・データはすべて架空）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 主役デモ -->
+<section class="sec navy" id="demo">
+  <span class="cn cn-tr" aria-hidden="true"><i></i><i></i><i></i></span>
+  <div class="wrap">
+    <div class="demo-hd">
+      <div>
+        <p class="pre">その説明、前にもAIにしていませんか。</p>
+        <h2>同じ相談。<br class="pc">つないだだけで、<em>ここまで変わる。</em></h2>
+        <p class="lead">つなぐだけで、経緯が分かる。<br class="pc">ここで返すと、やり方まで合う。</p>
+      </div>
+      <figure class="koma"><img src="assets/manga_phone.jpg" alt="漫画のコマ。スマートフォンに「前と言っていることが違いませんか」と届き、社長が「…え？」とつぶやく"><figcaption>漫画『会社のやり方は、残る。』より</figcaption></figure>
+    </div>
+
+    <div class="demo">
+      <div class="demo-q"><span class="who">あなた</span>「なごみ食品の件、どうなってた？ 返事も作って。」<span class="same">3つとも同じ相談</span></div>
+      <div class="tabs" role="tablist" aria-label="つなぎ方">
+        <button role="tab" id="t0" aria-controls="p0" aria-selected="false" tabindex="-1"><b>0</b>つないで<br class="sp">いない</button>
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><b>1</b>つなぐ<br class="sp">だけ</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><b>2</b>スタコレで<br class="sp">返す</button>
+      </div>
+      <div class="panels">
+        <!-- 0 -->
+        <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0">
+          <h3 class="nojs-h">0　つないでいない</h3>
+          <div class="pg">
+            <div class="ans">
+              <p class="lbl">AIの答え</p>
+              <div class="bub">依頼内容と、これまでのやり取りを教えてください。なごみ食品とは、どのようなご関係ですか。</div>
+              <p class="note-in">経緯を打ち直し、資料を貼り直してから、やっと返事の相談が始まる。</p>
+            </div>
+            <div class="rec">
+              <p class="lbl">この答えに使った記録</p>
+              <p class="empty">この案件の記録はありません。</p>
+            </div>
+          </div>
+        </div>
+        <!-- 1 -->
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <h3 class="nojs-h">1　つなぐだけ</h3>
+          <div class="pg">
+            <div class="ans">
+              <p class="lbl">AIの答え</p>
+              <div class="bub">120ケースのご依頼で、来週現場に伺うとお返事しています。見積もりは、まだ送っていません。返信案です。</div>
+              <div class="draft"><p class="dl">返信案</p>森田様　いつもお世話になっております。120ケースのお見積もりをお送りします。1ケース1,500円、合計180,000円（税別）です。納期は10月20日の予定です。来週の現場確認、よろしくお願いいたします。</div>
+            </div>
+            <div class="rec">
+              <p class="lbl">この答えに使った記録</p>
+              <ul class="recs">
+                <li><span class="src">LINE</span><span class="dt">9/12 森田さん</span>新しい包装ラインの資材を120ケース。見積もりと、来週どこかで現場確認を。</li>
+                <li><span class="src">メール</span><span class="dt">9/12 あなた</span>来週、現場に伺います。見積もりは追ってお送りします。</li>
+                <li><span class="src">メモ</span><span class="dt">9/13</span>在庫を確認。10月20日に納品できる。</li>
+              </ul>
+              <p class="rec-note">やり取りは、いつものツールのまま。つないだ記録から、勝手に溜まる。</p>
+            </div>
+          </div>
+        </div>
+        <!-- 2 -->
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+          <h3 class="nojs-h">2　スタコレで返す</h3>
+          <div class="pg">
+            <div class="ans">
+              <p class="lbl">AIの答え</p>
+              <div class="bub">120ケースのご依頼で、来週現場に伺うとお返事しています。見積もりは、まだ送っていません。前回採用した決まりに沿った返信案です。</div>
+              <div class="draft"><p class="dl">返信案</p>森田様　いつもお世話になっております。120ケースは、<mark>10月20日に納品できます</mark>。お見積もりは<mark>合計198,000円（税込）</mark>です。来週の現場確認、よろしくお願いいたします。</div>
+            </div>
+            <div class="rec">
+              <p class="lbl">この答えに使った記録</p>
+              <ul class="recs">
+                <li><span class="src">LINE</span><span class="dt">9/12 森田さん</span>新しい包装ラインの資材を120ケース。見積もりと、来週どこかで現場確認を。</li>
+                <li><span class="src">メール</span><span class="dt">9/12 あなた</span>来週、現場に伺います。見積もりは追ってお送りします。</li>
+                <li><span class="src">メモ</span><span class="dt">9/13</span>在庫を確認。10月20日に納品できる。</li>
+              </ul>
+              <ol class="rule">
+                <li><span class="k k-y">人の手直し</span>「納期を先に。金額は税込で」</li>
+                <li><span class="k">本人が決まりとして採用</span>8月の返信のあとに「決まりにする」</li>
+                <li><span class="k k-c">次の返信案に反映</span>この返信案</li>
+              </ol>
+            </div>
+          </div>
+          <details class="replay" id="replay">
+            <summary>手直しが次に生きる様子を見る</summary>
+            <ol class="steps">
+              <li class="step"><span class="sn">1</span><div><b>AIの案（8月）</b>お見積りは1ケース1,500円（税別）です。納期は追ってご連絡します。</div></li>
+              <li class="step"><span class="sn">2</span><div><b>人の手直し</b>納期を先に書き、金額は税込にして送った。</div></li>
+              <li class="step"><span class="sn">3</span><div><b>決まりとして採用</b>「この直しを、なごみ食品への返事の決まりにしますか？」に、本人が「決まりにする」。決めるのは人。</div></li>
+              <li class="step"><span class="sn">4</span><div><b>次の依頼の下書き</b>今回の返信案には、最初から「納期が先・税込」が入っている。</div></li>
+            </ol>
+            <div class="step-nav"><button type="button" class="step-prev">前へ</button><span class="step-pos" aria-live="polite"></span><button type="button" class="step-next">次へ</button></div>
+          </details>
+        </div>
+      </div>
+      <p class="demo-cap">仕組みを説明する架空のデモです。会社・人・金額はすべて架空です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 仕組み -->
+<section class="sec pale" id="why">
+  <div class="wrap">
+    <h2>差がつくのは、自社の文脈とノウハウ。</h2>
+    <p class="body-txt">AIは賢い。どの会社も同じものが使え、勝手に上がっていく。知らないのは、自社のいまの状況だけ。いま見た答えの違いは、AIの違いではなく、渡せた記録の違いです。</p>
+    <dl class="trio">
+      <div><span class="ico ico-c" aria-hidden="true">経</span><dt class="t-c">文脈</dt><dd>相手との約束、進み具合、目指していること。<span class="eg">例：120ケース・来週現場確認・10月20日納品</span></dd></div>
+      <div><span class="ico ico-y" aria-hidden="true">決</span><dt class="t-y">ノウハウ</dt><dd>本人が採用した決まり、仕事の進め方、判断のくせ。<span class="eg">例：「納期を先に。金額は税込で」</span></dd></div>
+      <div><span class="ico ico-n" aria-hidden="true"><img src="assets/star.png" alt=""></span><dt class="t-n">スタコレ</dt><dd>それらを残し、使うAIが読みに来る場所。<span class="eg">連絡・議事録・作業ログから溜まる</span></dd></div>
+    </dl>
+    <p class="punch"><span>AIを替えても、積み上げた経緯とやり方は残る。</span></p>
+  </div>
+</section>
+
+<!-- 4 仕事への広がり -->
+<section class="sec" id="work">
+  <div class="wrap">
+    <h2>任せられる仕事を、ひとつずつ増やす。</h2>
+    <div class="asym">
+    <div class="asym-l">
+    <div class="rows">
+      <div class="row"><p class="in">普段の連絡</p><p class="out">状況を説明し直さず、次の対応を相談できる</p><p class="tagx">中心の価値</p></div>
+      <div class="row"><p class="in">会議の議事録</p><p class="out">決まったことと、まだ決めていないことを踏まえて相談できる</p><p class="tagx">記録を増やす使い方</p></div>
+      <div class="row"><p class="in">作業ログ＋連絡・タスク</p><p class="out">日報の下書きなどに使える</p><p class="tagx">追加機能の例</p></div>
+    </div>
+
+      <div class="sub2-t">
+        <h3>返事もここで。やり取りの経緯を見ながら進められる。</h3>
+        <p>LINE・Chatwork・メールの連絡が、ひとつの画面に並ぶ。覚えている経緯と、聞かれていること・こちらが決めること・次の一手を見ながら返せる。</p>
+      </div>
+    </div>
+      <figure class="shot">
+        <img src="assets/inbox_right.jpg" alt="スタコレの画面。覚えている経緯、聞かれていること、こちらが決めること、次の一手が並ぶ">
+        <figcaption>体験版の画面（会社名・人・データはすべて架空）</figcaption>
+      </figure>
+    </div>
+
+    <div class="two">
+      <div>
+        <h3>必要な仕事に合わせて、機能を足せる。</h3>
+        <ul class="dots"><li>日報の下書き</li><li>人事評価の支援（最終判断は管理職）</li><li>案件の進捗の一覧</li><li>期限の近い依頼への、催促の下書き</li></ul>
+        <p class="small">追加機能（ギミック）の例です。自分で入れる版は、中身も自社に合わせて直せます。</p>
+      </div>
+      <div>
+        <h3>次に任せたい仕事は、何ですか。</h3>
+        <p class="small">業務ごとに、どこまでAIに任せられているかを見ていく。</p>
+        <ul class="lv" aria-label="業務ごとの任せ具合の表示例">
+          <li><span>日程調整</span><b class="l3">もう任せられる</b></li>
+          <li><span>問い合わせへの返事</span><b class="l2">任せ始め</b></li>
+          <li><span>クレーム対応</span><b class="l1">まだ人</b></li>
+        </ul>
+        <p class="small">表示例です。業務の分け方は会社ごとに決めます。</p>
       </div>
     </div>
   </div>
-  <div class="sc-cta">
-    <a class="sc-demo" href="demo/taiken.html">
-      <span class="sc-demo-k">登録なし・無料</span>
-      <b>あなたの職種で、本物のスタコレを30分体験</b>
-      <span class="sc-demo-p"><i>職種を選ぶだけ</i><i>中身は架空のデータ</i><i>だれにも送られない</i></span>
-      <span class="btn">いますぐ体験する</span>
-    </a>
-  </div>
-  <div class="sc-mangas">
-    <p class="sc-mh">漫画で見る：あなたに近いのは？</p>
-    <a class="sc-mb" href="manga/shacho/"><span class="im" style="background-image:url(img/manga-b/shacho-w.jpg);background-position:center 35%"><small>経営者の方に</small></span><span class="tx"><b>『会社のやり方は、残る。』</b><em>辞めるベテランのやり方を、会社に残す →</em></span></a>
-    <a class="sc-mb" href="manga/ore/"><span class="im" style="background-image:url(img/manga-b/ore-w.jpg)"><small>フリーランス・チームの方に</small></span><span class="tx"><b>『全部、俺がやります。』</b><em>連絡に追われる主人公が、AIに経緯とノウハウを溜めていく →</em></span></a>
-    <a class="sc-mb" href="manga/jimu/"><span class="im" style="background-image:url(img/manga-b/jimu-w.jpg)"><small>事務・総務の方に</small></span><span class="tx"><b>『今日は、早く帰れる。』</b><em>残業続きの事務が、家族の時間を取り戻す →</em></span></a>
-  </div>
-</div></section>
+</section>
 
-<!-- 中間1. できること -->
-<section class="mid mid-w"><div class="w">
-  <div class="kk">できること</div>
-  <h2><span class="nw">届いた連絡から、</span><span class="nw">やることと返信案を用意。</span></h2>
-  <p class="lead">LINE公式・メール・チャットワークの連絡を一つの受信箱で確認。AIが内容を読み、必要な作業や約束をタスクとして整理し、返信案を用意します。送るのは、あなたが確認したときだけです。</p>
-  <ul class="mpoints">
-    <li><b>開いたら、要点と返信案ができている</b>前のやり取りを探し回らなくていい</li>
-    <li><b>約束したことが、やることに自動で入る</b>「明日送ります」の、その明日を忘れない</li>
-    <li><b>AIの下書きは、勝手には送らない</b>送るのは、宛先と全文を見てあなたが押したときだけ</li>
-  </ul>
-  <p class="mex">たとえば、佐藤様から日程調整の依頼が届いた場合。</p>
-  <ol class="msteps">
-    <li class="mcard"><span class="mn">1</span><b>依頼が届く</b>
-      <div class="lphone"><div class="lph-bar"><span>‹</span><b>あなたの会社（公式）</b></div><div class="lph-body"><div class="lm me"><span>来週、打合せの候補日をいただけますか？資料もお送りします。</span><small>9:12</small></div></div><div class="lph-in">メッセージを入力</div></div>
-      <p>佐藤様は、いつものLINEで送るだけ。スタコレの受信箱に届きます。</p></li>
-    <li class="mcard"><span class="mn">2</span><b>AIが内容と予定を確認し、返信案を用意する</b>
-      <div class="mbox"><span class="msub">カレンダーの空き（午後）</span><ul class="mcal"><li>1月12日（火）14:00〜</li><li>1月13日（水）15:00〜</li><li>1月15日（金）13:00〜</li></ul><span class="msub">返信案</span><p>お打合せは、上の3候補でいかがでしょうか。</p></div>
-      <p class="msmall">カレンダー連携を設定した例です。</p></li>
-    <li class="mcard"><span class="mn">3</span><b>あなたが確認して送る</b>
-      <div class="phone cf"><div class="pbody">
-        <div class="to">宛先（LINE・個人宛）<b>佐藤様</b></div>
-        <div class="body">いつもお世話になっております。お打合せは、<em>1月12日（火）14:00</em>、<em>1月13日（水）15:00</em>、<em>1月15日（金）13:00</em>の3候補でいかがでしょうか。当日は田中も同席いたします。</div>
-        <div class="sendb">佐藤様に送信する</div>
-        <p class="nb">押すまで、相手には届きません</p>
-      </div></div>
-      <p>送信すると、佐藤様にはいつもの会社のLINEから返信が届きます。</p></li>
-  </ol>
-  <p class="note">画面の例は架空のデータです。</p>
-</div></section>
+<!-- 5 料金 -->
+<section class="sec" id="plans">
+  <div class="wrap">
+    <h2>自分で入れるか、構築を頼むか、運用まで任せるか。</h2>
+    <div class="tbl" role="table" aria-label="3つの版と料金">
+      <div class="tr th" role="row"><span role="columnheader">版</span><span role="columnheader">本体・提供料金</span><span role="columnheader">別途費用・開始時期</span></div>
+      <div class="tr" role="row">
+        <span class="v" role="cell"><b>自分で入れる版</b><small>自分で改良したい・コストをかけたくない</small></span>
+        <span role="cell"><b class="pr">無料</b><small>自社での利用に限る</small></span>
+        <span role="cell">サーバー代・AI代は別途。自分で導入・管理<small>2027年1月から提供予定</small></span>
+      </div>
+      <div class="tr" role="row">
+        <span class="v" role="cell"><b>サーバー版</b><small>自社で持ちたい・自社に合わせて作り込みたい</small></span>
+        <span role="cell"><b class="pr">お見積り</b><small>いまクラウドファンディングで<b>初期3万円</b>（2027年1月上旬まで）</small><a class="lk" href="https://camp-fire.jp/projects/992633/view" target="_blank" rel="noopener">クラウドファンディングのページ（CAMPFIRE）</a></span>
+        <span role="cell">サーバー代は月3,000円ほど。AI代は別途</span>
+      </div>
+      <div class="tr" role="row">
+        <span class="v" role="cell"><b>SaaS版</b><small>運用まで任せたい</small></span>
+        <span role="cell"><span class="tier"><i>1〜4人</i><b>月1万円</b></span><span class="tier"><i>5〜9人</i><b>月2万円</b></span><span class="tier"><i>10人以上</i><b>月3万円</b><em>人数無制限</em></span></span>
+        <span role="cell">サーバー代込み・AI代別途<small>2027年2月から</small></span>
+      </div>
+    </div>
+    <p class="small">ギミック・特注は内容に応じて（無料のものもあり）。AI代はどの版も使った分だけで、各AIの規約に沿ったつなぎ方です。</p>
+  </div>
+</section>
 
-<!-- 3. 育つ（返事の書き方：直すほど、同じことを言わなくてよくなる） -->
-<section class="mid mid-b gr"><div class="w">
-  <div class="kk">経緯とノウハウが溜まる</div>
-  <h2><span class="nw">直すほど、</span><span class="nw">同じことを言わなくてよくなる。</span></h2>
-  <p class="lead">仕事を通し、AIの判断や下書きを直して確かめる。その積み重ねで、自社の文脈とノウハウが溜まり、AIがレベルアップします。</p>
-  <div class="ba">
-    <div class="ba-c">
-      <span class="ba-h">はじめての下書き</span>
-      <p class="ba-mail">いつも大変お世話になっております。先日はお打合せのお時間をいただき、誠にありがとうございました。……さて、お見積りの件でございますが、<mark>ご提示の金額でお受けできます</mark>。</p>
-    </div>
-    <div class="ba-c fix">
-      <span class="ba-h">あなたが直す</span>
-      <p class="ba-say">「佐藤様には、<mark>あいさつは短く</mark>、<mark>結論から</mark>」</p>
-      <div class="ba-ask"><span>スタコレ</span>佐藤様への返事は「あいさつは短く、結論から」を決まりにしますか？<b class="ba-yes">決まりにする</b></div>
-    </div>
-    <div class="ba-c after">
-      <span class="ba-h">次に佐藤様へ返事するとき</span>
-      <p class="ba-mail"><mark>お世話になっております。</mark><br><mark>納期は1月29日（金）でお受けできます。</mark>詳しい日程は、追ってお送りします。</p>
-      <p class="ba-sm2">決まりどおりの下書きに。送る前に確かめるのは、いつもどおりです。</p>
+<!-- 漫画の帯 -->
+<section class="manga" aria-label="漫画">
+  <div class="wrap">
+    <h2 class="manga-h">漫画で読む、スタコレのある毎日</h2>
+  </div>
+  <div class="manga-scroll" tabindex="0" aria-label="漫画の一覧（横に流れます）">
+    <div class="manga-row">
+      <p class="mg-lab">あなたの立場で読む</p>
+      <a class="mk" href="https://mgomita-ui.github.io/korehoshi-site/manga/shacho/" target="_blank" rel="noopener"><img src="assets/manga_shacho.jpg" alt=""><span><i>経営者向け</i>会社のやり方は、残る。</span></a>
+      <a class="mk" href="https://mgomita-ui.github.io/korehoshi-site/manga/ore/" target="_blank" rel="noopener"><img src="assets/manga_ore.jpg" alt=""><span><i>フリーランス向け</i>全部、俺がやります。</span></a>
+      <a class="mk" href="https://mgomita-ui.github.io/korehoshi-site/manga/jimu/" target="_blank" rel="noopener"><img src="assets/manga_jimu.jpg" alt=""><span><i>一般事務の方向け</i>今日は、早く帰れる。</span></a>
+      <p class="mg-lab mg-lab2">AIの未来を読む</p>
+      <a class="mk mk-s" href="https://kasoku-art-preview.m-gomita.workers.dev/read/" target="_blank" rel="noopener"><img src="assets/manga_kasoku.jpg" alt=""><span><i>このままAIが進展していったら</i>加速の結末</span></a>
+      <a class="mk mk-s" href="https://gensoku-manga.m-gomita.workers.dev/" target="_blank" rel="noopener"><img src="assets/manga_gensoku.jpg" alt=""><span><i>AIの進展が一定の水準で止まったら</i>減速の結末</span></a>
     </div>
   </div>
-  <p class="mafter">AIは、あなたが確かめた範囲でだけ育ちます。だから安心して任せられ、任せた分が、大切な人との時間と、ほかに負けない力になります。育ったやり方は手元に残り、使うAIを替えても引き継げます。</p>
-  <p class="note">決まりにするかは、あなたが決めます。いつでも直せます。画面の例は架空のデータです。</p>
-</div></section>
+</section>
 
-<!-- 中間3. 使う環境 -->
-<section class="mid mid-w"><div class="w">
-  <div class="kk">使う環境</div>
-  <h2><span class="nw">会社のパソコンで動かし、</span><span class="nw">外からも使えます。</span></h2>
-  <div class="menv">
-    <div class="menv-fig"><figure class="pcshot"><div class="pcbar"><i></i><i></i><i></i><span>パソコンの画面（架空のデータ）</span></div><img src="img/pc-inbox.jpg" alt="AIのチャットと受信箱を並べた画面" width="1800" height="1193"></figure><a class="mzoom" href="img/pc-inbox.jpg" target="_blank" rel="noopener">受信箱も並べた画面を拡大して見る</a></div>
-    <div class="menv-tx">
-      <h3>ブラウザで受信箱を開き、つないだAIに頼む</h3><p>「この返事を作って」と、ふだんの言葉で頼めます。</p>
-      <h3>パソコン1台を動かしておく</h3><p>会社のパソコン1台で受信箱を動かしておけば、外からでも止まらずに回ります。</p>
-      <h3>置き場所は会社が決める</h3><p>AI・契約・設定・データの置き場所を、会社が決めて管理できます。</p>
-      <p class="mlink"><a href="more/">詳しい設定方法・安全の考え方 →</a></p>
-      <a class="btn" href="demo/taiken.html">登録なしで体験する</a>
+<!-- 6 はじめ方・FAQ -->
+<section class="sec" id="start">
+  <div class="wrap">
+    <h2>まず、いつもの連絡をつなぐところから。</h2>
+    <div class="startg">
+    <ol class="go"><li><b>つなぐ</b>LINE・Chatwork・メールなど、いつもの連絡をつなぐ。数に制限はない</li><li><b>使う</b>ふと相談する。返事を作る</li><li><b>上げる</b>ここで返し、直した所を決まりにしていく</li></ol>
+
+    <div class="faq" id="faq">
+      <h3>よくある質問</h3>
+      <details><summary>いつもの連絡場所を変える必要はありますか。</summary><p>変えなくて大丈夫です。やり取りはいつものツールのまま、つないだ記録が溜まります。社外の相手とのやり取りまで溜まります。</p></details>
+      <details><summary>何が必要で、どこまで自分で設定しますか。</summary><p>自分で入れる版は、サーバーの契約から導入・管理まで自社で行います。サーバー版は自社のサーバーに合わせて作り込み、SaaS版は運用までこちらで行います。</p></details>
+      <details><summary>AIは、どの記録を読みますか。</summary><p>AIが読むのは、その相手・その案件の記録だけです。データの置き場所は、会社が決めます。</p></details>
+      <details><summary>AIが勝手に相手へ送ることはありませんか。</summary><p>ありません。送る前に、必ず確認が入ります。AIとのやり取りで「任せます」と返したら、もう相手に送られていた、ということは起きません。決まりにするのも、本人が選んだときだけです。</p></details>
+      <details><summary>AI代とサーバー代は、どうかかりますか。</summary><p>AI代はどの版も、使った分だけです。サーバー代は、自分で入れる版とサーバー版は自社で契約し（サーバー版は月3,000円ほど）、SaaS版は料金に含まれます。</p></details>
+    </div>
+    </div>
+
+  </div>
+</section>
+<section class="ybar" aria-label="はじめる">
+  <span class="cn cn-bl" aria-hidden="true"><i></i><i></i><i></i></span>
+  <div class="wrap">
+    <p class="last">AIで生まれた時間を、<br class="sp">大切な人へ。</p>
+    <div class="cta">
+      <div class="cta-t">
+        <a class="btn btn-pri" href="#plans">自分で入れる版を見る<span class="free">無料</span></a>
+        <a class="btn btn-line" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINEに登録する</a>
+        <p class="small">自分で入れる版は2027年1月から提供予定。公式LINEでは、最新情報・更新のお知らせを受け取れます。</p>
+      </div>
+      <div class="cta-q"><img src="assets/line_qr.png" alt="公式LINEのQRコード"><span>パソコンからは<br>QRコードで</span></div>
     </div>
   </div>
-</div></section>
+</section>
+</main>
 
-<!-- 6. 始め方 -->
-<section id="start"><div class="w">
-  <div class="kk">始め方</div>
-  <h2>自分で入れるか、<br>会社で使うか。</h2>
-  <p class="lead">どの版でも、溜まるのは自社の文脈とノウハウです。送る前に、必ず確認が入ります。この線はどれも同じです。</p>
-  <div class="plans">
-    <div class="pl">
-      <h3>自分で入れる版</h3>
-      <dl class="pl-dl">
-        <dt>対象</dt><dd>まず1人で試したい方</dd>
-        <dt>設定する人</dt><dd>ご自身（手順書をAIに渡すと1手ずつ案内）</dd>
-        <dt>サポート</dt><dd>手順書とAIの案内で進めます（個別のサポートはなし）</dd>
-        <dt>ご案内</dt><dd><b class="pl-big">12/28のあと</b><span class="pl-sm">クラウドファンディングの募集が終わってから、一般の方にご案内する予定です。</span></dd>
-        <dt>別途</dt><dd>Cloudflare（受信箱を置く場所）・AI・LINEなどの利用料は、ご自身の契約で別にかかります。</dd>
-      </dl>
-      <a class="btn line" href="https://line.me/R/ti/p/@792rwave">公式LINEでお知らせを受け取る</a>
-    </div>
-    <div class="pl rec">
-      <span class="pl-tag">1人で使う形・12/28まで</span>
-      <h3>クラファン版<small>買い切りの先行キット</small></h3>
-      <dl class="pl-dl">
-        <dt>対象</dt><dd>1人で、サポートつきで使いたい方</dd>
-        <dt>設定する人</dt><dd>ご自身（代行はしません）</dd>
-        <dt>サポート</dt><dd>質問会・メール質問ほか（下に注記）</dd>
-        <dt>費用</dt><dd><b class="pl-big">3万円〜</b><span class="pl-sm">第1弾3万円〜第3弾4万円（先着順）</span></dd>
-        <dt>お届け</dt><dd>12月から順次</dd>
-        <dt>別途</dt><dd>AI・LINE・サーバーかクラウドの利用料</dd>
-      </dl>
-      
-      <a class="btn" href="https://camp-fire.jp/projects/992633/view" target="_blank" rel="noopener">クラウドファンディングで申し込む</a>
-      <a class="btn line pl-sub" href="https://line.me/R/ti/p/@792rwave">公式LINEで相談する</a>
-    </div>
-    <div class="pl">
-      <span class="pl-tag">会社で使う版</span>
-      <h3>月額版<small>2027年2月〜（予定）</small></h3>
-      <dl class="pl-dl">
-        <dt>対象</dt><dd>社員と一緒に使いたい会社</dd>
-        <dt>設定する人</dt><dd>こちらで構築・導入します</dd>
-        <dt>サポート</dt><dd>あり（導入から運用まで）</dd>
-        <dt>会社で決める</dt><dd>データの置き場所と、だれが見られるか</dd>
-        <dt>費用</dt><dd><b class="pl-big">月額制</b><span class="pl-sm">チーム向けの組織版です。金額は、始まる前に公式LINEでご案内します。</span></dd>
-      </dl>
-      <a class="btn line" href="https://line.me/R/ti/p/@792rwave">公式LINEで先に相談する</a>
-    </div>
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div class="ft-logo"><img class="s" src="assets/star.png" alt=""><img class="w" src="assets/wordmark_white.png" alt="STAKORE スタコレ"></div>
+    <nav class="ft-nav" aria-label="フッター">
+      <a href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">紹介用の資料（公式LINEでお問い合わせください）</a>
+      <a href="https://camp-fire.jp/projects/992633/view" target="_blank" rel="noopener">クラウドファンディング</a>
+    </nav>
+    <p class="ft-note">ページ内の会社・人・画面のデータは、すべて架空です。</p>
   </div>
-  </div>
-  <p class="note">クラファン版：買い切りで、届いた版は期限なく使えます。電源を入れたままのパソコン1台が要ります。費用は第1弾3万円・第2弾3.5万円・第3弾4万円（先着順・中身は同じ）、お届けは12月から順次（2027年1月上旬までの予定）です。別途の利用料のうち、サーバーは月1,000円〜数千円です。サポートは画面を見ながらの手順の案内で、時間・回数・期限に限りがあります。サポートの内容：導入サポートは第1弾〜第3弾・ご希望の方、設定の質問会は2027年1〜2月に週1回（全7回）、メールでのご質問は2027年2月28日まで。1年間の更新は、お届けから1年間の不具合を直した版と、使い方や外部サービスの変更のお知らせです（新しいAIへの対応や機能の追加は含みません）。サーバーを借りて入れる形では、パソコンで使うAIの契約に加え、サーバーの側で使うAIの契約とメールのアカウントも要ります。サーバーを借りて入れる形も、買い切りでお使いいただけます（サーバーの契約と費用はご本人の負担です。ご案内は2027年1月からの予定です）。</p>
-  <p class="note">スタコレを仕事にしたい方・お客様に届けたい方は <a href="more/#partner">作る人・届ける人へ</a>。</p>
-</div></section>
-
-<!-- 7. 最後 -->
-<section class="last"><div class="w">
-  <h2>詳しくは、公式LINEで。</h2>
-  <p>友だち追加して「スタコレ」と送ると、詳しい案内が届きます。売り込みはしません。合うかどうかから一緒に考えます。</p>
-  <a class="btn" href="https://line.me/R/ti/p/@792rwave">公式LINEで相談する</a>
-  <div><div class="qr"><img src="img/line-qr.png" alt="公式LINEの友だち追加QRコード" width="150" height="150"><span>スマホのカメラで読み取れます</span></div></div>
-  <p class="bn-h">もっと知る</p>
-  <div class="bns">
-    <a class="bn" href="demo/taiken.html"><span class="bn-im" style="background-image:url(img/tour.png);background-position:top"></span><span class="bn-tx"><small>登録なし</small><b>本物のスタコレを30分体験</b><em>職種を選んで、すぐ触れる</em></span></a>
-    <a class="bn" href="more/"><span class="bn-im" style="background-image:url(img/cust-diagram.png);background-position:center"></span><span class="bn-tx"><small>しくみ</small><b>しくみと安全の考え方</b><em>2つの版の違いと、送らない約束</em></span></a>
-    <a class="bn" href="https://mgomita-ui.github.io/hatarakikata4-lp/bootcamp/"><span class="bn-im" style="background-image:url(img/ai2.jpg);background-position:center"></span><span class="bn-tx"><small>研修</small><b>AIブートキャンプ</b><em>メディアパートナーズ主催の3時間研修</em></span></a>
-    <a class="bn" href="manga/ore/"><span class="bn-im" style="background-image:url(img/manga-b/ore.jpg);background-position:center 45%"></span><span class="bn-tx"><small>漫画</small><b>全部、俺がやります。</b><em>スタコレ紹介の読み切り・全50ページ</em></span></a>
-    <a class="bn" href="more/#manga"><span class="bn-im" style="background-image:url(img/manga-b/gen.jpg);background-position:center 40%"></span><span class="bn-tx"><small>漫画</small><b>減速の結末 シリーズ</b><em>AIに、どこまで任せるか</em></span></a>
-  </div>
-</div></section>
-
-<footer><div class="w">
-  <p>スタコレ（STAKORE）</p>
-  <p>掲載している画面はすべて架空のデータです。スタコレは特許出願中です。<a href="privacy.html">プライバシーポリシー</a>　<a href="data-deletion.html">データ削除の手順</a></p>
-</div></footer>
-<script src="js/motion.js" defer></script>
+</footer>
+<script src="assets/demo.js"></script>
 </body>
 </html>

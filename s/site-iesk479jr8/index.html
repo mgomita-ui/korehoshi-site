@@ -309,6 +309,35 @@
  .lbox{padding:28px 18px}
  .lbox .qr,.lbox .qn{display:none}
 }
+
+/* ===== 表紙（循環） ===== */
+.hero{margin-top:24px;padding-top:44px}
+.hero .chip{display:inline-block}
+.hero h1{font-size:64px;line-height:1.15;letter-spacing:-.03em;margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero .hsub{font-size:22px;font-weight:900;margin-top:16px;line-height:1.55}
+.hero .btns{display:flex;justify-content:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+@media(max-width:760px){
+ .hero{margin-top:16px;padding-top:28px}
+ .hero h1{font-size:36px;margin-top:14px}
+ .hero .hsub{font-size:16px}
+ .hero .btns{flex-direction:column}
+ .hero .btns .btn{width:100%}
+ .hero .ring{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;margin-top:22px}
+ .hero .ring svg{display:block}
+ .hero .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:104px;height:104px;font-size:15px;margin:0;z-index:2;box-shadow:0 0 0 8px #fff}
+ .hero .core small{font-size:11px;margin-top:4px}
+ .hero .node{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 12px 14px;min-height:128px}
+ .hero .node+.node{margin-top:0}
+ .hero .node+.node:before{display:none}
+ .hero .node i{width:30px;height:30px;font-size:18px}
+ .hero .node b{font-size:16px;white-space:normal}
+ .hero .node b em{display:inline-block;margin:2px 0 0;vertical-align:0}
+ .hero .node span{font-size:13px}
+ .hero .n1{order:1}.hero .n2{order:2;align-items:flex-end;text-align:right}.hero .n3{order:4;align-items:flex-end;text-align:right}.hero .n4{order:3}
+ .hero .n2 .nbody,.hero .n3 .nbody{text-align:right}
+ .hero .ring .loop{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -320,28 +349,23 @@
 </div></header>
 <main class="wrap" id="top">
 
-<!-- 表紙 -->
-<section class="fv">
- <div class="card fvl">
-  <span class="chip">ブーストメモリー</span>
-  <h1>入れるだけで、<br><em>AIが<br>レベルアップ。</em></h1>
-  <p class="sub">手直しが激減し、<br class="sp">トークンも抑える、<br>ブーストメモリー。</p>
-  <div class="btns"><a class="btn" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINEで、一言どうぞ</a><a class="btn o" href="../../demo/pc.html" data-demo>画面を触ってみる</a></div>
-  <div class="kpi"><div><small>自動で</small><b>経緯を覚え</b></div><div><small>自動で</small><b>ノウハウを貯め</b></div><div><small>自動で</small><b>タスクを管理する</b></div></div>
+<!-- 表紙：ブーストメモリーの循環 -->
+<section class="sec card boost hero" id="boost" aria-labelledby="h-hero">
+ <span class="chip">ブーストメモリー</span>
+ <h1 id="h-hero">入れるだけで、<br class="sp"><em>AIがレベルアップ。</em></h1>
+ <p class="hsub">使うほど回って育つ、会社の記憶。<br class="sp">手直しが激減し、トークンも抑える。</p>
+ <div class="ring">
+  <svg viewBox="0 0 900 470" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="450" cy="235" rx="300" ry="175" fill="none" stroke="#e3eaf3" stroke-width="18"/><ellipse class="flow" cx="450" cy="235" rx="300" ry="175" fill="none" stroke="#1f8a70" stroke-width="4" stroke-dasharray="14 16" stroke-linecap="round"/></svg>
+  <div class="core">ブースト<br>メモリー<small>会社の記憶</small></div>
+  <div class="node n1"><i>1</i><div><b>集める<em>受信箱</em></b><span>連絡が1か所に集まる</span></div></div>
+  <div class="node n2"><i>2</i><div><b>溜まる<em>作業箱</em></b><span>経緯が勝手に残る</span></div></div>
+  <div class="node n3"><i>3</i><div><b>AIが案を作る</b><span>説明なしで案が出る</span></div></div>
+  <div class="node n4"><i>4</i><div><b>人が確かめて送る</b><span>直した所が決まりに</span></div></div>
+  <p class="loop" hidden>↺ また 1 へ</p>
  </div>
- <div class="card fvr">
-  <div class="scr">
-   <img src="img/pc-inbox.jpg" alt="スタコレの受信箱の画面。左にAIとのチャット、右に相手ごとの連絡の一覧と、AIが覚えている経緯" width="1800" height="1193">
-   <span class="pin p1"><i>1</i>AIが急ぎから並べる</span>
-   <span class="pin p2"><i>2</i>AIが覚えている経緯</span>
-   <span class="pin p3"><i>3</i>経緯を読んで下書きする</span>
-  </div>
-  <div class="spcrop">
-   <figure class="nar"><img src="img/crop-list.jpg" alt="受信箱の一覧の拡大" width="345" height="390" data-crop><i class="m" style="left:-6px;top:58%">1</i><figcaption>1　AIが急ぎから並べる</figcaption></figure>
-   <figure><img src="img/crop-detail.jpg" alt="相手の画面の拡大。覚えている経緯と、聞かれていること・次の一手" width="495" height="390" data-crop><i class="m" style="left:-6px;top:4%">2</i><i class="m" style="left:-6px;top:78%">3</i><figcaption>2　AIが覚えている経緯　3　経緯を読んで下書きする</figcaption></figure>
-  </div>
-  <p class="cap">画面のデータは架空です</p>
- </div>
+ <p class="punch">説明するのは最初だけ。<br class="sp"><span>回るほど、AIの答えが自社らしくなる。</span></p>
+ <div class="btns"><a class="btn" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINEで、一言どうぞ</a><a class="btn o" href="../../demo/pc.html" data-demo>画面を触ってみる</a></div>
+ <div class="mores"><a class="more" href="detail/sodatsu.html">育つ仕組みと原理を、くわしく →</a></div>
 </section>
 
 <!-- 01 困りごと -->
@@ -361,26 +385,9 @@
  </div>
 </section>
 
-<!-- 02 ブーストメモリー -->
-<section class="sec card boost rv" id="boost" aria-labelledby="h-boost">
- <p class="lab"><b>02</b>ブーストメモリー</p>
- <h2 id="h-boost">使うほど回って育つ、<br class="sp">会社の記憶。</h2>
- <div class="ring">
-  <svg viewBox="0 0 900 470" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="450" cy="235" rx="300" ry="175" fill="none" stroke="#e3eaf3" stroke-width="18"/><ellipse class="flow" cx="450" cy="235" rx="300" ry="175" fill="none" stroke="#1f8a70" stroke-width="4" stroke-dasharray="14 16" stroke-linecap="round"/></svg>
-  <div class="core">ブースト<br>メモリー<small>会社の記憶</small></div>
-  <div class="node n1"><i>1</i><div><b>集める<em>受信箱</em></b><span>連絡が1か所に集まる</span></div></div>
-  <div class="node n2"><i>2</i><div><b>溜まる<em>作業箱</em></b><span>経緯が勝手に残る</span></div></div>
-  <div class="node n3"><i>3</i><div><b>AIが案を作る</b><span>説明なしで案が出る</span></div></div>
-  <div class="node n4"><i>4</i><div><b>人が確かめて送る</b><span>直した所が決まりに</span></div></div>
-  <p class="loop" hidden>↺ また 1 へ</p>
- </div>
- <p class="punch">説明するのは最初だけ。<br class="sp"><span>回るほど、AIの答えが自社らしくなる。</span></p>
- <div class="mores"><a class="more" href="detail/sodatsu.html">育つ仕組みと原理を、くわしく →</a></div>
-</section>
-
 <!-- 03 しくみ -->
 <section class="sec card mech rv" id="shikumi" aria-labelledby="h-shikumi">
- <p class="lab"><b>03</b>しくみ</p>
+ <p class="lab"><b>02</b>しくみ</p>
  <h2 id="h-shikumi">自動運転と省エネ運行の、<br>制御システム。</h2>
  <p class="h2s"><span class="nw">車で例えると、</span><span class="nw">車＝AI、</span><span class="nw">カーナビ＝スタコレ。</span></p>
  <div class="mg3">
@@ -414,7 +421,7 @@
 
 <!-- 04 主な機能 -->
 <section class="sec card kino rv" id="kino" aria-labelledby="h-kino">
- <div class="shd"><div><p class="lab"><b>04</b>主な機能</p><h2 id="h-kino">主な機能は2つ。<br class="sp">受信箱と作業箱。</h2></div><div class="mores"><a class="more" href="../../demo/pc.html" data-demo>実際の画面を触る →</a><a class="more" href="detail/gamen.html">画面と機能を、くわしく →</a><a class="more" href="detail/tsukaimichi.html">使い道 →</a></div></div>
+ <div class="shd"><div><p class="lab"><b>03</b>主な機能</p><h2 id="h-kino">主な機能は2つ。<br class="sp">受信箱と作業箱。</h2></div><div class="mores"><a class="more" href="../../demo/pc.html" data-demo>実際の画面を触る →</a><a class="more" href="detail/gamen.html">画面と機能を、くわしく →</a><a class="more" href="detail/tsukaimichi.html">使い道 →</a></div></div>
  <div class="fns">
   <div class="fx">
    <h3>受信箱<small>連絡を、相手ごとに1本に</small></h3>
@@ -445,7 +452,7 @@
 <!-- 05 効き目 -->
 <section class="sec kk" id="kikime" aria-labelledby="h-kikime">
  <div class="card l rv">
-  <p class="lab"><b>05</b>効き目の確かめ方</p>
+  <p class="lab"><b>04</b>効き目の確かめ方</p>
   <h2 id="h-kikime">使うほど、<br>任せられる仕事が増える。</h2>
   <div class="legend"><span class="dn"><i></i>手直し・AI代 ▼</span><span class="up"><i></i>任せられる仕事 ▲</span></div>
   <div class="plot">
@@ -475,7 +482,7 @@
 
 <!-- 06 費用 -->
 <section class="sec card hiyo rv" id="hiyo" aria-labelledby="h-hiyo">
- <p class="lab"><b>06</b>費用</p>
+ <p class="lab"><b>05</b>費用</p>
  <h2 id="h-hiyo">スタコレの費用は、<br class="sp">2つから選ぶ。</h2>
  <div class="plans">
   <div class="plan">
@@ -500,7 +507,7 @@
 <!-- 07 漫画と公式LINE -->
 <section class="sec mg" id="manga" aria-labelledby="h-manga">
  <div class="card l rv">
-  <p class="lab"><b>07</b>漫画と公式LINE</p>
+  <p class="lab"><b>06</b>漫画と公式LINE</p>
   <h2 id="h-manga">漫画で読む、<br class="sp">スタコレのある毎日。</h2>
   <div class="mgrid">
    <div><p class="mg-h">あなたの立場で読む</p>

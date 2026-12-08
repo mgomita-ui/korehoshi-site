@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="スタコレ"><meta property="og:image" content="../img/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/star.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<title>F セキュリティと運用の分担｜スタコレ</title>
+<meta name="description" content="自分で入れる版と、会社で使う版。守りは、最初から組み込んでいます。どこまでが基本の守りで、だれが何を受け持つか。">
+<meta property="og:title" content="F セキュリティと運用の分担｜スタコレ">
+<meta property="og:description" content="自分で入れる版と、会社で使う版。守りは、最初から組み込んでいます。">
+<style>
+/* 版の切り替えの見出し */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.vs a{display:block;border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;transition:border-color .2s,transform .2s}
+.vs a:hover{border-color:var(--blue);transform:translateY(-2px)}
+.vs small{font-family:"Barlow Condensed";font-weight:700;font-size:15px;color:var(--cyan);letter-spacing:.06em}
+.vs b{display:block;font-size:20px;font-weight:900;color:var(--navy);margin-top:2px}
+.vs span{display:block;font-size:13.5px;font-weight:700;color:var(--sub);margin-top:4px}
+/* 流れ図 */
+.path{display:grid;grid-template-columns:1fr 34px 1.3fr 34px 1fr 1fr;align-items:center;gap:0;margin-top:30px}
+.nd{border:1.5px solid var(--line);border-radius:14px;padding:16px 14px;background:#fff;text-align:center;min-height:132px;display:flex;flex-direction:column;justify-content:center}
+.nd h4{font-size:16px;font-weight:900;color:var(--navy)}
+.nd p{font-size:12.5px;font-weight:700;color:var(--sub);line-height:1.6;margin-top:6px}
+.nd.box{background:#eef5fd;border:2px solid var(--blue)}
+.nd.box h4{color:var(--blue)}
+.nd.box h4 svg{width:16px;height:16px;vertical-align:-2px;margin-right:6px}
+.nd.out{border:2px dashed #b9c4d3;background:transparent;margin-left:16px}
+.nd.out h4{font-size:14px;color:var(--sub);line-height:1.6}
+.nd.out.ours{border-color:var(--blue)}.nd.out.ours h4{color:var(--blue)}
+.bdg{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.bdg span{font-size:11px;font-weight:900;color:#fff;border-radius:4px;padding:1px 7px}
+.ar{height:3px;background:var(--navy);position:relative;margin:0 4px}
+.ar:after{content:"";position:absolute;right:-2px;top:-6px;border:7px solid transparent;border-right:0;border-left:10px solid var(--navy)}
+/* カード */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.cl{border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff}
+.cl h3{font-size:17px;color:var(--green);padding-bottom:10px;border-bottom:1.5px solid var(--line)}
+.cl.self h3{color:var(--gold)}
+.cl.ours h3{color:var(--blue)}
+.cl li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:11px 0;border-top:1px solid #eef1f5}
+.cl li:first-child{border-top:0}
+.cl li i{display:flex;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-size:14px;font-weight:900;align-items:center;justify-content:center}
+.cl.ours li i{background:var(--blue)}
+.cl.self li i{border-radius:6px;background:var(--gold);font-size:12px}
+.cl li b{display:block;font-size:15px;font-weight:900;line-height:1.45}
+.cl li span{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-top:2px;line-height:1.6}
+.stackc{display:grid;gap:16px}
+.cl.mini ul{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.cl.mini li{border-top:0;padding:8px 0}
+.cl.opt{border:2px dashed #9cc2ec;background:transparent}
+.cl.opt li i{background:transparent;border:2px solid var(--blue);color:var(--blue)}
+/* 違いの表 */
+.cmpt{width:100%;border-collapse:separate;border-spacing:0;margin-top:26px;font-size:14px}
+.cmpt th,.cmpt td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;font-weight:700;vertical-align:top}
+.cmpt thead th{font-size:13px;color:var(--sub);border-bottom:2px solid var(--line)}
+.cmpt thead th.v1{color:var(--gold)}.cmpt thead th.v2{color:var(--blue)}
+.cmpt tbody th{font-weight:900;color:var(--navy);width:24%}
+.cmpt td.same{color:var(--green);font-weight:900}
+@media (max-width:1100px){
+ .path{grid-template-columns:1fr 26px 1.2fr 26px 1fr;row-gap:14px}
+ .nd.out{grid-column:1/-1;margin-left:0;min-height:0}
+ .two{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+ .vs{grid-template-columns:1fr}
+ .path{grid-template-columns:1fr}
+ .path .ar{width:3px;height:22px;margin:0 auto}
+ .path .ar:after{right:-6px;top:auto;bottom:-4px;border:7px solid transparent;border-bottom:0;border-top:10px solid var(--navy)}
+ .nd{min-height:0}
+ .cl.mini ul{grid-template-columns:1fr}
+ .cmpt{font-size:12.5px}
+ .cmpt th,.cmpt td{padding:10px 6px}
+ .cmpt thead tr,.cmpt tbody tr{display:grid;grid-template-columns:1fr 1fr}
+ .cmpt thead th:first-child{display:none}
+ .cmpt tbody th{grid-column:1/-1;width:auto;border-bottom:0;padding:12px 6px 0;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="hd-in">
+ <a class="logo" href="../index.html"><img class="s" src="../img/star.png" alt="" width="160" height="166"><img class="w" src="../img/wordmark.png" alt="STAKORE スタコレ" width="480" height="80"></a>
+ <nav class="nav" aria-label="サイト内"><a href="../index.html">トップ</a><a href="../index.html#boost">ブーストメモリー</a><a href="../index.html#shikumi">しくみ</a><a href="../index.html#kino">主な機能</a><a href="../index.html#kikime">効き目</a><a href="../index.html#hiyo">費用</a><a href="../index.html#manga">漫画</a><details class="dd"><summary>くわしく</summary><div class="dd-m"><a href="../detail/gamen.html"><i>A</i><span><b>画面と機能</b><small>ひとつの画面・受信箱・作業箱</small></span></a><a href="../detail/sodatsu.html"><i>B・C</i><span><b>育つ仕組みと原理</b><small>帰納・演繹・経緯とノウハウの束</small></span></a><a href="../detail/tsukaimichi.html"><i>D</i><span><b>使い道</b><small>業務管理・日報・引き継ぎ・人事評価</small></span></a><a href="../detail/donyu.html"><i>E</i><span><b>導入と診断</b><small>1週間で、2つの診断</small></span></a><a href="../detail/security.html"><i>F</i><span><b>セキュリティと運用の分担</b><small>自分で入れる版と会社で使う版</small></span></a></div></details></nav>
+ <a class="cta" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINE</a>
+ <details class="mnav"><summary aria-label="メニュー">☰</summary><div class="mnav-m"><p>トップの章</p><a href="../index.html#boost">ブーストメモリー</a><a href="../index.html#shikumi">しくみ</a><a href="../index.html#kino">主な機能</a><a href="../index.html#kikime">効き目</a><a href="../index.html#hiyo">費用</a><a href="../index.html#manga">漫画</a><p>くわしく</p><a href="../detail/gamen.html">A　画面と機能</a><a href="../detail/sodatsu.html">B・C　育つ仕組みと原理</a><a href="../detail/tsukaimichi.html">D　使い道</a><a href="../detail/donyu.html">E　導入と診断</a><a href="../detail/security.html">F　セキュリティと運用の分担</a></div></details>
+</div></header>
+<main class="wrap">
+<section class="dhero">
+ <div class="card l">
+  <p class="crumb"><a href="../index.html">トップ</a> › くわしく</p>
+  <div class="ch"><i>F</i><small>巻末</small></div>
+  <h1>セキュリティと<br class="sp">運用の分担</h1>
+  <p class="lead">自分で入れる版と、会社で使う版。<b>守りは、最初から組み込んでいます。</b></p>
+  <div class="steps4"><span class="">STEP 1 溜まる</span><em>›</em><span class="">STEP 2 高まる</span><em>›</em><span class="">STEP 3 使える</span><em>›</em><span class="">STEP 4 上げる</span></div>
+  <p class="steps4-c">4つのSTEPを支える守り</p>
+ </div>
+ <nav class="card toc" aria-label="このページの中身"><p>このページ</p><ol>
+  <li><a href="#jibun">自分で入れる版</a></li><li><a href="#kaisha">会社で使う版</a></li><li><a href="#chigai">2つの版の違い</a></li></ol></nav>
+</section>
+
+<div class="vs rv">
+ <a href="#jibun"><small>FREE</small><b>自分で入れる版</b><span>基本の守りは入っている。その先は自己責任</span></a>
+ <a href="#kaisha"><small>COMPANY</small><b>会社で使う版</b><span>置き場所の運用と保守を、こちらが受け持つ</span></a>
+</div>
+
+<section class="card dsec rv" id="jibun">
+ <div class="sh"><div><p class="lab"><b>F-1</b>セキュリティ：自分で入れる版｜セキュリティと運用の分担</p><h2>自分で入れる版：基本の守りは入っている。<br class="pc">その先は自己責任</h2></div></div>
+ <div class="path">
+  <div class="nd"><h4>連絡ツール</h4><div class="bdg"><span style="background:#06c755">LINE</span><span style="background:#e0383e">CW</span><span style="background:#8a96a8">メール</span></div></div>
+  <span class="ar" aria-hidden="true"></span>
+  <div class="nd box"><h4><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="7" width="12" height="8" rx="2" fill="#1665c0"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#1665c0" stroke-width="2"/></svg>受信箱</h4><p>あなたのCloudflareに立てる<br>置き場所も鍵も、自分で持つ</p></div>
+  <span class="ar" aria-hidden="true"></span>
+  <div class="nd"><h4>AI（各社）</h4><p>頼んだ分だけ送られ、<br>各社で処理される</p></div>
+  <div class="nd out"><h4>提供元へは<br>送らない・入らない</h4></div>
+ </div>
+ <div class="two">
+  <div class="cl"><h3>最初から入っている守り（無料でも外さない）</h3><ul>
+   <li><i>✓</i><div><b>設定はAI用の鍵では変えられない</b><span>変えるのは管理者だけ（画面か、管理者用の鍵）</span></div></li>
+   <li><i>✓</i><div><b>つないだサービスの鍵は暗号化して保存</b><span>どの窓口からも鍵そのものは返さない</span></div></li>
+   <li><i>✓</i><div><b>送るのは人</b><span>AIや外の道具からは送れない。人が「送信」を押したときだけ</span></div></li>
+   <li><i>✓</i><div><b>宛先が変わっていたら止まる</b><span>送る直前に宛先を確かめ直す</span></div></li>
+   <li><i>✓</i><div><b>提供元にデータを送る機能はない</b><span>提供元が受信箱に入る仕組みもない</span></div></li></ul></div>
+  <div class="cl self"><h3>自分で行うこと（自己責任）</h3><ul>
+   <li><i>自</i><div><b>ログインと鍵の管理</b><span>漏れたら入れ替える</span></div></li>
+   <li><i>自</i><div><b>だれに何を見せるかの設定</b><span>メンバーの権限</span></div></li>
+   <li><i>自</i><div><b>バックアップ・復旧・不要データの削除</b></div></li>
+   <li><i>自</i><div><b>AI・連絡ツールの保存先と学習利用の確認</b><span>使うサービスごとの条件</span></div></li>
+   <li><i>自</i><div><b>更新版を当てる／個人情報の扱い</b><span>法令・守秘義務に沿って</span></div></li></ul></div>
+ </div>
+ <p class="band">無料でも、送るのは人・宛先の確かめ・鍵の暗号化は入っている。<span>置き場所の管理と保守は、自分で行う。</span></p>
+ <p class="note">「データが社外に出ない」わけではありません。AIに頼んだ分は、各社のAIで処理されます。CW＝Chatwork。</p>
+</section>
+
+<section class="card dsec rv" id="kaisha">
+ <div class="sh"><div><p class="lab"><b>F-2</b>セキュリティ：会社で使う版｜セキュリティと運用の分担</p><h2>会社で使う版：置き場所の運用と保守を、<br class="pc">こちらが受け持つ</h2></div></div>
+ <div class="path">
+  <div class="nd"><h4>連絡ツール</h4><div class="bdg"><span style="background:#06c755">LINE</span><span style="background:#e0383e">CW</span><span style="background:#8a96a8">メール</span></div></div>
+  <span class="ar" aria-hidden="true"></span>
+  <div class="nd box"><h4><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="7" width="12" height="8" rx="2" fill="#1665c0"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#1665c0" stroke-width="2"/></svg>受信箱</h4><p>サーバーはこちらで用意・運用<br>サーバー代は月額に込み</p></div>
+  <span class="ar" aria-hidden="true"></span>
+  <div class="nd"><h4>AI（各社）</h4><p>頼んだ分だけ送られ、<br>各社で処理される</p></div>
+  <div class="nd out ours"><h4>こちら（提供側）が<br>保守のために運用する</h4></div>
+ </div>
+ <div class="two">
+  <div class="cl ours"><h3>こちらが受け持つこと</h3><ul>
+   <li><i>✓</i><div><b>置き場所（サーバー）の用意と運用</b><span>立てる・つなぐ・動かし続ける</span></div></li>
+   <li><i>✓</i><div><b>更新と、不具合・セキュリティの手当て</b><span>直した版をこちらで当てる</span></div></li>
+   <li><i>✓</i><div><b>鍵の管理と、漏れたときの入れ替え</b><span>手順を決めて対応する</span></div></li>
+   <li><i>✓</i><div><b>人と権限の設定</b><span>経営者と担当者で、見える範囲を分ける</span></div></li>
+   <li><i>✓</i><div><b>設定を変えるのは管理者だけ</b><span>AIの設定・自動化の範囲は、AI用の鍵や担当者からは変えられない</span></div></li></ul></div>
+  <div class="stackc">
+   <div class="cl mini"><h3>自分で入れる版と同じ守り</h3><ul>
+    <li><i>✓</i><div><b>AI用の鍵では設定を変えられない</b></div></li><li><i>✓</i><div><b>つないだサービスの鍵は暗号化</b></div></li>
+    <li><i>✓</i><div><b>送るのは人</b></div></li><li><i>✓</i><div><b>宛先が変わったら止まる</b></div></li></ul></div>
+   <div class="cl ours opt"><h3>オプション（ご相談・別見積）</h3><ul>
+    <li><i>✓</i><div><b>自社サーバーで構築</b><span>置き場所を会社の中に（運用の分担は相談）</span></div></li>
+    <li><i>✓</i><div><b>社外に出さない処理・組織の権限</b><span>会社の決まりに合わせて</span></div></li></ul></div>
+  </div>
+ </div>
+ <p class="band">使うAIと契約は、会社が選べる。<span>運用と保守は、こちらが受け持つ。</span></p>
+ <p class="note">「データが社外に出ない」わけではありません。AIに頼んだ分は、各社のAIで処理されます。CW＝Chatwork。</p>
+</section>
+
+<section class="card dsec rv" id="chigai">
+ <div class="sh"><div><p class="lab"><b>F-3</b>2つの版の違い｜だれが何を受け持つか</p><h2>守りは同じ。<br class="sp">違うのは、置き場所を<br class="pc">だれが受け持つか</h2></div></div>
+ <table class="cmpt">
+  <thead><tr><th></th><th class="v1">自分で入れる版</th><th class="v2">会社で使う版</th></tr></thead>
+  <tbody>
+   <tr><th>受信箱の置き場所</th><td>あなたのCloudflareに立てる</td><td>サーバーはこちらで用意・運用（月額に込み）</td></tr>
+   <tr><th>鍵の暗号化・送るのは人・宛先の確かめ</th><td class="same">入っている</td><td class="same">入っている</td></tr>
+   <tr><th>鍵の管理と入れ替え</th><td>自分で行う</td><td>こちらが受け持つ</td></tr>
+   <tr><th>人と権限の設定</th><td>自分で行う</td><td>こちらが受け持つ</td></tr>
+   <tr><th>更新・不具合の手当て</th><td>自分で更新版を当てる</td><td>直した版をこちらで当てる</td></tr>
+   <tr><th>AIの処理</th><td>頼んだ分だけ送られ、各社で処理される</td><td>頼んだ分だけ送られ、各社で処理される</td></tr>
+  </tbody>
+ </table>
+ <p class="note">費用は<a href="../index.html#hiyo" style="text-decoration:underline">トップの「費用」</a>をご覧ください。</p>
+</section>
+<nav class="next" aria-label="前後のページ"><a class="card" href="../detail/donyu.html"><small>← 前のページ</small><b>E　導入と診断</b></a><a class="card r" href="../index.html#hiyo"><small>トップへ →</small><b>費用を見る</b></a></nav>
+</main>
+<footer class="ft"><div class="ft-in">
+ <a class="logo" href="../index.html"><img class="s" src="../img/star.png" alt="" width="160" height="166"><img class="w" src="../img/wordmark_white.png" alt="STAKORE スタコレ" width="480" height="80"></a>
+ <nav class="ft-links" aria-label="フッター"><a href="../index.html">トップ</a><a href="../detail/gamen.html">画面と機能</a><a href="../detail/sodatsu.html">育つ仕組みと原理</a><a href="../detail/tsukaimichi.html">使い道</a><a href="../detail/donyu.html">導入と診断</a><a href="../detail/security.html">セキュリティと運用の分担</a><a href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINE</a></nav>
+ <p class="ft-note">ページ内の会社・人・画面のデータは、すべて架空です。</p>
+</div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

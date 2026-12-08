@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="スタコレ"><meta property="og:image" content="../img/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/star.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<title>D 使い道｜スタコレ</title>
+<meta name="description" content="溜まった経緯とノウハウは、業務管理・日報・引き継ぎ・人事評価にも使える。ふだんの仕事が、そのまま材料になる。">
+<meta property="og:title" content="D 使い道｜スタコレ">
+<meta property="og:description" content="日々の業務管理から、引き継ぎ・人事評価まで。ふだんの仕事が、そのまま材料になります。">
+<style>
+/* 全体 */
+.ov{display:grid;grid-template-columns:230px 60px 200px 60px 1fr;align-items:center;margin-top:30px}
+.daily{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.daily h4{font-size:15px;font-weight:900;color:var(--navy);padding-bottom:8px;border-bottom:1.5px solid var(--line)}
+.daily li{font-size:14px;font-weight:700;padding:9px 0;border-bottom:1px solid #eef1f5}
+.daily li:last-child{border-bottom:0}
+.ar{height:3px;background:var(--navy);position:relative;margin:0 10px}
+.ar:after{content:"";position:absolute;right:-2px;top:-6px;border:7px solid transparent;border-right:0;border-left:10px solid var(--navy)}
+.circ{width:200px;height:200px;border-radius:50%;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:24px;line-height:1.25;box-shadow:0 0 0 12px rgba(11,60,130,.08)}
+.circ small{font-size:13px;color:var(--yellow);margin-top:8px}
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.use{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.use h4{font-size:16px;font-weight:900;color:var(--gold)}
+.use p.s{font-size:12px;color:var(--sub);font-weight:700;margin-bottom:8px}
+.gb{display:grid;grid-template-columns:40px 1fr;gap:4px 8px;align-items:center;font-size:12px;font-weight:700}
+.gb span{height:8px;border-radius:4px;background:var(--blue)}
+.gb small{grid-column:2;font-size:11px;color:var(--sub);margin-top:-2px;margin-bottom:4px}
+.nippo{font-size:12px;font-weight:700;line-height:1.7}
+.nippo b{display:block;font-size:12px;color:var(--sub)}
+.kp{font-size:12px;font-weight:900;color:var(--navy);margin:-2px 0 6px}
+.he>*,.away>*{min-width:0}
+.kpi3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.kpi3 b{display:block;font-family:"Barlow Condensed";font-size:26px;line-height:1.1;color:var(--navy)}
+.kpi3 b small{font-size:14px}
+.kpi3 span{font-size:11px;font-weight:700;color:var(--sub);line-height:1.4;display:block}
+.hand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.av{flex:none;width:34px;height:34px;border-radius:50%;background:#9aa6b8;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+.av.b{background:var(--blue)}
+.hand .bub{flex:1;border:1.5px dashed var(--line);border-radius:10px;padding:6px 8px;text-align:center;line-height:1.5}
+.hand small{display:block;font-size:10px;color:var(--sub)}
+/* 1日 */
+.day{margin-top:30px;position:relative}
+.day h4{font-size:15px;font-weight:900;color:var(--navy);margin-bottom:14px}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
+.tl:before{content:"";position:absolute;left:12px;right:12px;top:11px;height:3px;background:var(--line)}
+.tl>div{position:relative;padding-top:34px}
+.tl>div:before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 0 0 2px var(--gold)}
+.tl>div:nth-child(2):before{background:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.tl>div:nth-child(3):before{background:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.tl h5{font-size:18px;font-weight:900;color:var(--navy)}
+.tl li{font-size:14px;font-weight:700;padding:4px 0}
+.tl li:before{content:"●";font-size:9px;margin-right:8px;vertical-align:2px;color:var(--sub)}
+.tl li.r:before{color:var(--red)}
+.out2{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;margin-top:26px}
+.oc{border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff}
+.oc h4{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:16px;font-weight:900;color:var(--navy);padding-bottom:10px;border-bottom:1.5px solid var(--line)}
+.oc h4 small{font-size:12px;color:var(--sub)}
+.oc ul.dl li{font-size:14px;font-weight:700;padding:6px 0}
+.oc ul.dl li:before{content:"●";font-size:9px;margin-right:8px;vertical-align:2px;color:var(--blue)}
+.oc ul.dl li.g:before{color:var(--gold)}
+.oc .fin{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-weight:900;color:var(--blue)}
+.lg{font-size:12px;font-weight:700;color:var(--sub)}
+.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 10px}
+.mrow{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 0;border-top:1px solid #eef1f5;align-items:start}
+.mrow:first-of-type{border-top:0}
+.mrow>b{font-size:14px;font-weight:900;padding-top:6px}
+.boxes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bx{border:1.5px solid var(--line);border-radius:9px;padding:5px 10px;font-size:12.5px;font-weight:700;line-height:1.45}
+.bx:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:6px}
+.bx small{display:block;font-size:11px;color:var(--sub);padding-left:15px}
+.bx.st{border:2px solid var(--red)}.bx.st:before{background:var(--red)}
+.alert{background:var(--red);color:#fff;border-radius:9px;padding:5px 10px;font-size:12.5px;font-weight:900;line-height:1.45}
+/* 引き継ぎと評価 */
+.he{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.hc{border:1.5px solid var(--line);border-radius:16px;padding:20px 22px}
+.hc>h3{display:flex;gap:10px;align-items:baseline;font-size:19px}
+.hc>h3 i{font-style:normal;font-family:"Barlow Condensed";color:var(--cyan);font-size:26px}
+.away{display:grid;grid-template-columns:150px 1fr;gap:16px;margin-top:16px;align-items:center}
+.head{text-align:center}
+.head .cl{border:2px dashed #b9c4d3;border-radius:50%;padding:20px 10px;font-size:12px;font-weight:700;color:var(--sub);line-height:1.6}
+.head .cl span{color:#b9c4d3}
+.head .av{margin:10px auto 0;width:46px;height:46px}
+.head p{font-size:12px;font-weight:900;color:var(--sub);margin-top:8px;line-height:1.5}
+.mem{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.mem h5{font-size:14px;font-weight:900;color:var(--navy);margin-bottom:4px}
+.mem li{display:grid;grid-template-columns:70px 1fr;gap:6px;font-size:13px;font-weight:700;padding:5px 0;border-top:1px solid #eef1f5}
+.mem li b{color:var(--blue);font-size:12px}
+.mem li.r{color:var(--red)}
+.go{margin-top:14px;background:#eef5fd;border-radius:12px;padding:14px 16px}
+.go b{display:block;font-size:16px;font-weight:900;color:var(--blue)}
+.go span{display:block;font-size:13px;margin-top:4px}
+.k3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.k3 div{border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.k3 b{display:block;font-family:"Barlow Condensed";font-size:40px;line-height:1;color:var(--navy)}
+.k3 b small{font-size:18px}
+.k3 span{font-size:13px;font-weight:700;color:var(--sub)}
+.kn{border:1.5px solid #bfe2d6;background:var(--green-l);border-radius:12px;padding:12px 16px;margin-top:12px}
+.kn h5{font-size:14px;font-weight:900;color:var(--green)}
+.kn li{font-size:13px;font-weight:700;padding:4px 0}
+.kn li b{color:var(--green);margin-right:8px}
+.hc .ft2{font-size:14px;font-weight:900;color:var(--navy);margin-top:14px;line-height:1.7}
+@media (max-width:1100px){
+ .ov{grid-template-columns:1fr;gap:12px;justify-items:center}
+ .ov .ar{width:3px;height:26px;margin:0}.ov .ar:after{right:-6px;top:auto;bottom:-4px;border:7px solid transparent;border-bottom:0;border-top:10px solid var(--navy)}
+ .daily,.uses{width:100%}
+ .he{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+ .circ{width:150px;height:150px;font-size:19px}
+ .uses{grid-template-columns:1fr}
+ .tl{grid-template-columns:1fr;gap:14px}
+ .tl:before{left:11px;right:auto;top:12px;bottom:12px;width:3px;height:auto}
+ .tl>div{padding:0 0 0 38px}
+ .out2{grid-template-columns:1fr}
+ .away{grid-template-columns:1fr}
+ .head .cl{max-width:200px;margin:0 auto}
+ .k3 b{font-size:32px}
+ .hc{padding:16px 14px}
+ .boxes .arw{display:none}
+ .alert{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="hd-in">
+ <a class="logo" href="../index.html"><img class="s" src="../img/star.png" alt="" width="160" height="166"><img class="w" src="../img/wordmark.png" alt="STAKORE スタコレ" width="480" height="80"></a>
+ <nav class="nav" aria-label="サイト内"><a href="../index.html">トップ</a><a href="../index.html#boost">ブーストメモリー</a><a href="../index.html#shikumi">しくみ</a><a href="../index.html#kino">主な機能</a><a href="../index.html#kikime">効き目</a><a href="../index.html#hiyo">費用</a><a href="../index.html#manga">漫画</a><details class="dd"><summary>くわしく</summary><div class="dd-m"><a href="../detail/gamen.html"><i>A</i><span><b>画面と機能</b><small>ひとつの画面・受信箱・作業箱</small></span></a><a href="../detail/sodatsu.html"><i>B・C</i><span><b>育つ仕組みと原理</b><small>帰納・演繹・経緯とノウハウの束</small></span></a><a href="../detail/tsukaimichi.html"><i>D</i><span><b>使い道</b><small>業務管理・日報・引き継ぎ・人事評価</small></span></a><a href="../detail/donyu.html"><i>E</i><span><b>導入と診断</b><small>1週間で、2つの診断</small></span></a><a href="../detail/security.html"><i>F</i><span><b>セキュリティと運用の分担</b><small>自分で入れる版と会社で使う版</small></span></a></div></details></nav>
+ <a class="cta" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINE</a>
+ <details class="mnav"><summary aria-label="メニュー">☰</summary><div class="mnav-m"><p>トップの章</p><a href="../index.html#boost">ブーストメモリー</a><a href="../index.html#shikumi">しくみ</a><a href="../index.html#kino">主な機能</a><a href="../index.html#kikime">効き目</a><a href="../index.html#hiyo">費用</a><a href="../index.html#manga">漫画</a><p>くわしく</p><a href="../detail/gamen.html">A　画面と機能</a><a href="../detail/sodatsu.html">B・C　育つ仕組みと原理</a><a href="../detail/tsukaimichi.html">D　使い道</a><a href="../detail/donyu.html">E　導入と診断</a><a href="../detail/security.html">F　セキュリティと運用の分担</a></div></details>
+</div></header>
+<main class="wrap">
+<section class="dhero">
+ <div class="card l">
+  <p class="crumb"><a href="../index.html">トップ</a> › くわしく</p>
+  <div class="ch"><i>D</i><small>巻末</small></div>
+  <h1>溜まったものの、使い道</h1>
+  <p class="lead">日々の業務管理から、引き継ぎ・人事評価まで。<b>ふだんの仕事が、そのまま材料になります。</b></p>
+  <div class="steps4"><span class="">STEP 1 溜まる</span><em>›</em><span class="">STEP 2 高まる</span><em>›</em><span class="on">STEP 3 使える</span><em>›</em><span class="">STEP 4 上げる</span></div>
+  <p class="steps4-c">4つのSTEPの、いまの所</p>
+ </div>
+ <nav class="card toc" aria-label="このページの中身"><p>このページ</p><ol>
+  <li><a href="#zentai">4つの使い道</a></li><li><a href="#kanri">業務管理と日報</a></li><li><a href="#hikitsugi">引き継ぎと人事評価</a></li></ol></nav>
+</section>
+
+<section class="card dsec rv" id="zentai">
+ <div class="sh"><div><p class="lab"><b>D-1</b>使い道：全体｜4つの使い道</p><h2>溜まった経緯とノウハウは、<br class="pc">業務管理と人事評価にも使える</h2></div></div>
+ <div class="ov">
+  <div class="daily"><h4>ふだんの仕事</h4><ul><li>連絡のやり取り</li><li>頼んだ仕事・成果物</li><li>パソコンの作業ログ</li><li>会議の議事録</li></ul></div>
+  <span class="ar" aria-hidden="true"></span>
+  <div class="circ">ブースト<br>メモリー<small>勝手に溜まる</small></div>
+  <span class="ar" aria-hidden="true"></span>
+  <div class="uses">
+   <div class="use"><h4>業務管理</h4><p class="s">だれが何を持ち、どこまで進んだか</p>
+    <div class="gb"><b>田中</b><span style="width:90%"></span><small>見積 120ケース</small><b>佐藤</b><span style="width:60%"></span><small>資料の修正</small><b>鈴木</b><span style="width:35%"></span><small>請求書の確認</small></div></div>
+   <div class="use"><h4>日報</h4><p class="s">その日の仕事から、下書きが自動で</p>
+    <div class="nippo"><b>12月9日　田中の日報（下書き）</b>・B社：契約日の返事を送った<br>・D社：見積を作成して送った<br>・明日：B社に署名用URL</div></div>
+   <div class="use"><h4>人事評価の材料</h4><p class="s">何を、どう対応したかが記録に残る</p><p class="kp">田中さんの3か月（D-3と同じ例）</p>
+    <div class="kpi3"><div><b>142<small>件</small></b><span>対応した連絡</span></div><div><b>38<small>件</small></b><span>仕上げた仕事</span></div><div><b>3<small>件</small></b><span>引き受けた箱</span></div></div></div>
+   <div class="use"><h4>引き継ぎ</h4><p class="s">休んだ人の仕事も、経緯ごと</p>
+    <div class="hand"><span class="av">佐</span><span class="bub">案件3件<small>経緯・決まりごと</small></span><span aria-hidden="true">→</span><span class="av b">田</span></div><p style="font-size:11px;color:var(--sub);margin-top:4px">佐藤（休み）→ 田中</p></div>
+  </div>
+ </div>
+ <p class="band">集計や報告のために、新しく入力しない。<span>ふだんの仕事が、そのまま管理と評価の材料になる。</span></p>
+ <p class="note">評価を決めるのは人。スタコレは、その材料をそろえる。画面と数字は説明用の例です。</p>
+</section>
+
+<section class="card dsec rv" id="kanri">
+ <div class="sh"><div><p class="lab"><b>D-2</b>使い道：業務管理と日報｜新しく入力しない</p><h2>1日の仕事が、<br class="sp">そのまま業務管理と<br class="sp">日報になる</h2></div></div>
+ <div class="day"><h4>田中さんの1日（ふだんどおり）</h4>
+  <div class="tl">
+   <div><h5>朝</h5><ul><li>AIが今日の一覧を出す</li><li class="r">期限：D社 見積（今日中）</li></ul></div>
+   <div><h5>日中</h5><ul><li>受信箱で返す：B社 契約日</li><li class="r">箱で進める：D社の見積</li></ul></div>
+   <div><h5>夕方</h5><ul><li>箱の状態がそろう</li><li>日報の下書き</li></ul></div>
+  </div></div>
+ <div class="out2">
+  <div class="oc"><h4>日報（下書き）<small>12月9日 田中</small></h4><ul class="dl"><li>B社：契約日の返事を送った</li><li>D社：見積を作成して送った</li><li class="g">明日：B社に署名用URL</li></ul><p class="fin">本人が確かめて、出すだけ</p></div>
+  <div class="oc"><h4>上長が見る業務管理（全員の箱が並ぶ）<span class="lg"><i style="background:var(--green)"></i>進んでいる<i style="background:var(--red)"></i>止まっている</span></h4>
+   <div class="mrow"><b>田中</b><div class="boxes"><span class="bx">B社の契約<small>上長の確認まで</small></span><span class="bx">D社の見積<small>今日送った</small></span></div></div>
+   <div class="mrow"><b>佐藤</b><div class="boxes"><span class="bx">C社の資料<small>修正2件</small></span></div></div>
+   <div class="mrow"><b>鈴木</b><div class="boxes"><span class="bx st">A社の請求<small>金額の確認で止まっている</small></span><span class="arw" aria-hidden="true" style="color:var(--red);font-weight:900">→</span><span class="alert">3日止まっている<br>→ 声をかける</span></div></div></div>
+ </div>
+ <p class="band">集計のために、新しく入力しない。<span>ふだんの仕事が、そのまま日報と業務管理になる。</span></p>
+ <p class="note">名前・社名・数字は説明用の例です。</p>
+</section>
+
+<section class="card dsec rv" id="hikitsugi">
+ <div class="sh"><div><p class="lab"><b>D-3</b>使い道：引き継ぎと人事評価｜人が替わっても止まらない</p><h2>担当のことは、<br class="sp">AIが担当者以上に覚えている</h2></div></div>
+ <div class="he">
+  <div class="hc"><h3><i>01</i>C社の担当（佐藤さん）が休んだ日</h3>
+   <div class="away">
+    <div class="head"><div class="cl">佐藤さんの頭の中<br>最近のやり取り<br><span>去年の約束は…？</span></div><span class="av">佐藤</span><p>休む・辞めると、<br>頭の中ごと止まる</p></div>
+    <div class="mem"><h5>スタコレが覚えている、C社のこと</h5><ul><li><b>2025/04</b>初回の取引。紹介はA社から</li><li><b>担当</b>窓口は総務の山田さん</li><li><b>決まり</b>資料は表紙に要点3行</li><li><b>約束</b>修正は2営業日以内に返す</li><li class="r"><b>次の一手</b>修正2件のうち、1件目から</li></ul></div>
+   </div>
+   <div class="go"><b>引き継ぎの打合せなしで、次の一手から始められる</b><span>代わりの田中さんは、箱と束を読むだけ。定型の続きなら、AIが下書きまで進める。</span></div>
+  </div>
+  <div class="hc"><h3><i>02</i>同じ記録が、人事評価の材料にもなる</h3>
+   <p style="font-size:14px;font-weight:900;color:var(--navy);margin-top:16px">田中さんの3か月</p>
+   <div class="k3" style="margin-top:8px"><div><b>142<small>件</small></b><span>対応した連絡</span></div><div><b>38<small>件</small></b><span>仕上げた仕事（箱）</span></div><div><b>3<small>件</small></b><span>引き受けた箱</span></div></div>
+   <div class="kn"><h5>会社に足したノウハウ　5本のうち2本（だれでも使える）</h5><ul><li><b>契約</b>条件の修正は、上長の確認が先</li><li><b>見積</b>官公庁は、内訳を全部つける</li></ul></div>
+   <p class="ft2">だれが何を仕上げ、どんなノウハウを会社に残したか。<br>申告や記憶ではなく、記録から見える。</p>
+  </div>
+ </div>
+ <p class="band">人が替わっても、仕事は止まらない。<span>経緯とノウハウはAIに残り、評価の材料にもなる。</span></p>
+ <p class="note">評価を決めるのは人。スタコレは、その材料をそろえる。名前と数字は説明用の例です。</p>
+</section>
+<nav class="next" aria-label="前後のページ"><a class="card" href="../detail/sodatsu.html"><small>← 前のページ</small><b>B・C　育つ仕組みと原理</b></a><a class="card r" href="../detail/donyu.html"><small>次のページ →</small><b>E　導入と診断</b></a></nav>
+</main>
+<footer class="ft"><div class="ft-in">
+ <a class="logo" href="../index.html"><img class="s" src="../img/star.png" alt="" width="160" height="166"><img class="w" src="../img/wordmark_white.png" alt="STAKORE スタコレ" width="480" height="80"></a>
+ <nav class="ft-links" aria-label="フッター"><a href="../index.html">トップ</a><a href="../detail/gamen.html">画面と機能</a><a href="../detail/sodatsu.html">育つ仕組みと原理</a><a href="../detail/tsukaimichi.html">使い道</a><a href="../detail/donyu.html">導入と診断</a><a href="../detail/security.html">セキュリティと運用の分担</a><a href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINE</a></nav>
+ <p class="ft-note">ページ内の会社・人・画面のデータは、すべて架空です。</p>
+</div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

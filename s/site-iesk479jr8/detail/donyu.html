@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="スタコレ"><meta property="og:image" content="../img/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/star.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<title>E 導入と診断｜スタコレ</title>
+<meta name="description" content="入れたら、1週間で分かり、3か月で任せられる。1週間入れておくだけで、自動化の診断とAI代の診断が出る。">
+<meta property="og:title" content="E 導入と診断｜スタコレ">
+<meta property="og:description" content="1週間入れておくだけで、2つの診断。自社の数字で「何を任せ、どこを抑えるか」が分かる。">
+<style>
+/* 導入後の進め方 */
+.go4{display:grid;grid-template-columns:1fr 300px;gap:28px;margin-top:30px;align-items:stretch}
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fs{position:relative;border:1.5px solid var(--line);border-radius:14px;padding:16px 14px;background:#fff}
+.fs:not(:last-child):after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:3px solid var(--navy);border-right:3px solid var(--navy);transform:translateY(-50%) rotate(45deg)}
+.fs i{display:flex;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-family:"Barlow Condensed";font-weight:700;font-size:17px;align-items:center;justify-content:center}
+.fs.hl i{background:var(--gold)}
+.fs b{display:block;font-size:17px;font-weight:900;color:var(--navy);margin-top:10px}
+.fs.hl b{color:var(--gold)}
+.fs span{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-top:4px;line-height:1.6}
+.chart{margin-top:22px;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff}
+.chart h4{font-size:14px;font-weight:900;color:var(--navy)}
+.chart h4 small{color:var(--sub);font-weight:700;margin-left:6px}
+.chart svg{width:100%;height:auto;display:block}
+.cw{position:relative;margin-top:30px;padding-bottom:24px}
+.cw .badge{position:absolute;left:33.3%;top:-24px;transform:translateX(-50%);background:var(--gold);color:#fff;font-size:12px;font-weight:900;border-radius:99px;padding:2px 12px;white-space:nowrap}
+.axl span{position:absolute;bottom:0;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap}
+.chart .lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;font-weight:900;margin-top:6px}
+.chart .lg span:before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:4px;background:currentColor}
+.ln{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.6s ease .2s}
+.in .ln,html:not(.js) .ln{stroke-dashoffset:0}
+.qrc{background:var(--navy);color:#fff;border-radius:18px;padding:26px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.qrc p{font-size:19px;font-weight:900;line-height:1.55}
+.qrc img{width:150px;height:150px;background:#fff;border-radius:10px;padding:8px}
+.qrc a{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:900;border-radius:99px;padding:10px 26px;font-size:16px}
+/* 診断の流れ */
+.dg3{display:grid;grid-template-columns:1fr 50px 1.15fr 50px 1.1fr;align-items:center;margin-top:30px}
+.col h4{display:flex;align-items:baseline;gap:8px;font-size:16px;font-weight:900;color:var(--navy);margin-bottom:10px}
+.col h4 i{font-style:normal;font-family:"Barlow Condensed";font-size:24px;color:var(--cyan)}
+.bx{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.bx h5{font-size:15px;font-weight:900}
+.bx p.s{font-size:12px;color:var(--sub);font-weight:700;margin:2px 0 8px}
+.bx li{display:flex;gap:8px;font-size:13.5px;font-weight:700;padding:5px 0;border-top:1px solid #eef1f5}
+.bx li:before{content:"●";flex:none;font-size:9px;line-height:2.2;color:var(--blue)}
+.bx li.r:before{color:var(--red)}.bx li.g:before{color:#9aa6b8}
+.arr{height:3px;background:var(--navy);position:relative;margin:0 8px}
+.arr:after{content:"";position:absolute;right:-2px;top:-6px;border:7px solid transparent;border-right:0;border-left:10px solid var(--navy)}
+.dc{border:1.5px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;padding:12px 16px;background:#fff}
+.dc+.dc{margin-top:12px}
+.dc.g{border-left-color:var(--green)}
+.dc h5{font-size:15px;font-weight:900;color:var(--blue)}
+.dc.g h5{color:var(--green)}
+.dc h5 a{float:right;font-size:12px;color:var(--sub);text-decoration:underline}
+.dc p{font-size:13px;font-weight:700;line-height:1.65;margin-top:4px}
+.nextp{margin-top:20px;background:#eef5fd;border:1.5px solid #cfe0f5;border-radius:14px;padding:14px 18px}
+.nextp b{display:block;font-size:16px;font-weight:900;color:var(--blue)}
+.nextp span{display:block;font-size:13.5px;font-weight:700;margin-top:4px}
+/* 自動化の診断 */
+.lv{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;margin-top:30px;align-items:start}
+.lv h4{font-size:15px;font-weight:900;color:var(--navy);margin-bottom:14px}
+.bars .r{display:grid;grid-template-columns:86px 1fr 40px 96px;gap:10px;align-items:center;padding:9px 0}
+.bars .r b{font-size:14px;font-weight:900}
+.bars .tr{height:18px;background:#eef1f5;border-radius:9px;overflow:hidden}
+.bars .tr span{display:block;height:100%;border-radius:9px;background:var(--blue);width:0;transition:width 1.2s ease}
+.in .bars .tr span,html:not(.js) .bars .tr span{width:var(--w)}
+.bars .tr span.rd{background:var(--red)}.bars .tr span.lt{background:#b8c6da}
+.bars .n{font-family:"Barlow Condensed";font-size:22px;font-weight:700;color:var(--navy);text-align:right}
+.bars em{font-style:normal;font-size:12px;font-weight:900;border:1.5px solid var(--blue);color:var(--blue);border-radius:99px;padding:1px 10px;justify-self:start;white-space:nowrap}
+.bars em.rd{border-color:var(--red);color:var(--red)}
+.ax{display:grid;grid-template-columns:86px 1fr 40px 96px;gap:10px;font-family:"Barlow Condensed";font-size:14px;color:var(--sub)}
+.ax span:nth-child(2){display:flex;justify-content:space-between}
+.lv .exp{font-size:13.5px;font-weight:700;line-height:1.75;margin-top:14px;background:var(--bg);border-radius:12px;padding:12px 16px}
+.nb li{display:grid;grid-template-columns:42px 1fr;gap:12px;padding:16px 0;border-top:1.5px solid var(--line)}
+.nb li:first-child{border-top:0;padding-top:0}
+.nb i{font-style:normal;font-family:"Barlow Condensed";font-size:28px;font-weight:700;color:var(--cyan);line-height:1}
+.nb b{display:block;font-size:16px;font-weight:900;color:var(--navy)}
+.nb span{display:block;font-size:13.5px;font-weight:700;color:var(--sub);margin-top:4px;line-height:1.65}
+/* AI代の診断 */
+.tk{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;margin-top:30px;align-items:start}
+.tk h4{font-size:15px;font-weight:900;color:var(--navy)}
+.tk .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;font-weight:700;color:var(--sub);margin:8px 0 10px}
+.sw{display:inline-block;width:14px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.sw.ok{background:var(--green)}
+.sw.ws{background:repeating-linear-gradient(45deg,#fff 0 3px,var(--red) 3px 5px);border:1px solid var(--red)}
+.tr2{display:grid;grid-template-columns:110px 1fr 98px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #eef1f5}
+.tr2 b{font-size:14px;font-weight:900;line-height:1.35}
+.tr2 b small{display:block;font-size:11px;color:var(--sub);font-weight:700}
+.stack{display:flex;height:18px}
+.stack span{display:block;height:100%}
+.stack .ok{background:var(--green);border-radius:4px 0 0 4px}
+.stack .ws{background:repeating-linear-gradient(45deg,#fff 0 3px,var(--red) 3px 5px);border:1px solid var(--red);border-left:0;border-radius:0 4px 4px 0}
+.ai{font-size:11.5px;font-weight:900;border:1.5px solid var(--line);border-radius:6px;padding:2px 6px;text-align:center;color:var(--sub);white-space:nowrap}
+.ai.hi{border-color:var(--blue);color:var(--blue)}
+.tk .exp{font-size:13.5px;font-weight:700;line-height:1.75;margin-top:14px;background:var(--bg);border-radius:12px;padding:12px 16px}
+.tk .exp .r{color:var(--red);font-weight:900}.tk .exp .b{color:var(--blue);font-weight:900}
+.te h4{color:var(--green);margin-bottom:10px}
+.hand{display:grid;grid-template-columns:40px 1fr;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.hand+.hand{margin-top:10px}
+.hand i{display:flex;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-family:"Barlow Condensed";font-weight:700;font-size:19px;align-items:center;justify-content:center}
+.hand b{display:block;font-size:16px;font-weight:900;color:var(--navy)}
+.hand span{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-top:3px;line-height:1.6}
+.te .cmp{margin-top:14px;font-size:14px;font-weight:900;color:var(--green)}
+@media (max-width:1100px){
+ .go4{grid-template-columns:1fr}
+ .dg3{grid-template-columns:1fr;gap:12px}
+ .dg3 .arr{width:3px;height:24px;margin:0 auto}.dg3 .arr:after{right:-6px;top:auto;bottom:-4px;border:7px solid transparent;border-bottom:0;border-top:10px solid var(--navy)}
+ .lv,.tk{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+ .flow4{grid-template-columns:1fr 1fr;gap:14px}
+ .fs:nth-child(2):after{display:none}
+ .bars .r,.ax{grid-template-columns:64px 1fr 30px;gap:8px}
+ .bars em{grid-column:2/4}
+ .bars .r b{font-size:13px}
+ .ax span:nth-child(3),.ax span:nth-child(4){display:none}
+ .tr2{grid-template-columns:86px 1fr;gap:6px 8px}
+ .tr2 .ai{grid-column:2;justify-self:start}
+ .qrc img{display:none}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="hd-in">
+ <a class="logo" href="../index.html"><img class="s" src="../img/star.png" alt="" width="160" height="166"><img class="w" src="../img/wordmark.png" alt="STAKORE スタコレ" width="480" height="80"></a>
+ <nav class="nav" aria-label="サイト内"><a href="../index.html">トップ</a><a href="../index.html#boost">ブーストメモリー</a><a href="../index.html#shikumi">しくみ</a><a href="../index.html#kino">主な機能</a><a href="../index.html#kikime">効き目</a><a href="../index.html#hiyo">費用</a><a href="../index.html#manga">漫画</a><details class="dd"><summary>くわしく</summary><div class="dd-m"><a href="../detail/gamen.html"><i>A</i><span><b>画面と機能</b><small>ひとつの画面・受信箱・作業箱</small></span></a><a href="../detail/sodatsu.html"><i>B・C</i><span><b>育つ仕組みと原理</b><small>帰納・演繹・経緯とノウハウの束</small></span></a><a href="../detail/tsukaimichi.html"><i>D</i><span><b>使い道</b><small>業務管理・日報・引き継ぎ・人事評価</small></span></a><a href="../detail/donyu.html"><i>E</i><span><b>導入と診断</b><small>1週間で、2つの診断</small></span></a><a href="../detail/security.html"><i>F</i><span><b>セキュリティと運用の分担</b><small>自分で入れる版と会社で使う版</small></span></a></div></details></nav>
+ <a class="cta" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINE</a>
+ <details class="mnav"><summary aria-label="メニュー">☰</summary><div class="mnav-m"><p>トップの章</p><a href="../index.html#boost">ブーストメモリー</a><a href="../index.html#shikumi">しくみ</a><a href="../index.html#kino">主な機能</a><a href="../index.html#kikime">効き目</a><a href="../index.html#hiyo">費用</a><a href="../index.html#manga">漫画</a><p>くわしく</p><a href="../detail/gamen.html">A　画面と機能</a><a href="../detail/sodatsu.html">B・C　育つ仕組みと原理</a><a href="../detail/tsukaimichi.html">D　使い道</a><a href="../detail/donyu.html">E　導入と診断</a><a href="../detail/security.html">F　セキュリティと運用の分担</a></div></details>
+</div></header>
+<main class="wrap">
+<section class="dhero">
+ <div class="card l">
+  <p class="crumb"><a href="../index.html">トップ</a> › くわしく</p>
+  <div class="ch"><i>E</i><small>巻末</small></div>
+  <h1>導入と診断</h1>
+  <p class="lead">ふだん通りに使うだけ。<b>診断の結果が、そのまま次の提案になります。</b></p>
+  <div class="steps4"><span class="">STEP 1 溜まる</span><em>›</em><span class="">STEP 2 高まる</span><em>›</em><span class="">STEP 3 使える</span><em>›</em><span class="on">STEP 4 上げる</span></div>
+  <p class="steps4-c">4つのSTEPの、いまの所</p>
+ </div>
+ <nav class="card toc" aria-label="このページの中身"><p>このページ</p><ol>
+  <li><a href="#susumekata">導入後の進め方</a></li><li><a href="#nagare">診断の流れ</a></li><li><a href="#jidoka">自動化の診断</a></li><li><a href="#aidai">AI代の診断</a></li></ol></nav>
+</section>
+
+<section class="card dsec rv" id="susumekata">
+ <div class="sh"><div><p class="lab"><b>E-1</b>導入後の進め方｜導入後の目安</p><h2>入れたら、1週間で分かり、<br class="pc">3か月で任せられる</h2></div></div>
+ <div class="go4">
+  <div>
+   <div class="flow4">
+    <div class="fs"><i>1</i><b>初日：入れる</b><span>連絡ツールをつなぐ<br>やり取りはいつも通り</span></div>
+    <div class="fs"><i>2</i><b>1週間：<span class="nw">ふだん通り</span></b><span>経緯が、相手・案件ごとに溜まり始める</span></div>
+    <div class="fs hl"><i>3</i><b>1週間後：診断</b><span>自動化とAI代の診断<br>→ 改善の提案</span></div>
+    <div class="fs"><i>4</i><b><span class="nw">〜3か月：</span>広げる</b><span>任せる仕事を増やし<br>AIの使い方を最適に</span></div>
+   </div>
+   <div class="chart"><h4>使うほど、こう変わる<small>（イメージ）</small></h4>
+    <div class="cw"><svg viewBox="0 0 600 178" aria-label="横軸は初日・1週間・1か月・3か月。任せられる仕事は右上がり、手直し・AI代は右下がり。1週間の所で診断・提案。" role="img">
+     <g stroke="#e3e8ef" stroke-width="1"><line x1="40" y1="20" x2="580" y2="20"/><line x1="40" y1="80" x2="580" y2="80"/><line x1="40" y1="140" x2="580" y2="140"/></g>
+     <line x1="40" y1="170" x2="580" y2="170" stroke="#9aa6b8" stroke-width="1.5"/>
+     <line x1="200" y1="14" x2="200" y2="170" stroke="#b07a2a" stroke-width="2" stroke-dasharray="5 5"/>
+     
+     <path class="ln" d="M40 156 C160 152 280 126 390 93 S520 40 580 30" fill="none" stroke="#1665c0" stroke-width="4"/>
+     <path class="ln" d="M40 36 C160 40 280 60 390 93 S520 146 580 156" fill="none" stroke="#b8364a" stroke-width="4"/>
+     </svg>
+     <span class="badge">診断・提案</span>
+     <div class="axl"><span style="left:6.7%">初日</span><span style="left:33.3%">1週間</span><span style="left:65%">1か月</span><span style="left:94.3%">3か月</span></div>
+    </div><p class="lg"><span style="color:var(--blue)">任せられる仕事 ▲</span><span style="color:var(--red)">手直し・AI代 ▼</span></p></div>
+  </div>
+  <div class="qrc"><p>まずは公式LINEで、<br>一言どうぞ</p><img src="../img/line_qr.png" alt="公式LINEのQRコード" width="145" height="145"><a href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINE</a></div>
+ </div>
+ <p class="band">まず無料で、ひとりで試せる。<span>1週間で現状が分かり、使うほど任せられる仕事が増える。</span></p>
+ <p class="note">3か月は目安です。連絡の量で変わります。設定が不安なら、一緒に入れられます。</p>
+</section>
+
+<section class="card dsec rv" id="nagare">
+ <div class="sh"><div><p class="lab"><b>E-2</b>診断：何をどう診るか｜診断の流れ</p><h2>1週間入れておくだけで、<br class="sp">2つの診断が出る</h2></div></div>
+ <div class="dg3">
+  <div class="col"><h4><i>01</i>入れておく</h4><div class="bx"><h5>いつもの1週間</h5><p class="s">設定や入力は増やさない</p><ul><li>連絡（受信箱）</li><li class="r">仕事（作業箱）</li><li>AIに頼んだこと</li><li class="g">会議のメモ・書類</li></ul></div></div>
+  <span class="arr" aria-hidden="true"></span>
+  <div class="col"><h4><i>02</i>スタコレが見る</h4><div class="bx"><h5>業務ごとに、ここを見る</h5><p class="s">業務の分け方は、会社ごとに決める</p><ul><li>どの業務に、どれだけ連絡と作業があるか</li><li>AIに任せた所と、人が直した所</li><li>経緯とノウハウが、どこまで溜まっているか</li><li>使ったAIの種類・考える深さ・読んだ量</li></ul></div></div>
+  <span class="arr" aria-hidden="true"></span>
+  <div class="col"><h4><i>03</i>診断が出る</h4>
+   <div class="dc"><h5>診断1　自動化の診断<a href="#jidoka">くわしく</a></h5><p>業務ごとに、AIに任せられる所と、まだの所。次にどの業務を上げるか。</p></div>
+   <div class="dc g"><h5>診断2　AI代の診断<a href="#aidai">くわしく</a></h5><p>作業ごとのトークン。AIの種類と考える深さの見直し。スタコレで抑えられる所。</p></div></div>
+ </div>
+ <div class="nextp"><b>結果が、そのまま次の提案になる</b><span>次にAI化する業務の順番と、AI代を下げる手立て。入れる前と後を同じ物差しで比べられる。</span></div>
+ <p class="band">例え話ではなく、<span>自社の数字で「何を任せ、どこを抑えるか」が分かる。</span></p>
+ <p class="note">診断の項目は、提供までに変わることがあります。</p>
+</section>
+
+<section class="card dsec rv" id="jidoka">
+ <div class="sh"><div><p class="lab"><b>E-3</b>診断：業務のレベル分け｜自動化の診断</p><h2>業務ごとに、<br class="sp">AIに任せられる度合いを<br class="pc"><span class="nw">0〜100で出す</span></h2></div></div>
+ <div class="lv">
+  <div><h4>ある会社の診断（1週間後）</h4>
+   <div class="bars">
+    <div class="r"><b>連絡・返信</b><div class="tr"><span style="--w:70%"></span></div><span class="n">70</span><em>任せられる</em></div>
+    <div class="r"><b>見積</b><div class="tr"><span style="--w:55%"></span></div><span class="n">55</span><span></span></div>
+    <div class="r"><b>契約</b><div class="tr"><span class="rd" style="--w:40%"></span></div><span class="n">40</span><em class="rd">次に上げる</em></div>
+    <div class="r"><b>請求</b><div class="tr"><span class="lt" style="--w:25%"></span></div><span class="n">25</span><span></span></div>
+    <div class="r"><b>採用</b><div class="tr"><span class="lt" style="--w:10%"></span></div><span class="n">10</span><span></span></div>
+    <div class="ax"><span></span><span><span>0</span><span>100</span></span><span></span><span></span></div>
+   </div>
+   <p class="exp">0＝毎回、人が一から。100＝AIに任せ、人は確かめて決めるだけ。<br>経緯とノウハウが溜まった業務ほど、数字が上がる。</p></div>
+  <ol class="nb">
+   <li><i>01</i><div><b>業務の分け方は、会社ごと</b><span>その会社の仕事の名前で分ける。全体で1つの点数にはしない。</span></div></li>
+   <li><i>02</i><div><b>見るのは「任せられる度合い」</b><span>出来の良し悪しの点検は、別に行う。</span></div></li>
+   <li><i>03</i><div><b>だから、順番が決められる</b><span>「この業務はもう任せる」「次はこれを上げる」が、数字で話せる。</span></div></li>
+  </ol>
+ </div>
+ <p class="band">業務ごとに分けて測るから、<span>次にAI化する業務と、その効果が見える。</span></p>
+ <p class="note">数字は例です。測り方の詳細は、個別にご説明します。</p>
+</section>
+
+<section class="card dsec rv" id="aidai">
+ <div class="sh"><div><p class="lab"><b>E-4</b>診断：トークンの使い方｜AI代の診断</p><h2>作業ごとにトークンを分けて見て、<br class="pc">抑え方を決める</h2></div></div>
+ <div class="tk">
+  <div><h4>ある会社の1週間（作業ごとのトークン）</h4>
+   <p class="leg"><span><i class="sw ok"></i>仕事に要った分</span><span><i class="sw ws"></i>探し回り・読みすぎ</span><span>右端＝使ったAI</span></p>
+   <div class="tr2"><b>資料づくり<small>週12件</small></b><div class="stack"><span class="ok" style="width:44%"></span><span class="ws" style="width:46%"></span></div><span class="ai hi">高いAI・深く</span></div>
+   <div class="tr2"><b>返事の下書き<small>週140件</small></b><div class="stack"><span class="ok" style="width:36%"></span><span class="ws" style="width:30%"></span></div><span class="ai hi">高いAI・深く</span></div>
+   <div class="tr2"><b>議事録の要約<small>週8件</small></b><div class="stack"><span class="ok" style="width:26%"></span><span class="ws" style="width:16%"></span></div><span class="ai">ふつう</span></div>
+   <div class="tr2"><b>請求の確認<small>週30件</small></b><div class="stack"><span class="ok" style="width:14%"></span><span class="ws" style="width:10%"></span></div><span class="ai hi">高いAI・深く</span></div>
+   <p class="exp">どの作業で、どのAIを、どの深さで使い、どれだけ読んでいるか。まず分けて見ると、<span class="r">斜線の所</span>と、<span class="b">簡単な作業に高いAI</span>が見つかる。</p></div>
+  <div class="te"><h4>スタコレで抑える3つの手</h4>
+   <div class="hand"><i>1</i><div><b>要る所だけ読む</b><span>経緯とノウハウの束があるので、探し回らない</span></div></div>
+   <div class="hand"><i>2</i><div><b>記録は要点だけ残す</b><span>会話の本文は保管し、AIには要点を渡す</span></div></div>
+   <div class="hand"><i>3</i><div><b>業務に合わせて、AIと深さを選ぶ</b><span>溜まって任せられる業務ほど、安いAI・浅い考え方で足りる</span></div></div>
+   <p class="cmp">入れる前と後のAI代を、同じ作業で比べて見せる。</p></div>
+ </div>
+ <p class="band">育つほど、少ないトークンで同じ答え。<span>AI代は、これから増え続けるコストだから。</span></p>
+ <p class="note">トークン＝AIが読む・書く文字の量。AI代はこの量で決まる。数字と棒の長さは例です。下がる割合は、入れる前後を測ってお示しします。</p>
+</section>
+<nav class="next" aria-label="前後のページ"><a class="card" href="../detail/tsukaimichi.html"><small>← 前のページ</small><b>D　使い道</b></a><a class="card r" href="../detail/security.html"><small>次のページ →</small><b>F　セキュリティと運用の分担</b></a></nav>
+</main>
+<footer class="ft"><div class="ft-in">
+ <a class="logo" href="../index.html"><img class="s" src="../img/star.png" alt="" width="160" height="166"><img class="w" src="../img/wordmark_white.png" alt="STAKORE スタコレ" width="480" height="80"></a>
+ <nav class="ft-links" aria-label="フッター"><a href="../index.html">トップ</a><a href="../detail/gamen.html">画面と機能</a><a href="../detail/sodatsu.html">育つ仕組みと原理</a><a href="../detail/tsukaimichi.html">使い道</a><a href="../detail/donyu.html">導入と診断</a><a href="../detail/security.html">セキュリティと運用の分担</a><a href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINE</a></nav>
+ <p class="ft-note">ページ内の会社・人・画面のデータは、すべて架空です。</p>
+</div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

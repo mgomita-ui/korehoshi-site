@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="スタコレ"><meta property="og:image" content="../img/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/star.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<title>A 画面と機能｜スタコレ</title>
+<meta name="description" content="ひとつの画面、使い方、受信箱、作業箱。スタコレの主な機能を、実際の画面で。">
+<meta property="og:title" content="A 画面と機能｜スタコレ">
+<meta property="og:description" content="ひとつの画面、使い方、受信箱、作業箱。本編の「主な機能」を、実際の画面で。">
+<style>
+/* 実画面＋注釈 */
+.shot{display:grid;grid-template-columns:1fr 300px;gap:28px;margin-top:28px;align-items:start}
+.shot .im{position:relative}
+.shot .im img{width:100%;border:1px solid var(--line);border-radius:12px}
+.mk{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--navy);border:3px solid var(--navy);font-family:"Barlow Condensed";font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(11,60,130,.3)}
+.mk.a{left:25%;top:6%}.mk.b{left:29.6%;top:38%}.mk.c{left:49.9%;top:26%}.mk.d{left:49.9%;top:38.5%}
+.ann li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.ann li:first-child{border-top:0;padding-top:0}
+.ann i{width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--navy);border:3px solid var(--navy);font-style:normal;font-family:"Barlow Condensed";font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+.ann b{display:block;font-size:16px;font-weight:900;color:var(--navy);line-height:1.45}
+.ann span{display:block;font-size:13px;color:var(--sub);margin-top:2px;line-height:1.6}
+.shot .cap{font-size:12px;color:var(--sub);margin-top:8px}
+/* 連絡とタスク */
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:32px}
+.sth{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;color:var(--navy)}
+.sth i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);font-style:normal;font-family:"Barlow Condensed";font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.merge{display:grid;grid-template-columns:130px 40px 1fr;align-items:center;margin-top:16px}
+.src{display:flex;flex-direction:column;gap:7px}
+.src span{border:1.5px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-weight:900;font-size:13px;background:#fff}
+.merge svg{width:40px;height:100%}
+.ibox{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.ibox h4,.tbox h4{font-size:16px;font-weight:900;color:var(--navy);text-align:center;padding-bottom:10px;border-bottom:1.5px solid var(--line)}
+.ibox li{display:grid;grid-template-columns:104px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid #eef1f5;font-size:13px;font-weight:700}
+.ibox li:last-child{border-bottom:0}
+.ibox li b{color:var(--blue);font-weight:900}
+.cap2{font-size:14px;font-weight:900;color:var(--blue);margin-top:12px}
+.tbox{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;margin-top:16px}
+.tbox li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:14px;font-weight:700;margin-top:4px}
+.tbox li i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-family:"Barlow Condensed";font-size:14px;display:flex;align-items:center;justify-content:center}
+.tbox li u{flex:none;width:18px;height:18px;border:2px solid #b9c4d3;border-radius:4px;text-decoration:none;font-size:12px;line-height:14px;text-align:center;color:var(--blue);font-weight:900}
+.tbox li.dn{color:var(--sub)}.tbox li.dn i{background:#b9c4d3}
+.tbox li.now{background:#eaf2fc}.tbox li.now em{font-style:normal;color:#fff;background:var(--blue);font-weight:900;font-size:11px;border-radius:4px;padding:1px 7px;margin-left:auto;white-space:nowrap;flex:none}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.strip p{padding:14px 12px;text-align:center;font-weight:900;font-size:15px}
+.strip p+p{border-left:1.5px solid var(--line)}
+/* 使い方 */
+.use{display:grid;grid-template-columns:240px 44px 170px 44px 1fr;align-items:center;margin-top:30px}
+.pills small{display:block;font-size:12px;font-weight:900;color:var(--sub);margin:12px 0 6px}
+.pills small:first-child{margin-top:0}
+.pills div{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{font-size:13px;font-weight:900;border:1.5px solid var(--line);border-radius:99px;padding:3px 11px;background:#fff}
+.pills p{font-size:12px;color:var(--sub);font-weight:700;margin-top:12px}
+.ar{height:3px;background:var(--navy);position:relative;margin:0 6px}
+.ar:after{content:"";position:absolute;right:-2px;top:-6px;border:7px solid transparent;border-right:0;border-left:10px solid var(--navy)}
+.ar.g{background:var(--green)}.ar.g:after{border-left-color:var(--green)}
+.hub{background:var(--navy);color:#fff;border-radius:16px;padding:26px 14px;text-align:center;font-weight:900;font-size:16px;line-height:1.6}
+.hub b{display:block;font-size:24px;color:var(--yellow);margin-bottom:6px}
+.stacks{display:grid;gap:14px}
+.stk{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.stk h4{font-size:15px;font-weight:900;color:var(--blue);margin-bottom:6px}
+.stk.g h4{color:var(--green)}
+.stk li{display:grid;grid-template-columns:42px 62px 1fr;gap:6px;font-size:13px;font-weight:700;padding:4px 0;border-top:1px solid #eef1f5}
+.stk li .d{font-family:"Barlow Condensed";font-weight:600;color:var(--sub);font-size:14px}
+.stk li .t{font-size:11px;border:1px solid #c9d1db;border-radius:4px;padding:0 4px;color:var(--sub);align-self:center;justify-self:start}
+.stk-c{font-size:13px;font-weight:900;color:var(--sub);text-align:right}
+/* 受信箱 */
+.ib3{display:grid;grid-template-columns:1fr 36px 1.2fr 36px 1.1fr;align-items:start;margin-top:30px}
+.colh{font-size:15px;font-weight:900;color:var(--blue);margin-bottom:8px}
+.colh small{color:var(--sub);font-size:12px;margin-left:8px}
+.panel{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+.tabs{display:flex;gap:6px}.tabs span{font-size:12px;font-weight:900;border:1.5px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--sub)}
+.tabs span.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.panel .hint{font-size:11px;color:var(--sub);margin:6px 0 4px}
+.lrow{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;font-weight:700;margin-top:6px}
+.lrow b{font-weight:900;width:32px;flex:none}
+.lrow .tg{margin-left:auto;font-size:11px;font-weight:900;border:1.5px solid var(--red);color:var(--red);border-radius:4px;padding:0 6px;flex:none}
+.lrow .tg.f{background:var(--red);color:#fff}
+.lrow.sel{border:2px solid var(--blue)}
+.lrow.dim{opacity:.45}
+.mid-ar{align-self:center;height:3px;background:var(--blue);position:relative;margin:0 4px}
+.mid-ar:after{content:"";position:absolute;right:-2px;top:-6px;border:7px solid transparent;border-right:0;border-left:10px solid var(--blue)}
+.memo{background:#eef5fd;border:1.5px solid #cfe0f5;border-radius:14px;padding:12px 14px}
+.memo li{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700;padding:4px 0}
+.memo li b{flex:none;font-size:11px;background:var(--blue);color:#fff;border-radius:4px;padding:1px 7px}
+.memo li b.r{background:var(--red)}
+.draft{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;margin-top:6px;font-size:13px;font-weight:700;line-height:1.7}
+.draft p+p{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;color:var(--blue);font-weight:900}
+/* 作業箱 */
+.wb{display:grid;grid-template-columns:200px 1fr 260px;gap:22px;margin-top:30px;align-items:start}
+.from .lrow{margin-top:0}
+.mkbtn{display:inline-block;margin:14px 0 0 20px;background:var(--red);color:#fff;font-weight:900;font-size:15px;border-radius:99px;padding:8px 20px;position:relative}
+.mkbtn:before{content:"↓";position:absolute;left:50%;top:-18px;transform:translateX(-50%);color:var(--blue);font-size:14px}
+.from p{font-size:13px;color:var(--sub);margin-top:12px;line-height:1.7}
+.boxw{border:2px solid var(--red);border-radius:16px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff}
+.boxw>div{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.boxw h5{font-size:14px;font-weight:900;padding-bottom:6px;border-bottom:1.5px solid var(--line);margin-bottom:6px}
+.boxw li{font-size:12.5px;font-weight:700;line-height:1.55;padding:2px 0}
+.dot:before{content:"●";font-size:9px;margin-right:6px;vertical-align:2px;color:var(--red)}
+.dot.b:before{color:var(--blue)}.dot.g:before{color:var(--green)}
+.out{display:grid;gap:12px}
+.out>div{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+.out h5{font-size:14px;font-weight:900;color:var(--blue)}
+.out h5 small{color:var(--sub);font-size:11px;margin-left:6px}
+.out>div.g h5{color:var(--green)}
+.out li{font-size:12.5px;font-weight:700;line-height:1.6}
+.out li:before{content:"・"}
+@media (max-width:1100px){
+ .shot{grid-template-columns:1fr}
+ .two{grid-template-columns:1fr}
+ .use{grid-template-columns:1fr;gap:12px}.use .ar{width:3px;height:26px;margin:0 auto}.use .ar:after{right:-6px;top:auto;bottom:-4px;border:7px solid transparent;border-bottom:0;border-top:10px solid var(--navy)}.use .ar.g:after{border-top-color:var(--green)}
+ .ib3{grid-template-columns:1fr;gap:12px}.mid-ar{width:3px;height:22px;margin:0 auto}.mid-ar:after{right:-6px;top:auto;bottom:-4px;border:7px solid transparent;border-bottom:0;border-top:10px solid var(--blue)}
+ .wb{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+ .shot .im{display:none}
+ .merge{grid-template-columns:1fr !important}.merge .src,.merge svg{display:none}
+ .tbox li{font-size:13px;padding:8px 6px}
+ .src span{font-size:11px}
+ .ibox li{grid-template-columns:82px 1fr;font-size:12px}
+ .strip{grid-template-columns:1fr}.strip p+p{border-left:0;border-top:1.5px solid var(--line)}
+ .boxw{grid-template-columns:1fr}
+ .stk li{grid-template-columns:38px 58px 1fr;font-size:12px}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="hd-in">
+ <a class="logo" href="../index.html"><img class="s" src="../img/star.png" alt="" width="160" height="166"><img class="w" src="../img/wordmark.png" alt="STAKORE スタコレ" width="480" height="80"></a>
+ <nav class="nav" aria-label="サイト内"><a href="../index.html">トップ</a><a href="../index.html#boost">ブーストメモリー</a><a href="../index.html#shikumi">しくみ</a><a href="../index.html#kino">主な機能</a><a href="../index.html#kikime">効き目</a><a href="../index.html#hiyo">費用</a><a href="../index.html#manga">漫画</a><details class="dd"><summary>くわしく</summary><div class="dd-m"><a href="../detail/gamen.html"><i>A</i><span><b>画面と機能</b><small>ひとつの画面・受信箱・作業箱</small></span></a><a href="../detail/sodatsu.html"><i>B・C</i><span><b>育つ仕組みと原理</b><small>帰納・演繹・経緯とノウハウの束</small></span></a><a href="../detail/tsukaimichi.html"><i>D</i><span><b>使い道</b><small>業務管理・日報・引き継ぎ・人事評価</small></span></a><a href="../detail/donyu.html"><i>E</i><span><b>導入と診断</b><small>1週間で、2つの診断</small></span></a><a href="../detail/security.html"><i>F</i><span><b>セキュリティと運用の分担</b><small>自分で入れる版と会社で使う版</small></span></a></div></details></nav>
+ <a class="cta" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINE</a>
+ <details class="mnav"><summary aria-label="メニュー">☰</summary><div class="mnav-m"><p>トップの章</p><a href="../index.html#boost">ブーストメモリー</a><a href="../index.html#shikumi">しくみ</a><a href="../index.html#kino">主な機能</a><a href="../index.html#kikime">効き目</a><a href="../index.html#hiyo">費用</a><a href="../index.html#manga">漫画</a><p>くわしく</p><a href="../detail/gamen.html">A　画面と機能</a><a href="../detail/sodatsu.html">B・C　育つ仕組みと原理</a><a href="../detail/tsukaimichi.html">D　使い道</a><a href="../detail/donyu.html">E　導入と診断</a><a href="../detail/security.html">F　セキュリティと運用の分担</a></div></details>
+</div></header>
+<main class="wrap">
+<section class="dhero">
+ <div class="card l">
+  <p class="crumb"><a href="../index.html">トップ</a> › くわしく</p>
+  <div class="ch"><i>A</i><small>巻末</small></div>
+  <h1>画面と機能</h1>
+  <p class="lead">ひとつの画面、使い方、受信箱、作業箱。<b>本編の「主な機能」を、実際の画面で。</b></p>
+  <div class="steps4"><span class="on">STEP 1 溜まる</span><em>›</em><span class="">STEP 2 高まる</span><em>›</em><span class="">STEP 3 使える</span><em>›</em><span class="">STEP 4 上げる</span></div>
+  <p class="steps4-c">4つのSTEPの、いまの所</p>
+ </div>
+ <nav class="card toc" aria-label="このページの中身"><p>このページ</p><ol>
+  <li><a href="#hitotsu">ひとつの画面</a></li><li><a href="#tsukaikata">使い方</a></li><li><a href="#jushin">受信箱</a></li><li><a href="#sagyo">作業箱</a></li></ol></nav>
+</section>
+
+<section class="card dsec rv" id="hitotsu">
+ <div class="sh"><div><p class="lab"><b>A-1</b>ひとつの画面｜連絡とタスク</p><h2>届いた連絡を、<br class="sp">AIがそのまま仕事にする。<br class="pc">圧倒的に速くなる</h2></div></div>
+ <div class="shot">
+  <div><div class="spcrop">
+   <figure><img src="../img/crop-chat.jpg" alt="AIのチャットの拡大" width="540" height="440" data-crop><i class="m" style="left:-6px;top:6%">1</i><figcaption>1　Claude／Codex の横で開く</figcaption></figure>
+   <figure class="nar"><img src="../img/crop-list.jpg" alt="受信箱の一覧の拡大" width="345" height="390" data-crop><i class="m" style="left:-6px;top:58%">2</i><figcaption>2　AIが急ぎから並べる</figcaption></figure>
+   <figure><img src="../img/crop-detail.jpg" alt="相手の画面の拡大" width="495" height="390" data-crop><i class="m" style="left:-6px;top:4%">3</i><i class="m" style="left:-6px;top:42%">4</i><figcaption>3　覚えている経緯　4　聞かれていること・次の一手</figcaption></figure>
+  </div><div class="im"><img src="../img/pc-inbox.jpg" alt="スタコレの画面。左にパソコンのAIのチャット、右に受信箱" width="1800" height="1193"><span class="mk a">1</span><span class="mk b">2</span><span class="mk c">3</span><span class="mk d">4</span></div><p class="cap">実際の画面です。画面のデータは架空です。</p></div>
+  <ol class="ann">
+   <li><i>1</i><div><b>Claude／Codex の横で開く</b><span>パソコンのAIのチャット。添付もコピペも要らない。</span></div></li>
+   <li><i>2</i><div><b>AIが急ぎから並べる</b><span>要対応の連絡が、LINE・チャットワーク・メールをまたいで並ぶ。</span></div></li>
+   <li><i>3</i><div><b>覚えている経緯</b><span>この相手との、これまでのやり取りと約束。</span></div></li>
+   <li><i>4</i><div><b>聞かれていること・こちらが決めること・次の一手</b><span>経緯を読んで、返す前にそろう。</span></div></li>
+  </ol>
+ </div>
+ <div class="two">
+  <div>
+   <p class="sth"><i>1</i>あちこち見なくていい</p>
+   <div class="merge">
+    <div class="src"><span>LINE</span><span>LINEグループ</span><span>メール</span><span>Chatwork</span><span>Messenger</span><span>LINE WORKS</span></div>
+    <svg viewBox="0 0 40 240" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#1665c0" stroke-width="2"><path d="M0 18 C24 18 24 120 40 120"/><path d="M0 58 C24 58 24 120 40 120"/><path d="M0 98 C24 98 24 120 40 120"/><path d="M0 142 C24 142 24 120 40 120"/><path d="M0 182 C24 182 24 120 40 120"/><path d="M0 222 C24 222 24 120 40 120"/></g></svg>
+    <div class="ibox"><h4>受信箱</h4><ul>
+     <li><b>LINE</b>取引先からの連絡</li><li><b>LINEグループ</b>打ち合わせの日程</li><li><b>メール</b>見積の依頼</li><li><b>Chatwork</b>資料の修正依頼</li><li><b>Messenger</b>請求書の確認</li><li><b>LINE WORKS</b>議事録の共有</li></ul></div>
+   </div>
+   <p class="cap2">連絡がひとつの画面にまとまる</p>
+  </div>
+  <div>
+   <p class="sth"><i>2</i>抜け漏れ・返信漏れがなくなる</p>
+   <div class="tbox"><h4>タスク（上から順に）</h4><ul>
+    <li class="dn"><i>1</i><u>✓</u>見積書を送る（期限：明日）</li>
+    <li class="dn"><i>2</i><u>✓</u>打ち合わせの候補日を返す</li>
+    <li class="now"><i>3</i><u></u><span>資料の修正依頼に<span class="nw">返信する</span></span><em>いまここ</em></li>
+    <li><i>4</i><u></u>請求書の金額を確認する</li>
+    <li><i>5</i><u></u>議事録を関係者に共有する</li></ul></div>
+   <p class="cap2">AIが連絡からタスクを拾い、順番に並べる</p>
+  </div>
+ </div>
+ <div class="strip"><p>「任せます」で、勝手に送られない</p><p>AIを替えても、たまった記録はそのまま使える</p><p>データの置き場所は、会社が決める</p></div>
+ <p class="band">AIが連絡からタスクを拾い、経緯を読んで動く。<span>漏れがなくなり、仕事が圧倒的に速くなる。</span></p>
+ <p class="note">ClaudeやCodexの横で開けば、添付もコピペも要らない。つなげるツールは、版によって違います。</p>
+</section>
+
+<section class="card dsec rv" id="tsukaikata">
+ <div class="sh"><div><p class="lab"><b>A-2</b>使い方｜ツールもAIも、いまのまま</p><h2>いつもどおりでいい。<br class="sp">好きなツールと、好きなAIで</h2></div></div>
+ <div class="use">
+  <div class="pills"><small>連絡ツール（どれでも）</small><div><span>LINE</span><span>Chatwork</span><span>メール</span><span>Slack</span></div><small>AI（どれでも）</small><div><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Copilot</span></div><p>電話・会議のメモや書類も</p></div>
+  <span class="ar" aria-hidden="true"></span>
+  <div class="hub"><b>スタコレ</b>使うだけで<br>勝手に<br>溜まる</div>
+  <span class="ar g" aria-hidden="true"></span>
+  <div class="stacks">
+   <div class="stk"><h4>相手の経緯（B社）</h4><ul>
+    <li><span class="d">12/08</span><span class="t">LINE</span>12/15に締結したい</li><li><span class="d">11/20</span><span class="t">メール</span>条件の修正を依頼された</li><li><span class="d">10/15</span><span class="t">CW</span>押印は電子で</li><li><span class="d">9/10</span><span class="t">LINE</span>窓口は総務部、決めるのは部長</li></ul></div>
+   <div class="stk g"><h4>業務のノウハウ（契約）</h4><ul>
+    <li><span class="d">12/08</span><span class="t">Claude</span>OKの形：電子署名で戻った版</li><li><span class="d">11/20</span><span class="t">ChatGPT</span>条件の修正は上長の確認が先</li><li><span class="d">10/02</span><span class="t">Claude</span>ひな形→条件→上長→署名</li></ul></div>
+   <p class="stk-c">9月から3か月。使うほど、上に積み上がる</p>
+  </div>
+ </div>
+ <div class="pts c3">
+  <div class="pt"><b>やり方を変えなくていい</b><span>ツールもAIも、いま使っているもののまま。特別な入力もいらない。</span></div>
+  <div class="pt"><b>入れ替えても残る</b><span>ツールやAIを替えても、溜まった経緯とノウハウはスタコレに残る。</span></div>
+  <div class="pt"><b>溜まるほど、自社向けになる</b><span>AIが答える前に束を読むので、答えが御社のやり方に寄っていく。</span></div>
+ </div>
+ <p class="band">連絡も仕事も、いつもどおり。<span>使うだけで、相手の経緯と業務のノウハウが溜まる。</span></p>
+ <p class="note">ツール・AIの名前は例です。CW＝Chatwork。例は説明用です。</p>
+</section>
+
+<section class="card dsec rv" id="jushin">
+ <div class="sh"><div><p class="lab"><b>A-3</b>受信箱｜相手ごとの束</p><h2>受信箱：連絡を相手ごとにまとめ、<br class="pc">急ぎから返す</h2></div></div>
+ <div class="ib3">
+  <div><p class="colh">受信箱の一覧</p><div class="panel">
+   <div class="tabs"><span>届いた順</span><span class="on">AIの優先順</span></div><p class="hint">重要度×緊急度で上から</p>
+   <div class="lrow sel"><b>B社</b>契約日の相談<span class="tg f">急ぎ</span></div>
+   <div class="lrow"><b>D社</b>見積をください<span class="tg">今日中</span></div>
+   <div class="lrow"><b>C社</b>打合せの日程</div>
+   <div class="lrow"><b>A社</b>資料のお礼</div>
+   <div class="lrow dim"><b>E社</b>…</div></div></div>
+  <span class="mid-ar" aria-hidden="true"></span>
+  <div><p class="colh">B社の束<small>どこから来ても1本に</small></p><div class="panel mini-b">
+   <div class="lrow"><b class="num" style="color:var(--blue)">12/08</b><span class="t" style="font-size:11px;border:1px solid #c9d1db;border-radius:4px;padding:0 5px;color:var(--sub)">LINE</span>契約日の相談<span class="tg f" style="background:var(--blue);border-color:var(--blue)">NEW</span></div>
+   <div class="lrow"><b class="num" style="color:var(--blue)">11/20</b><span style="font-size:11px;border:1px solid #c9d1db;border-radius:4px;padding:0 5px;color:var(--sub)">メール</span>条件の修正の依頼<span class="tg" style="border-color:#c9d1db;color:var(--sub)">添付</span></div>
+   <div class="lrow sel"><b class="num" style="color:var(--blue)">10/15</b><span style="font-size:11px;border:1px solid #c9d1db;border-radius:4px;padding:0 5px;color:var(--sub)">CW</span>決まり：押印は電子で<span class="tg" style="border-color:var(--blue);color:var(--blue)">人が書く</span></div>
+   <div class="lrow"><b class="num" style="color:var(--blue)">10/02</b><span style="font-size:11px;border:1px solid #c9d1db;border-radius:4px;padding:0 5px;color:var(--sub)">メール</span>ひな形を送付<span class="tg" style="border-color:#c9d1db;color:var(--sub)">添付</span></div>
+   <div class="lrow dim"><b class="num" style="color:var(--blue)">9/10</b><span style="font-size:11px;border:1px solid #c9d1db;border-radius:4px;padding:0 5px;color:var(--sub)">LINE</span>初回の打合せ</div></div></div>
+  <span class="mid-ar" aria-hidden="true"></span>
+  <div><p class="colh">AIが覚えている経緯</p><ul class="memo"><li><b>担当</b>総務部、決めるのは部長</li><li><b>決まり</b>押印は電子で</li><li><b>約束</b>12/15までに締結</li><li><b class="r">未回答</b>契約日の相談（12/08）</li></ul>
+   <p class="colh" style="margin-top:16px">次の返事の下書き</p><div class="draft"><p>12/15でいかがでしょうか。押印は電子で進めます。署名用のURLをお送りします。</p><p>→ 人が確かめて送る</p></div></div>
+ </div>
+ <div class="pts c4">
+  <div class="pt"><b>返し忘れない</b><span>急ぎ・大事な連絡が上に来る</span></div>
+  <div class="pt"><b>探さない</b><span>LINEもメールも、<span class="nw">相手ごとに全部ここ</span></span></div>
+  <div class="pt"><b>引き継げる</b><span>経緯を覚えている</span></div>
+  <div class="pt"><b>速く、ぶれない</b><span>決まりを読んで書く</span></div>
+ </div>
+ <p class="band">連絡は相手ごとの束になり、急ぎから返せる。<span>返すたびに、相手の経緯が更新・改善される。</span></p>
+ <p class="note">CW＝Chatwork。例は説明用です。</p>
+</section>
+
+<section class="card dsec rv" id="sagyo">
+ <div class="sh"><div><p class="lab" style="color:var(--red)"><b>A-4</b>作業箱｜1件の仕事の箱</p><h2>作業箱：1件の仕事を箱にまとめて、<br class="pc">AIと進める</h2></div></div>
+ <div class="wb">
+  <div class="from"><p class="colh">受信箱から</p><div class="lrow"><b class="num" style="color:var(--blue)">12/08</b>B社：契約日の相談</div><span class="mkbtn">仕事にする</span><p>押すと箱ができ、B社の経緯と契約のノウハウが最初から入る</p></div>
+  <div><p class="colh" style="color:var(--red)">作業箱：B社の契約</p><div class="boxw">
+   <div><h5>目的と基準</h5><ul><li class="dot">OK＝署名済みの契約書が戻る</li><li class="dot">期限 12/15</li></ul></div>
+   <div><h5>決まりと見本</h5><ul><li class="dot b">押印は電子で（B社）</li><li class="dot g">OKの形：前回の契約書</li><li class="dot g">NGの形：差し戻された版</li></ul></div>
+   <div><h5>材料とやること</h5><ul><li>材料：修正案.pdf</li><li>✓ 条件を反映　✓ 上長の確認</li><li>☐ 署名用URLを送る</li></ul></div>
+   <div><h5>記録</h5><ul><li class="dot">12/08 箱ができた</li><li class="dot">12/09 上長「この条件でよい」</li><li class="dot">12/10 B社「来週署名します」</li></ul></div></div></div>
+  <div><p class="colh" style="color:var(--red)">終わると、この箱から</p><div class="out">
+   <div><h5>B社の経緯へ<small>更新・改善</small></h5><ul><li>12/15に締結の予定</li><li>押印は電子でよい</li><li>更新は1か月前に連絡</li></ul></div>
+   <div class="g"><h5>契約のノウハウへ<small>習得</small></h5><ul><li>決まり：修正は上長確認が先</li><li>OKの形：今回の契約書</li><li>NGの形：差し戻された版</li></ul></div></div></div>
+ </div>
+ <div class="pts c4">
+  <div class="pt"><b>頼み直さない</b><span>目的・決まり・見本が箱にある</span></div>
+  <div class="pt"><b>誰でも続きから</b><span>記録を読めば、いまが分かる</span></div>
+  <div class="pt"><b>出来がそろう</b><span>見本どおり、NGを避けやすい</span></div>
+  <div class="pt"><b>次が楽になる</b><span>終わるたびにノウハウが増える</span></div>
+ </div>
+ <p class="band">1件の仕事は箱にまとまり、AIと進められる。<span>終わるたびに、業務のノウハウが身につく。</span></p>
+ <p class="note">例は説明用です。</p>
+</section>
+<nav class="next" aria-label="前後のページ"><a class="card" href="../index.html"><small>← トップへ</small><b>基本の提案に戻る</b></a><a class="card r" href="../detail/sodatsu.html"><small>次のページ →</small><b>B・C　育つ仕組みと原理</b></a></nav>
+</main>
+<footer class="ft"><div class="ft-in">
+ <a class="logo" href="../index.html"><img class="s" src="../img/star.png" alt="" width="160" height="166"><img class="w" src="../img/wordmark_white.png" alt="STAKORE スタコレ" width="480" height="80"></a>
+ <nav class="ft-links" aria-label="フッター"><a href="../index.html">トップ</a><a href="../detail/gamen.html">画面と機能</a><a href="../detail/sodatsu.html">育つ仕組みと原理</a><a href="../detail/tsukaimichi.html">使い道</a><a href="../detail/donyu.html">導入と診断</a><a href="../detail/security.html">セキュリティと運用の分担</a><a href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINE</a></nav>
+ <p class="ft-note">ページ内の会社・人・画面のデータは、すべて架空です。</p>
+</div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

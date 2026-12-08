@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="スタコレ"><meta property="og:image" content="../img/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/star.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<title>B 育つ仕組みと原理｜スタコレ</title>
+<meta name="description" content="帰納と演繹を、くり返す。使うほど、自社の決まりが確かになる。相手の経緯 × 業務のノウハウ、交わる所でAIが判断する。">
+<meta property="og:title" content="B 育つ仕組みと原理｜スタコレ">
+<meta property="og:description" content="帰納と演繹を、くり返す。相手の経緯 × 業務のノウハウ。交わる所で、AIが判断する。">
+<style>
+.part{display:flex;align-items:center;gap:16px;margin-top:44px}
+.part i{font-style:normal;font-family:"Barlow Condensed";font-weight:700;font-size:56px;line-height:1;color:var(--cyan)}
+.part b{display:block;font-size:24px;font-weight:900;color:var(--navy)}
+.part span{display:block;font-size:14px;font-weight:700;color:var(--sub)}
+/* 4段の流れ */
+.f4{display:grid;grid-template-columns:1fr 1fr 1fr 1.1fr;gap:34px;margin-top:30px;position:relative}
+.stg{position:relative}
+.stg:not(:last-child):after{content:"";position:absolute;right:-26px;top:50%;width:18px;height:18px;border-top:3px solid var(--navy);border-right:3px solid var(--navy);transform:translateY(-50%) rotate(45deg)}
+.stg>p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-size:16px;font-weight:900;color:var(--navy);margin-bottom:10px}
+.stg>p i{font-style:normal;font-family:"Barlow Condensed";font-weight:700;font-size:24px;color:var(--cyan)}
+.stg>p small{flex-basis:100%;font-size:12px;color:var(--sub);font-weight:700;padding-left:34px}
+.cc{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:13px;font-weight:700;line-height:1.6}
+.cc+.cc{margin-top:8px}
+.cc b{color:var(--blue);margin-right:6px}
+.cc .ok{display:block;color:var(--green);font-weight:900}
+.cc .ng{display:block;color:var(--red);font-weight:900}
+.cc hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+.cc h6{font-size:13px;font-weight:900;margin-bottom:2px}
+.cc.dash{border-style:dashed;border-color:var(--navy);font-size:15px;font-weight:900;color:var(--navy)}
+.cc.dash small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+.cc.gr{background:var(--green-l);border-color:#bfe2d6}
+.kv{display:grid;grid-template-columns:62px 1fr;gap:4px 8px;font-size:12.5px}
+.kv dt{font-weight:900;color:var(--green)}
+.kv dd.new{color:var(--red);font-weight:900}
+.kv dd.dim,.kv dt.dim{color:#9aa6b8}
+.cc.b-blue dt{color:var(--blue)}
+.red{color:var(--red);font-size:12px;font-weight:900;margin-top:6px}
+.under{margin-top:22px;font-size:16px;font-weight:900;color:var(--navy);background:var(--bg);border-radius:12px;padding:14px 18px}
+.doc{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;font-size:12px;font-weight:700;line-height:1.5}
+.doc b{display:block;font-size:12px;color:var(--sub)}
+.doc .yen{font-size:22px;font-weight:900;color:var(--navy)}
+.doc .gl span{display:block;height:5px;background:#e3e8ef;border-radius:3px;margin-top:6px}
+.doc .gl span:nth-child(2){width:70%}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* くり返す */
+.loopw{display:grid;grid-template-columns:480px 1fr;gap:36px;margin-top:30px;align-items:center}
+.cyc{position:relative;height:400px}
+.cyc svg{position:absolute;inset:0;width:100%;height:100%}
+.cyc .cn{position:absolute;left:50%;top:50%;width:150px;transform:translate(-50%,-50%);text-align:center;font-size:13px;font-weight:900;color:var(--navy);line-height:1.5}
+.cyc .cn b{display:block;font-size:12px;color:var(--sub)}
+.cyc .nd{position:absolute;width:150px;border-radius:12px;padding:8px 10px;text-align:center;color:#fff;font-size:14px;font-weight:900;line-height:1.4}
+.cyc .nd small{display:block;font-size:11px;font-weight:700;opacity:.9}
+.nd.t{left:50%;top:0;transform:translateX(-50%);background:var(--green)}
+.nd.r{right:0;top:50%;transform:translateY(-50%);background:var(--navy)}
+.nd.b{left:50%;bottom:0;transform:translateX(-50%);background:var(--blue)}
+.nd.l{left:0;top:50%;transform:translateY(-50%);background:var(--red)}
+.tb{width:100%;border-collapse:collapse;font-size:14px}
+.tb caption{text-align:left;font-size:15px;font-weight:900;color:var(--navy);padding-bottom:8px}
+.tb caption small{font-size:12px;color:var(--sub);margin-left:10px;font-weight:700}
+.tb th{font-size:12px;color:var(--sub);text-align:left;padding:6px 10px;border-bottom:2px solid var(--line)}
+.tb td{padding:12px 10px;border-bottom:1px solid var(--line);font-weight:700;vertical-align:top}
+.tb td.m{font-family:"Barlow Condensed";font-size:20px;font-weight:700;color:var(--navy);white-space:nowrap}
+.tb td small{display:block;font-size:12px;color:var(--sub);font-weight:500}
+.tb .rd{color:var(--red);font-weight:900}
+.dg,.dr,.do{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:3px;vertical-align:-1px}
+.dg{background:var(--green)}.dr{background:var(--red)}.do{border:2px solid var(--red)}
+.tb td.st{white-space:nowrap;font-weight:900}
+.tb td.st.rd{color:var(--red)}
+.pt .ic{display:inline-block;margin-right:6px}
+/* 格子 */
+.lat{display:grid;grid-template-columns:110px repeat(4,1fr) 96px;gap:8px;margin-top:34px;position:relative}
+.lat .ax{grid-column:1/-1;text-align:center;font-size:14px;font-weight:900;color:var(--green)}
+.lat .ay{font-size:12px;font-weight:900;color:var(--blue);align-self:end;line-height:1.4}
+.lat .ch{text-align:center;font-size:16px;font-weight:900;color:var(--green);border-bottom:3px solid #9fd2c0;padding-bottom:4px;align-self:end}
+.lat .stkh{text-align:center;font-size:12px;font-weight:900;color:var(--blue);line-height:1.35;border-bottom:3px solid #9cc2ec;padding-bottom:4px;align-self:end}
+.lat .rh{display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--blue);border-right:3px solid var(--blue)}
+.cell{min-height:76px;border:1.5px solid var(--line);border-radius:6px;background:#fff;padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.cell i{width:13px;height:13px;border-radius:50%;background:#9aa6b8}
+.cell.hit{border:2.5px solid var(--red);align-content:center;justify-content:center;text-align:center;color:var(--red);font-weight:900;font-size:15px;line-height:1.4}
+.cell.hit small{display:block;font-size:12px}
+.cell.note-r{border-style:dashed;border-color:#c5d6ec;font-size:12px;font-weight:900;color:var(--blue);align-content:center;line-height:1.5}
+.cell.note-r .rd{color:var(--red)}
+.cell.note-d{border-style:dashed;border-color:#bfe2d6;font-size:12px;font-weight:900;color:var(--green);align-content:center;line-height:1.5}
+.cell.note-d .rd{color:var(--red)}
+.vb{display:flex;gap:3px;align-items:stretch;padding:6px 0}
+.vb span{width:4px;background:#9cc2ec;border-radius:2px}
+.vb.hit span:first-child{width:9px;background:var(--red)}
+.hb{display:flex;flex-direction:column;gap:3px;padding:4px 0}
+.hb span{height:4px;background:#9fd2c0;border-radius:2px}
+.hb.hit span:first-child{height:9px;background:var(--red)}
+.lat .kn{font-size:12px;font-weight:900;color:var(--green);line-height:1.4;text-align:right;border-right:3px solid var(--green);padding-right:8px}
+.tagr{display:inline-block;border:1.5px solid var(--red);color:var(--red);border-radius:99px;font-size:12px;font-weight:900;padding:1px 10px;margin-top:4px}
+.redline{margin-top:16px;font-size:15px;font-weight:900}
+.redline b{color:var(--red)}
+.hs-hint{display:none;font-size:12px;font-weight:900;color:var(--sub);text-align:right;margin-top:20px}
+.lat .ay,.lat .stkh,.lat .kn,.cell.note-r,.cell.note-d{font-size:12px}
+/* 束の中身 */
+.bundle{border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:22px}
+.bundle h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:20px;color:var(--blue)}
+.bundle.g h3{color:var(--green)}
+.bundle h3 small{font-size:14px;color:var(--sub)}
+.bundle h3 em{font-style:normal;font-size:12px;border:1.5px solid var(--red);color:var(--red);border-radius:99px;padding:1px 10px}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.bi{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:10px 14px;font-size:15px;font-weight:700}
+.bundle.g .bi{border-left-color:var(--green)}
+.bi b{font-size:14px;color:var(--blue)}
+.bundle.g .bi b{color:var(--green)}
+.bi.now{border-color:#e7b5bf;border-left-color:var(--red)}.bi.now b{color:var(--red)}
+.bi em{font-style:normal;font-size:11px;font-weight:900;border:1.5px solid var(--red);color:var(--red);border-radius:4px;padding:0 6px;white-space:nowrap}
+.bi em.h{border-color:var(--navy);color:var(--navy)}
+@media (max-width:1100px){
+ .f4{grid-template-columns:1fr 1fr;gap:34px 34px}
+ .stg:nth-child(2):after{display:none}
+ .loopw{grid-template-columns:1fr}
+ .cyc{max-width:480px;width:100%;margin:0 auto}
+}
+@media (max-width:760px){
+ .part i{font-size:44px}.part b{font-size:20px}
+ .f4{grid-template-columns:1fr;gap:30px}
+ .stg:not(:last-child):after{right:auto;left:50%;top:auto;bottom:-22px;transform:translateX(-50%) rotate(135deg)}
+ .stg:nth-child(2):after{display:block}
+ .cyc{height:auto;display:grid;gap:22px}
+ .cyc svg{display:none}
+ .cyc .nd,.cyc .cn{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:auto}
+ .cyc .nd:after{content:"";position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);border:7px solid transparent;border-bottom:0;border-top:10px solid #9aa6b8}
+ .cyc .cn{order:5;border:2px dashed #9aa6b8;border-radius:12px;padding:8px}
+ .cyc .cn:before{content:"↺ 最初に戻って、くり返す";display:block;font-size:12px;color:var(--sub)}
+ .tb{font-size:12px}.tb td{padding:8px 4px}.tb th{padding:6px 4px}.tb td.m{font-size:16px}
+ .tb .dg,.tb .dr,.tb .do{width:7px;height:7px;margin-right:1px}
+ .tb td.rt{white-space:nowrap}
+ .tb td.st{white-space:normal}
+ .hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px 8px}
+ .hscroll .lat{min-width:720px;margin-top:10px}
+ .hs-hint{display:block}
+ .bgrid{grid-template-columns:1fr}
+ .bi{grid-template-columns:64px 1fr auto;font-size:13px;padding:9px 10px}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="hd-in">
+ <a class="logo" href="../index.html"><img class="s" src="../img/star.png" alt="" width="160" height="166"><img class="w" src="../img/wordmark.png" alt="STAKORE スタコレ" width="480" height="80"></a>
+ <nav class="nav" aria-label="サイト内"><a href="../index.html">トップ</a><a href="../index.html#boost">ブーストメモリー</a><a href="../index.html#shikumi">しくみ</a><a href="../index.html#kino">主な機能</a><a href="../index.html#kikime">効き目</a><a href="../index.html#hiyo">費用</a><a href="../index.html#manga">漫画</a><details class="dd"><summary>くわしく</summary><div class="dd-m"><a href="../detail/gamen.html"><i>A</i><span><b>画面と機能</b><small>ひとつの画面・受信箱・作業箱</small></span></a><a href="../detail/sodatsu.html"><i>B・C</i><span><b>育つ仕組みと原理</b><small>帰納・演繹・経緯とノウハウの束</small></span></a><a href="../detail/tsukaimichi.html"><i>D</i><span><b>使い道</b><small>業務管理・日報・引き継ぎ・人事評価</small></span></a><a href="../detail/donyu.html"><i>E</i><span><b>導入と診断</b><small>1週間で、2つの診断</small></span></a><a href="../detail/security.html"><i>F</i><span><b>セキュリティと運用の分担</b><small>自分で入れる版と会社で使う版</small></span></a></div></details></nav>
+ <a class="cta" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINE</a>
+ <details class="mnav"><summary aria-label="メニュー">☰</summary><div class="mnav-m"><p>トップの章</p><a href="../index.html#boost">ブーストメモリー</a><a href="../index.html#shikumi">しくみ</a><a href="../index.html#kino">主な機能</a><a href="../index.html#kikime">効き目</a><a href="../index.html#hiyo">費用</a><a href="../index.html#manga">漫画</a><p>くわしく</p><a href="../detail/gamen.html">A　画面と機能</a><a href="../detail/sodatsu.html">B・C　育つ仕組みと原理</a><a href="../detail/tsukaimichi.html">D　使い道</a><a href="../detail/donyu.html">E　導入と診断</a><a href="../detail/security.html">F　セキュリティと運用の分担</a></div></details>
+</div></header>
+<main class="wrap">
+<section class="dhero">
+ <div class="card l">
+  <p class="crumb"><a href="../index.html">トップ</a> › くわしく</p>
+  <div class="ch"><i>B・C</i><small>巻末</small></div>
+  <h1>育つ仕組みと原理</h1>
+  <p class="lead">帰納と演繹を、くり返す。<b>使うほど、自社の決まりが確かになります。</b></p>
+  <p class="lead" style="margin-top:10px">相手の経緯 × 業務のノウハウ。<b>交わる所で、AIが判断します。</b></p>
+  <div class="steps4"><span class="">STEP 1 溜まる</span><em>›</em><span class="on">STEP 2 高まる</span><em>›</em><span class="">STEP 3 使える</span><em>›</em><span class="">STEP 4 上げる</span></div>
+  <p class="steps4-c">4つのSTEPの、いまの所</p>
+ </div>
+ <nav class="card toc" aria-label="このページの中身"><p>このページ</p><ol>
+  <li><a href="#kino">帰納：結果から決まりへ</a></li><li><a href="#eneki">演繹：決まりを次の1件へ</a></li><li><a href="#kurikaesu">くり返して育つ</a></li><li><a href="#genri">効かせる原理：格子</a></li><li><a href="#taba">束の中身</a></li></ol></nav>
+</section>
+
+<div class="part rv"><i>B</i><div><b>ノウハウが育つ仕組み</b><span>帰納と演繹を、くり返す。</span></div></div>
+
+<section class="card dsec rv" id="kino">
+ <div class="sh"><div><p class="lab"><b>B-1</b>育つ仕組み：帰納｜結果 → 決まり</p><h2>帰納：結果の出た仕事から、<br class="pc">決まりを見つける</h2></div></div>
+ <div class="f4">
+  <div class="stg"><p><i>01</i>これまでの仕事<small>相手の経緯の束から</small></p>
+   <div class="cc"><b>A社</b>見積：金額を1枚目に、2枚<span class="ok">→ その日に決まった</span></div>
+   <div class="cc"><b>B社</b>見積：金額を1枚目に、1枚<span class="ok">→ 1回で通った</span></div>
+   <div class="cc"><b>C社</b>見積：金額は最後、10枚<span class="ng">→ 返事が1週間遅れた</span></div></div>
+  <div class="stg"><p><i>02</i>AIが共通点を探す</p>
+   <div class="cc"><h6>早く決まった2件</h6>・金額が1枚目<br>・2枚以内<hr><h6>遅れた1件</h6>・金額が最後、10枚</div></div>
+  <div class="stg"><p><i>03</i>決まりの下書き</p>
+   <div class="cc dash">見積は、<br>金額を1枚目に、<br>2枚以内で<hr><small>根拠：A社・B社・C社</small></div></div>
+  <div class="stg"><p><i>04</i>人が確かめてOK<small>営業の責任者</small></p>
+   <div class="cc gr"><h6 style="color:var(--green)">営業・提案のノウハウの束</h6><dl class="kv"><dt>決まり</dt><dd class="new">金額1枚目・2枚以内</dd><dt>OKの形</dt><dd>A社の見積</dd><dt>NGの形</dt><dd>C社の10枚版</dd><dt class="dim">手順</dt><dd class="dim">…これまでの決まり</dd></dl><p class="red">赤＝今回足された1本</p></div></div>
+ </div>
+ <p class="under">決まりには、根拠になった仕事がつながったまま残る。あとから「なぜこの決まりか」をたどれる。</p>
+ <p class="band">結果の出た仕事から、AIが決まりを下書きし、人が確かめて束に入れる。<span>これが帰納。</span></p>
+ <p class="note">例は説明用です。</p>
+</section>
+
+<section class="card dsec rv" id="eneki">
+ <div class="sh"><div><p class="lab"><b>B-2</b>育つ仕組み：演繹｜決まり → 次の1件</p><h2>演繹：見つけた決まりを、<br class="pc">次の1件に当てはめる</h2></div></div>
+ <div class="f4">
+  <div class="stg"><p><i>01</i>出来事</p><div class="cc"><b>受信箱</b><br>D社から<br>「見積をください」</div></div>
+  <div class="stg"><p><i>02</i>AIが読むもの</p>
+   <div class="cc b-blue"><h6 style="color:var(--blue)">D社の経緯の束</h6><dl class="kv"><dt>経緯</dt><dd>紹介で、初めての取引</dd><dt>担当</dt><dd>決めるのは経理部長</dd><dt>好み</dt><dd>連絡はメールで</dd></dl></div>
+   <div class="cc gr"><h6 style="color:var(--green)">営業・提案のノウハウの束</h6><dl class="kv"><dt>決まり</dt><dd>金額を1枚目に、2枚以内</dd><dt>OKの形</dt><dd>A社の見積</dd><dt>NGの形</dt><dd>C社の10枚版</dd></dl></div></div>
+  <div class="stg"><p><i>03</i>AIの下書き</p>
+   <div class="docs"><div class="doc"><b>御見積書 1/2</b>D社 御中<br>合計<span class="yen" style="display:block">¥480,000</span>納期 1/20</div><div class="doc"><b>内訳 2/2</b><div class="gl"><span></span><span></span><span></span><span></span></div></div></div>
+   <div class="cc" style="margin-top:8px"><h6>なぜこの形か</h6>決まり「金額を1枚目に、2枚以内」<br><small style="color:var(--sub)">根拠：A社・B社・C社</small></div></div>
+  <div class="stg"><p><i>04</i>人が確かめて送る</p>
+   <div class="cc gr"><h6 style="color:var(--green)">結果</h6><span style="font-size:18px;font-weight:900;color:var(--green)">1回で決まった</span><hr>この結果も束に戻り、決まりの根拠が4件になる</div></div>
+ </div>
+ <p class="under">初めての相手でも、ノウハウの束があるので、1件目から「自社のやり方」で書ける。</p>
+ <p class="band">次の1件は、相手の束とノウハウの束を読んでから書かれる。<span>これが演繹。</span></p>
+ <p class="note">例は説明用です。</p>
+</section>
+
+<section class="card dsec rv" id="kurikaesu">
+ <div class="sh"><div><p class="lab"><b>B-3</b>育つ仕組み：くり返す｜確かめて、直す</p><h2>くり返すと、決まりは<br class="sp">確かめられ、<br class="pc">直されて育つ</h2></div></div>
+ <div class="loopw">
+  <div class="cyc">
+   <svg viewBox="0 0 400 380" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5b6780"/></marker></defs><g fill="none" stroke="#9aa6b8" stroke-width="3" marker-end="url(#ah)"><path d="M290 40 A150 150 0 0 1 355 145"/><path d="M355 235 A150 150 0 0 1 290 340"/><path d="M110 340 A150 150 0 0 1 45 235"/><path d="M45 145 A150 150 0 0 1 110 40"/></g></svg>
+   <div class="cn"><b>見積の決まり</b>金額を1枚目に</div>
+   <div class="nd t">決まりを見つける<small>結果の出た仕事から（帰納）</small></div>
+   <div class="nd r">次の1件に当てる<small>束を読んで書く（演繹）</small></div>
+   <div class="nd b">結果を見る<small>通った？差し戻された？</small></div>
+   <div class="nd l">根拠を足す・直す<small>人が確かめてから</small></div>
+  </div>
+  <table class="tb">
+   <caption>同じ決まりの4か月<small><span class="dg"></span>通った見積　<span class="dr"></span>通った官公庁　<span class="do"></span>差し戻し</small></caption>
+   <thead><tr><th>月</th><th>決まり</th><th class="rt">根拠</th><th>状態</th></tr></thead>
+   <tbody>
+    <tr><td class="m">9月</td><td>金額を1枚目に、2枚以内<small>A社・B社・C社から見つけた</small></td><td class="rt"><span class="dg"></span><span class="dg"></span><span class="dg"></span></td><td class="st">できた</td></tr>
+    <tr><td class="m">10月</td><td>金額を1枚目に、2枚以内<small>D社で1回で決まった</small></td><td class="rt"><span class="dg"></span><span class="dg"></span><span class="dg"></span><span class="dg"></span></td><td class="st">確かめられた</td></tr>
+    <tr><td class="m">11月</td><td><span class="rd">＋官公庁は、内訳を全部</span><small>E市役所で差し戻された</small></td><td class="rt"><span class="dg"></span><span class="dg"></span><span class="dg"></span><span class="dg"></span><span class="do"></span></td><td class="st rd">直された</td></tr>
+    <tr><td class="m">12月</td><td><span class="rd">＋官公庁は、内訳を全部</span><small>F町役場で1回で通った</small></td><td class="rt"><span class="dg"></span><span class="dg"></span><span class="dg"></span><span class="dg"></span><span class="do"></span><span class="dr"></span></td><td class="st">確かめられた</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="pts c3">
+  <div class="pt"><b style="color:var(--green)">当たる → 根拠が増える</b><span>●が1つ増え、決まりが強くなる</span></div>
+  <div class="pt"><b style="color:var(--red)">外れる → 条件が付く</b><span>「ただし〇〇は」が足される</span></div>
+  <div class="pt"><b>古くなる → 書き換わる</b><span>やり方が変われば、決まりも替わる</span></div>
+ </div>
+ <p class="band">当たれば根拠が増え、外れれば条件が付く。<span>くり返すほど、共通のAIにない自社の判断の軸になる。</span></p>
+ <p class="note">直しはAIが提案し、人が確かめてから束に入れる。例は説明用です。</p>
+</section>
+
+<div class="part rv"><i>C</i><div><b>経緯とノウハウを効かせる原理</b><span>相手の経緯 × 業務のノウハウ。交わる所で、AIが判断します。</span></div></div>
+
+<section class="card dsec rv" id="genri">
+ <div class="sh"><div><p class="lab"><b>C-1</b>効かせる原理：格子｜経緯 × ノウハウ</p><h2>相手の経緯 × 業務のノウハウ。<br>交わる所で、AIが判断する</h2></div></div>
+ <p class="hs-hint">横にスクロールできます →</p><div class="hscroll"><div class="lat" role="img" aria-label="縦に相手（A社〜D社）、横に業務（営業・提案、契約、制作・納品、請求・経理）を並べた格子。B社×契約のマスが、いまの1件の仕事。AIはB社の経緯の束と契約のノウハウの束を読んで判断し、終わると両方を更新する。">
+  <p class="ax">業務 → ノウハウが溜まる</p>
+  <p class="ay">相手 ↓<br>経緯が溜まる</p><p class="ch">営業・提案</p><p class="ch">契約</p><p class="ch">制作・納品</p><p class="ch">請求・経理</p><p class="stkh">相手の<br>経緯の束</p>
+  <p class="rh">A社</p><div class="cell"><i></i><i></i><i></i></div><div class="cell"><i></i><i></i><i></i><i></i></div><div class="cell"><i></i><i></i><i></i><i></i></div><div class="cell"><i></i></div><div class="vb"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="rh">B社</p><div class="cell"><i></i><i></i><i></i><i></i></div><div class="cell hit">B社の契約<small>（1件の仕事＝作業箱）</small></div><div class="cell note-r" style="grid-column:span 2">← B社の経緯を読む<br><span class="rd">終わると経緯を更新・改善 →</span></div><div class="vb hit"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="rh">C社</p><div class="cell"><i></i><i></i><i></i><i></i></div><div class="cell note-d">↑ 契約のノウハウを読む<br><span class="rd">↓ 終わるとノウハウ習得</span></div><div class="cell"><i></i></div><div class="cell"><i></i><i></i></div><div class="vb"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="rh">D社</p><div class="cell"><i></i></div><div class="cell"></div><div class="cell"><i></i><i></i></div><div class="cell"><i></i><i></i><i></i></div><div class="vb"><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="kn">業務の<br>ノウハウの束</p><div class="hb"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="hb hit"><span></span><span></span><span></span><span></span></div><div class="hb"><span></span><span></span><span></span><span></span><span></span></div><div class="hb"><span></span><span></span><span></span></div><div></div>
+ </div></div>
+ <p class="redline"><b>赤＝いまの1件の仕事（作業箱）。</b>AIは両方の束を読んで判断し、終わると相手の経緯を更新・改善し、業務のノウハウを習得する。</p>
+ <p class="band">1件こなすたびに、経緯は更新・改善され、ノウハウは身につく。<span>重なった全体が、共通のAIにない会社の判断の軸になる。</span></p>
+ <p class="note">相手・業務の分け方は例です。灰色の点・薄い束＝これまでにこなした仕事。</p>
+</section>
+
+<section class="card dsec rv" id="taba">
+ <div class="sh"><div><p class="lab"><b>C-2</b>効かせる原理：束の中身｜1件ごとに1本ずつ</p><h2>束の1本1本に、<br class="sp">相手の経緯と<br class="pc">業務のノウハウが溜まる</h2></div></div>
+ <div class="bundle"><h3>B社の経緯の束<small>B社についての事実・決まり・約束</small><em>更新・改善</em></h3>
+  <div class="bgrid">
+   <div class="bi now"><b>約束</b>12/15に締結。更新は1か月前に連絡<em>今回</em></div>
+   <div class="bi"><b>約束</b>見積は3営業日以内に返す<span></span></div>
+   <div class="bi"><b>決まり</b>押印は電子で<em class="h">人が書く</em></div>
+   <div class="bi"><b>好み</b>連絡はChatworkで、要点を先に<span></span></div>
+   <div class="bi"><b>担当</b>窓口は総務部、決めるのは部長<span></span></div>
+   <div class="bi"><b>経緯</b>9月の初回打合せで、提案を採用<span></span></div>
+  </div></div>
+ <div class="bundle g"><h3>契約のノウハウの束<small>どの相手の契約にも使える型</small><em>習得</em></h3>
+  <div class="bgrid">
+   <div class="bi now"><b>決まり</b>条件の修正は、上長の確認が先<em>今回</em></div>
+   <div class="bi"><b>手順</b>ひな形 → 条件 → 上長 → 署名<span></span></div>
+   <div class="bi"><b>OKの形</b>電子署名で戻った契約書<span></span></div>
+   <div class="bi"><b>見本</b>A社・C社の契約書<span></span></div>
+   <div class="bi"><b>NGの形</b>金額の書き方で差し戻された版<span></span></div>
+   <div class="bi"><b>注意</b>押印・印紙は、相手の決まりを先に見る<span></span></div>
+  </div></div>
+ <p class="band">仕事を1件こなすたびに、束に1本ずつ足される。<span>次の仕事は、この束を読んでから始まる。</span></p>
+ <p class="note">赤＝いまの仕事（B社の契約）で足された1本。例は説明用です。</p>
+</section>
+<nav class="next" aria-label="前後のページ"><a class="card" href="../detail/gamen.html"><small>← 前のページ</small><b>A　画面と機能</b></a><a class="card r" href="../detail/tsukaimichi.html"><small>次のページ →</small><b>D　使い道</b></a></nav>
+</main>
+<footer class="ft"><div class="ft-in">
+ <a class="logo" href="../index.html"><img class="s" src="../img/star.png" alt="" width="160" height="166"><img class="w" src="../img/wordmark_white.png" alt="STAKORE スタコレ" width="480" height="80"></a>
+ <nav class="ft-links" aria-label="フッター"><a href="../index.html">トップ</a><a href="../detail/gamen.html">画面と機能</a><a href="../detail/sodatsu.html">育つ仕組みと原理</a><a href="../detail/tsukaimichi.html">使い道</a><a href="../detail/donyu.html">導入と診断</a><a href="../detail/security.html">セキュリティと運用の分担</a><a href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINE</a></nav>
+ <p class="ft-note">ページ内の会社・人・画面のデータは、すべて架空です。</p>
+</div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

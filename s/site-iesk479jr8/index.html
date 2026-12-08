@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="スタコレ"><meta property="og:image" content="img/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/star.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<title>スタコレ｜入れるだけで、AIが自社を覚える。手直しが激減する、ブーストメモリー</title>
+<meta name="description" content="入れるだけで、AIが自社を覚える。手直しが激減する、ブーストメモリー。自動で経緯を覚え、ノウハウを貯め、タスクを管理する。">
+<meta property="og:title" content="スタコレ｜入れるだけで、AIが自社を覚える。">
+<meta property="og:description" content="手直しが激減する、ブーストメモリー。自動で経緯を覚え、ノウハウを貯め、タスクを管理する。">
+<style>
+/* ===== FV ===== */
+.fv{display:grid;grid-template-columns:500px 1fr;gap:24px;margin-top:24px}
+.fvl{padding:56px 48px 40px;display:flex;flex-direction:column}
+.chip{align-self:flex-start;font-size:13px;font-weight:900;color:var(--cyan);background:var(--cyan-l);border-radius:99px;padding:5px 14px;letter-spacing:.08em}
+.fv h1{font-size:58px;line-height:1.16;letter-spacing:-.03em;margin-top:24px}
+.fv h1 em{font-style:normal;color:var(--cyan)}
+.fv .sub{font-size:22px;font-weight:900;margin-top:24px;line-height:1.5}
+.fv .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto;padding-top:40px}
+.kpi div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+.kpi b{display:block;font-size:16px;font-weight:900;color:var(--navy);line-height:1.4;white-space:nowrap}
+.fvr{position:relative;padding:28px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.scr{position:relative}
+.scr img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.pin{position:absolute;display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;font-weight:900;font-size:14px;border-radius:99px;padding:6px 16px 6px 6px;box-shadow:0 8px 20px rgba(11,60,130,.25);white-space:nowrap}
+.pin i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--yellow);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed";font-weight:700;font-size:16px}
+.pin:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--yellow);border:2px solid var(--navy)}
+.p1{left:34%;top:9%}.p1:before{left:-16px;top:12px}
+.p2{right:2%;top:31%}.p2:before{left:30%;top:-14px}
+.p3{right:4%;bottom:9%}.p3:before{left:-16px;top:12px}
+.js .pin{opacity:0;transform:translateY(8px);animation:pinIn .5s ease forwards}
+.js .p1{animation-delay:.5s}.js .p2{animation-delay:1s}.js .p3{animation-delay:1.5s}
+@keyframes pinIn{to{opacity:1;transform:none}}
+.fvr .cap{font-size:12px;color:var(--sub);margin-top:12px;text-align:right}
+
+/* ===== 01 困りごと ===== */
+.pain{display:grid;grid-template-columns:400px 1fr;gap:24px}
+.pain .hl{padding:48px 44px;display:flex;flex-direction:column}
+.pain .hl h2{font-size:42px}
+.pain .hl .punch{margin-top:auto;padding-top:32px}
+.pain .hl .punch span{display:block}
+.pflow{padding:40px 40px 32px;display:grid;grid-template-columns:1fr 54px 1fr 54px 1fr;align-items:stretch}
+.pcol{display:flex;flex-direction:column;align-items:center;text-align:center}
+.pcol>small{font-size:13px;font-weight:900;color:var(--sub);letter-spacing:.06em}
+.pcol .bx{flex:1;width:100%;margin-top:12px;border-radius:14px;background:var(--bg);padding:18px 14px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.chips span{display:block;background:#fff;border:1.5px solid #c9d1db;border-radius:8px;padding:6px;font-weight:900;font-size:15px}
+.chips span.d{border-style:dashed;color:var(--sub)}
+.ask{background:#fff;border:2px solid var(--blue);border-radius:12px;padding:12px;font-weight:900;font-size:16px;color:var(--blue);line-height:1.5}
+.ask-c{font-size:12px;color:var(--sub);font-weight:700}
+.lines{font-weight:900;font-size:14px;line-height:1.9}
+.res li{font-weight:900;font-size:18px;color:var(--red);background:#fff;border-radius:8px;padding:9px 6px}
+.arr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:900;color:var(--navy);line-height:1.35;text-align:center;padding-top:26px}
+.arr:after{content:"";width:30px;height:12px;background:var(--navy);clip-path:polygon(0 38%,70% 38%,70% 0,100% 50%,70% 100%,70% 62%,0 62%)}
+.pflow .foot{grid-column:1/-1;margin-top:20px}
+
+/* ===== 02 ブーストメモリー ===== */
+.boost{padding:52px 48px 44px;text-align:center}
+.boost h2{margin-top:10px}
+.ring{position:relative;max-width:900px;height:470px;margin:36px auto 0}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flow{animation:dash 7s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-150}}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:190px;height:190px;border-radius:50%;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:25px;line-height:1.25;box-shadow:0 0 0 12px rgba(11,60,130,.08)}
+.core small{color:var(--yellow);font-size:15px;margin-top:8px}
+.node{position:absolute;width:280px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;gap:14px;align-items:center;text-align:left;box-shadow:0 10px 26px rgba(11,60,130,.08)}
+.node i{flex:none;width:46px;height:46px;border-radius:50%;color:#fff;font-style:normal;font-family:"Barlow Condensed";font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center}
+.node b{font-size:20px;font-weight:900;display:block;line-height:1.3;white-space:nowrap}
+.node b em{font-style:normal;font-size:12px;font-weight:700;color:var(--sub);border:1.5px solid #c9d1db;border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:3px}
+.node span{font-size:14px;font-weight:700}
+.n1{left:50%;top:0;transform:translateX(-50%)}.n1 i{background:var(--blue)}.n1 span{color:var(--blue)}
+.n2{right:0;top:50%;transform:translateY(-50%)}.n2 i{background:var(--green)}.n2 span{color:var(--green)}
+.n3{left:50%;bottom:0;transform:translateX(-50%)}.n3 i{background:var(--gold)}.n3 span{color:var(--gold)}
+.n4{left:0;top:50%;transform:translateY(-50%)}.n4 i{background:var(--navy)}.n4 span{color:var(--navy)}
+.boost .punch{margin-top:36px}
+.boost .mores{justify-content:center;margin-top:22px}
+
+/* ===== 03 しくみ ===== */
+.mech{background:var(--navy);border-color:var(--navy);color:#fff;padding:52px 48px 44px;position:relative;overflow:hidden}
+.mech:after{content:"";position:absolute;right:-60px;top:-60px;width:300px;height:170px;background:linear-gradient(135deg,transparent 45%,var(--cyan) 45% 52%,transparent 52% 58%,var(--yellow) 58% 61%,transparent 61%);pointer-events:none}
+.mech .lab{color:#8fd0f0}.mech .lab b{color:var(--yellow)}
+.mech h2{color:#fff}
+.mech .h2s{font-size:20px;font-weight:700;color:#b9cdea;margin-top:8px}
+.mg3{display:grid;grid-template-columns:300px 1fr 1fr;gap:18px;margin-top:36px}
+.car{background:#fff;color:var(--ink);border-radius:16px;padding:22px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.car .nm{font-size:13px;font-weight:900;color:var(--sub);letter-spacing:.1em}
+.car .nm b{display:block;font-size:26px;color:var(--navy);letter-spacing:0;margin-top:2px}
+.car .navi{width:200px;mix-blend-mode:multiply;margin-top:6px}
+.car hr{width:100%;border:0;border-top:1.5px solid var(--line);margin:12px 0}
+.car .any{font-weight:900;font-size:16px;color:var(--navy)}
+.cars{display:flex;gap:4px;justify-content:center;margin-top:8px}
+.cars img{width:32%;max-width:84px;mix-blend-mode:multiply}
+.cars img:nth-child(2){filter:hue-rotate(185deg) saturate(.9)}
+.cars img:nth-child(3){filter:hue-rotate(60deg) saturate(.6)}
+.mbox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:24px 24px 22px;display:flex;flex-direction:column}
+.mbox .t{display:flex;align-items:baseline;gap:12px}
+.mbox .t i{font-style:normal;font-family:"Barlow Condensed";font-weight:700;font-size:30px;color:var(--yellow);line-height:1}
+.mbox .t b{font-size:22px;font-weight:900}
+.mbox .t small{font-size:14px;color:#b9cdea;font-weight:700}
+.mbox .s{font-size:17px;font-weight:900;color:#8fd0f0;margin-top:6px}
+.rule{align-self:center;margin-top:18px;border:2px solid #fff;border-radius:10px;padding:7px 14px;font-weight:900;font-size:15px}
+.rail{position:relative;margin-top:16px;background:#fff;border-radius:12px;height:116px;overflow:hidden}
+.rail .tr{position:absolute;left:4%;right:36%;top:34px;height:48px;border-top:5px solid var(--navy);border-bottom:5px solid var(--navy);background:repeating-linear-gradient(90deg,transparent 0 40px,var(--navy) 40px 44px)}
+.rail .dash{position:absolute;left:64%;right:4%;top:56px;border-top:4px dashed var(--blue);transform-origin:left;animation:grow 3s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleX(.25)}to{transform:scaleX(1)}}
+.rail img{position:absolute;left:30%;top:18px;width:130px;z-index:2}
+.grow{text-align:right;font-weight:900;font-size:13px;color:#8fd0f0;margin-top:6px}
+.mres{margin-top:auto;padding-top:14px;border-top:1px dashed rgba(255,255,255,.3);font-weight:900;font-size:16px}
+.bars{margin-top:16px;background:#fff;border-radius:12px;padding:14px 16px;color:var(--ink)}
+.bars .cap{font-weight:700;font-size:12px;color:var(--sub);text-align:right}
+.bar{display:grid;grid-template-columns:96px 1fr;gap:2px 12px;align-items:center;margin-top:8px}
+.bar b{font-size:14px;font-weight:900}
+.bar .t{height:20px;border-radius:4px}
+.bar small{grid-column:2;font-weight:900;font-size:12px}
+.b1 .t{width:34%;background:#b6bdc8}.b1 small{color:var(--red)}
+.b2 .t{width:100%;background:var(--red)}.b2 small{color:var(--red)}
+.b3 b{color:var(--navy)}.b3 .t{width:50%;background:var(--navy)}.b3 small{color:var(--navy)}
+.mech .foot{margin-top:32px}
+.mech .punch{color:#fff}.mech .punch span{color:var(--yellow)}
+.mech .note{color:#b9cdea;margin-top:14px}
+
+/* ===== 04 主な機能 ===== */
+.kino{padding:52px 48px 44px}
+.kino .shd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.fns{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.fx{border:1.5px solid var(--line);border-radius:18px;padding:26px 26px 22px;display:flex;flex-direction:column}
+.fx h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;font-size:36px;color:var(--blue)}
+.fx.w h3{color:var(--red)}
+.fx h3 small{font-size:15px;color:var(--sub)}
+.aru{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.aru p{position:relative;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:900;line-height:1.55}
+.aru p small{display:block;font-size:11px;color:var(--sub);font-weight:700}
+.aru p:after{content:"";position:absolute;left:18px;bottom:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--bg)}
+.mini{margin-top:18px;border-radius:14px;padding:14px;background:linear-gradient(#f6f9fc,#eef3f9);border:1px solid var(--line)}
+.mini .mh{display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:var(--sub);margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:14px;font-weight:700;margin-top:7px}
+.row:first-of-type{margin-top:0}
+.row .d{font-family:"Barlow Condensed";font-weight:600;color:var(--blue);font-size:16px;width:40px;flex:none}
+.row .t{font-size:11px;border:1px solid #c9d1db;border-radius:4px;padding:0 6px;color:var(--sub);flex:none}
+.row .n{margin-left:auto;font-size:11px;background:var(--blue);color:#fff;border-radius:4px;padding:1px 6px;flex:none}
+.row .h{margin-left:auto;font-size:11px;border:1.5px solid var(--blue);color:var(--blue);border-radius:4px;padding:0 6px;flex:none}
+.row.sel{border:2px solid var(--blue)}
+.row.dim{opacity:.5}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid4 div{background:#fff;border:1.5px solid #e7c3c9;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:900}
+.grid4 div span{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-top:4px;line-height:1.5}
+.grid4 div span:before{content:"● ";color:var(--red);font-size:9px;vertical-align:2px}
+.fix{margin-top:16px;font-size:16px;font-weight:900;color:var(--blue);line-height:1.55}
+.fx.w .fix{color:var(--red)}
+.kino .band{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap}
+
+/* ===== 05 効き目 ===== */
+.kk{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+.kk .l{padding:48px 44px 36px}
+.kk .r{padding:48px 40px 36px;display:flex;flex-direction:column}
+.legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:900;font-size:16px;margin-top:28px}
+.legend .dn{color:var(--red)}.legend .up{color:var(--blue)}
+.legend i{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:8px;background:currentColor}
+.plot{position:relative;margin-top:10px}
+.plot svg{display:block;width:100%;height:auto}
+.js .plot .ln{stroke-dasharray:1200;stroke-dashoffset:1200}
+.js .rv.in .plot .ln{animation:draw 2.2s ease forwards}
+.js .rv.in .plot .ln2{animation-delay:.3s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.xing{position:absolute;left:59%;top:51%;transform:translate(-50%,-50%);background:var(--gold);color:#fff;font-weight:900;font-size:14px;border-radius:99px;padding:3px 14px;white-space:nowrap}
+.xax{display:flex;justify-content:space-between;font-weight:900;font-size:14px;color:var(--sub);padding-top:4px}
+.kk .l .punch{margin-top:22px;font-size:20px}
+.dflow{display:flex;justify-content:space-between;position:relative;margin-top:24px}
+.dflow:before{content:"";position:absolute;left:24px;right:24px;top:24px;height:3px;background:#d0d7e1}
+.dflow li{position:relative;text-align:center;width:33%}
+.dflow i{width:50px;height:50px;margin:0 auto;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-family:"Barlow Condensed";font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center;border:4px solid #fff}
+.dflow li:last-child i{background:var(--gold)}
+.dflow small{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-top:6px}
+.dflow b{display:block;font-size:18px;font-weight:900;color:var(--blue)}
+.dflow li:last-child b{color:var(--gold)}
+.dcard{margin-top:14px;border:1.5px solid var(--line);border-left:7px solid var(--blue);border-radius:12px;padding:16px 20px}
+.dcard b{display:block;font-size:22px;font-weight:900;color:var(--blue)}
+.dcard span{display:block;font-weight:900;font-size:15px}
+.dcard.ai{border-left-color:var(--green)}.dcard.ai b{color:var(--green)}
+.kk .r .punch{font-size:18px;margin-top:20px}
+.kk .r .mores{margin-top:auto;padding-top:22px}
+
+/* ===== 06 費用 ===== */
+.hiyo{padding:52px 48px 44px}
+.plans{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;margin-top:32px;align-items:start}
+.plan{border:1.5px solid var(--line);border-radius:18px;padding:28px}
+.plan.co{border:2.5px solid var(--navy);background:#f5f8fd}
+.plan .pt0{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plan h3{font-size:22px}
+.plan .when{font-size:14px;font-weight:900;color:var(--sub)}
+.plan .pr{font-weight:900;font-size:60px;line-height:1.1;color:var(--blue);margin-top:14px;letter-spacing:-.01em}
+.plan.co .pr{color:var(--navy)}
+.plan .pr small{font-size:20px}
+.plan .sm{font-size:14px;font-weight:700;color:var(--sub);margin-top:6px}
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);margin-top:18px;border:1.5px solid #c9d1db;border-radius:12px;overflow:hidden;background:#fff}
+.tiers div{padding:12px 6px;text-align:center;border-left:1px solid #dbe2ea}
+.tiers div:first-child{border-left:0}
+.tiers small{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+.tiers b{display:block;font-size:22px;font-weight:900;color:var(--blue);white-space:nowrap}
+.tiers div:last-child b{font-size:17px;padding-top:4px}
+.plan hr{border:0;border-top:1.5px solid var(--line);margin:20px 0 14px}
+.op small{display:block;font-size:12px;font-weight:900;color:var(--sub);letter-spacing:.1em}
+.op p{font-size:16px;font-weight:900;margin-top:2px}
+.hiyo .foot{margin-top:28px}
+
+/* ===== 07 漫画と公式LINE ===== */
+.mg{display:grid;grid-template-columns:1fr 300px;gap:24px}
+.mg .l{padding:48px 44px 40px}
+.mgrid{display:grid;grid-template-columns:3fr 2fr;gap:28px;margin-top:28px}
+.mg-h{font-weight:900;font-size:15px;color:var(--navy);border-bottom:2.5px solid var(--navy);padding-bottom:6px;margin-bottom:14px}
+.mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mrow.two{grid-template-columns:repeat(2,1fr)}
+.mk{display:block;text-align:center}
+.mk img{width:100%;aspect-ratio:2/3;object-fit:cover;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 18px rgba(11,60,130,.12);transition:transform .25s}
+.mk:hover img{transform:translateY(-4px)}
+.mk i{display:block;font-style:normal;font-weight:900;font-size:12px;color:var(--blue);margin-top:10px;line-height:1.45}
+.mk span{display:block;font-weight:900;font-size:14px;line-height:1.45;margin-top:2px}
+.lbox{background:var(--navy);border-color:var(--navy);color:#fff;padding:36px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lbox p{font-weight:900;font-size:22px;line-height:1.5}
+.lbox .qr{background:#fff;border-radius:12px;padding:12px;margin-top:20px}
+.lbox .qr img{width:140px;height:140px;image-rendering:pixelated}
+.lbox .nm{font-weight:900;font-size:18px;color:var(--yellow);margin-top:12px}
+.lbox .btn{margin-top:16px;width:100%}
+.lbox .qn{font-size:12px;color:#cfe0f5;margin-top:10px}
+
+/* ===== tablet ===== */
+@media (max-width:1100px){
+ .fv{grid-template-columns:1fr}
+ .pain{grid-template-columns:1fr}
+ .pain .hl .punch{padding-top:20px}
+ .mg3{grid-template-columns:1fr 1fr}.car{grid-column:1/-1;flex-direction:row;justify-content:center;gap:24px;flex-wrap:wrap}
+ .kk{grid-template-columns:1fr}
+ .plans{grid-template-columns:1fr}
+ .mg{grid-template-columns:1fr}
+}
+/* ===== phone ===== */
+@media (max-width:760px){
+ .fv{margin-top:16px;gap:12px}
+ .fvl{padding:30px 20px 24px}
+ .fv h1{font-size:38px;margin-top:18px}
+ .fv .sub{font-size:18px;margin-top:16px}
+ .fv .btns{margin-top:22px}
+ .kpi{padding-top:24px;gap:6px}
+ .kpi div{padding:8px 8px}
+ .kpi b{font-size:13px;white-space:normal}
+ .fvr{padding:14px}
+ .fvr .scr{display:none}
+ .row{gap:7px;padding:8px 9px}
+ .row .d{width:34px;font-size:14px}
+ .pin{font-size:11px;padding:3px 10px 3px 3px;gap:5px}
+ .pin i{width:18px;height:18px;font-size:12px}
+ .pin:before{display:none}
+ .p1{left:30%;top:6%}.p2{right:1%;top:33%}.p3{right:1%;bottom:6%}
+ .sec{margin-top:16px}
+ .pain{gap:12px}
+ .pain .hl{padding:28px 20px}
+ .pain .hl h2{font-size:27px}
+ .pflow{grid-template-columns:1fr;padding:24px 18px 22px;gap:0}
+ .arr{flex-direction:row;padding:8px 0}
+ .arr:after{transform:rotate(90deg)}
+ .chips{display:grid!important;grid-template-columns:1fr 1fr}
+ .boost{padding:32px 18px 28px}
+ .ring{height:auto;margin-top:24px;display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .ring svg{display:none}
+ .core{position:relative;left:auto;top:auto;transform:none;width:150px;height:150px;font-size:20px;margin:0 auto 18px;order:-1}
+ .node{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:100%;padding:12px 14px}
+ .node b{font-size:17px}
+ .node+.node{margin-top:22px}
+ .node+.node:before{content:"↓";position:absolute;left:50%;top:-22px;transform:translateX(-50%);color:var(--green);font-weight:900;font-size:16px;line-height:22px}
+ .ring .loop{display:block!important;margin-top:12px;font-weight:900;color:var(--green);font-size:14px}
+ .mech{padding:32px 18px 28px}
+ .mech .h2s{font-size:16px}
+ .mg3{grid-template-columns:1fr;margin-top:24px;gap:12px}
+ .car{flex-direction:column}
+ .mbox{padding:18px 16px}
+ .kino{padding:32px 18px 28px}
+ .fns{grid-template-columns:1fr;gap:14px;margin-top:22px}
+ .fx{padding:20px 16px}
+ .fx h3{font-size:30px}
+ .aru{grid-template-columns:1fr}
+ .row{font-size:13px;padding:7px 10px;gap:7px}
+ .grid4 div{font-size:13px;padding:9px}
+ .fix{font-size:15px}
+ .kk .l,.kk .r{padding:28px 18px 24px}
+ .legend{font-size:14px;flex-direction:column;gap:2px}
+ .xing{font-size:11px;padding:1px 8px}
+ .xax{font-size:12px}
+ .kk .l .punch{font-size:17px}
+ .hiyo{padding:32px 18px 28px}
+ .plans{gap:14px;margin-top:22px}
+ .plan{padding:22px 16px}
+ .plan .pr{font-size:44px}
+ .tiers{grid-template-columns:1fr}
+ .tiers div{display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;border-left:0;border-top:1px solid #dbe2ea;text-align:left}
+ .tiers div:first-child{border-top:0}
+ .tiers small{font-size:14px}
+ .tiers b,.tiers div:last-child b{font-size:18px;padding:0}
+ .mg .l{padding:28px 18px 24px}
+ .mgrid{grid-template-columns:1fr;gap:24px;margin-top:20px}
+ .mrow,.mrow.two{grid-template-columns:repeat(3,1fr);gap:10px}
+ .mk span{font-size:12px}.mk i{font-size:11px}
+ .lbox{padding:28px 18px}
+ .lbox .qr,.lbox .qn{display:none}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="hd-in">
+ <a class="logo" href="index.html"><img class="s" src="img/star.png" alt="" width="160" height="166"><img class="w" src="img/wordmark.png" alt="STAKORE スタコレ" width="480" height="80"></a>
+ <nav class="nav" aria-label="サイト内"><a href="index.html" class="on">トップ</a><a href="index.html#boost">ブーストメモリー</a><a href="index.html#shikumi">しくみ</a><a href="index.html#kino">主な機能</a><a href="index.html#kikime">効き目</a><a href="index.html#hiyo">費用</a><a href="index.html#manga">漫画</a><details class="dd"><summary>くわしく</summary><div class="dd-m"><a href="detail/gamen.html"><i>A</i><span><b>画面と機能</b><small>ひとつの画面・受信箱・作業箱</small></span></a><a href="detail/sodatsu.html"><i>B・C</i><span><b>育つ仕組みと原理</b><small>帰納・演繹・経緯とノウハウの束</small></span></a><a href="detail/tsukaimichi.html"><i>D</i><span><b>使い道</b><small>業務管理・日報・引き継ぎ・人事評価</small></span></a><a href="detail/donyu.html"><i>E</i><span><b>導入と診断</b><small>1週間で、2つの診断</small></span></a><a href="detail/security.html"><i>F</i><span><b>セキュリティと運用の分担</b><small>自分で入れる版と会社で使う版</small></span></a></div></details></nav>
+ <a class="cta" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINE</a>
+ <details class="mnav"><summary aria-label="メニュー">☰</summary><div class="mnav-m"><p>トップの章</p><a href="index.html#boost">ブーストメモリー</a><a href="index.html#shikumi">しくみ</a><a href="index.html#kino">主な機能</a><a href="index.html#kikime">効き目</a><a href="index.html#hiyo">費用</a><a href="index.html#manga">漫画</a><p>くわしく</p><a href="detail/gamen.html">A　画面と機能</a><a href="detail/sodatsu.html">B・C　育つ仕組みと原理</a><a href="detail/tsukaimichi.html">D　使い道</a><a href="detail/donyu.html">E　導入と診断</a><a href="detail/security.html">F　セキュリティと運用の分担</a></div></details>
+</div></header>
+<main class="wrap" id="top">
+
+<!-- 表紙 -->
+<section class="fv">
+ <div class="card fvl">
+  <span class="chip">ブーストメモリー</span>
+  <h1>入れるだけで、<br><em>AIが自社を<br>覚える。</em></h1>
+  <p class="sub">手直しが激減する、<br class="sp">ブーストメモリー。</p>
+  <div class="btns"><a class="btn" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINEで、一言どうぞ</a><a class="btn o" href="#hiyo">費用を見る</a></div>
+  <div class="kpi"><div><small>自動で</small><b>経緯を覚え</b></div><div><small>自動で</small><b>ノウハウを貯め</b></div><div><small>自動で</small><b>タスクを管理する</b></div></div>
+ </div>
+ <div class="card fvr">
+  <div class="scr">
+   <img src="img/pc-inbox.jpg" alt="スタコレの受信箱の画面。左にAIとのチャット、右に相手ごとの連絡の一覧と、AIが覚えている経緯" width="1800" height="1193">
+   <span class="pin p1"><i>1</i>AIが急ぎから並べる</span>
+   <span class="pin p2"><i>2</i>AIが覚えている経緯</span>
+   <span class="pin p3"><i>3</i>経緯を読んで下書きする</span>
+  </div>
+  <div class="spcrop">
+   <figure class="nar"><img src="img/crop-list.jpg" alt="受信箱の一覧の拡大" width="345" height="390" data-crop><i class="m" style="left:-6px;top:58%">1</i><figcaption>1　AIが急ぎから並べる</figcaption></figure>
+   <figure><img src="img/crop-detail.jpg" alt="相手の画面の拡大。覚えている経緯と、聞かれていること・次の一手" width="495" height="390" data-crop><i class="m" style="left:-6px;top:4%">2</i><i class="m" style="left:-6px;top:78%">3</i><figcaption>2　AIが覚えている経緯　3　経緯を読んで下書きする</figcaption></figure>
+  </div>
+  <p class="cap">画面のデータは架空です</p>
+ </div>
+</section>
+
+<!-- 01 困りごと -->
+<section class="sec pain rv" id="komari" aria-labelledby="h-komari">
+ <div class="card hl">
+  <p class="lab"><b>01</b>困りごと</p>
+  <h2 id="h-komari">AIは賢い。<br>でも、自社のことは<br>何も知らない。</h2>
+  <p class="punch">足りないのは、AIの賢さではなく、<span>自社の記憶。</span></p>
+ </div>
+ <div class="card pflow">
+  <div class="pcol"><small>自社の情報は、あちこち</small><div class="bx chips"><span>LINE</span><span>メール</span><span>共有フォルダ</span><span class="d">担当者の頭の中</span></div></div>
+  <p class="arr">毎回、<br class="pc">人が説明</p>
+  <div class="pcol"><small>AIに頼むと</small><div class="bx"><p class="ask">「〇〇社とは、<br>どんなご関係ですか？」</p><p class="ask-c">AIが毎回たずねる</p><p class="lines">経緯を、毎回打ち直す<br>資料を、毎回貼り直す</p></div></div>
+  <p class="arr">その<br class="pc">結果</p>
+  <div class="pcol"><small>起きていること</small><ul class="bx res"><li>答えが一般論</li><li>担当が休むと止まる</li><li>結局、自分でやる</li></ul></div>
+  <div class="foot"><p class="note">会社名・やり取りは説明用の例です。</p><a class="more" href="detail/gamen.html">画面と機能を、くわしく →</a></div>
+ </div>
+</section>
+
+<!-- 02 ブーストメモリー -->
+<section class="sec card boost rv" id="boost" aria-labelledby="h-boost">
+ <p class="lab"><b>02</b>ブーストメモリー</p>
+ <h2 id="h-boost">使うほど回って育つ、<br class="sp">会社の記憶。</h2>
+ <div class="ring">
+  <svg viewBox="0 0 900 470" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="450" cy="235" rx="300" ry="175" fill="none" stroke="#e3eaf3" stroke-width="18"/><ellipse class="flow" cx="450" cy="235" rx="300" ry="175" fill="none" stroke="#1f8a70" stroke-width="4" stroke-dasharray="14 16" stroke-linecap="round"/></svg>
+  <div class="core">ブースト<br>メモリー<small>会社の記憶</small></div>
+  <div class="node n1"><i>1</i><div><b>集める<em>受信箱</em></b><span>連絡が1か所に集まる</span></div></div>
+  <div class="node n2"><i>2</i><div><b>溜まる<em>作業箱</em></b><span>経緯が勝手に残る</span></div></div>
+  <div class="node n3"><i>3</i><div><b>AIが案を作る</b><span>説明なしで案が出る</span></div></div>
+  <div class="node n4"><i>4</i><div><b>人が確かめて送る</b><span>直した所が決まりに</span></div></div>
+  <p class="loop" hidden>↺ また 1 へ</p>
+ </div>
+ <p class="punch">説明するのは最初だけ。<br class="sp"><span>回るほど、AIの答えが自社らしくなる。</span></p>
+ <div class="mores"><a class="more" href="detail/sodatsu.html">育つ仕組みと原理を、くわしく →</a></div>
+</section>
+
+<!-- 03 しくみ -->
+<section class="sec card mech rv" id="shikumi" aria-labelledby="h-shikumi">
+ <p class="lab"><b>03</b>しくみ</p>
+ <h2 id="h-shikumi">自動運転と省エネ運行の、<br>制御システム。</h2>
+ <p class="h2s"><span class="nw">車で例えると、</span><span class="nw">車＝AI、</span><span class="nw">カーナビ＝スタコレ。</span></p>
+ <div class="mg3">
+  <div class="car">
+   <div><p class="nm">カーナビ<b>スタコレ</b></p><img class="navi" src="img/navi.jpg" alt="カーナビのイラスト" width="640" height="427"></div>
+   <div style="width:100%;max-width:260px"><hr><p class="any">どの車（AI）にも付けられる</p><div class="cars"><img src="img/car.jpg" alt="" width="480" height="320"><img src="img/car.jpg" alt="" width="480" height="320"><img src="img/car.jpg" alt="" width="480" height="320"></div></div>
+  </div>
+  <div class="mbox">
+   <div class="t"><i>01</i><b>自動運転</b><small>＝ レール</small></div>
+   <p class="s">慣れた仕事から、AIに任せられる</p>
+   <p class="rule">自社の決まり・やり方・経緯</p>
+   <div class="rail" aria-hidden="true"><div class="tr"></div><div class="dash"></div><img src="img/car_cut.png" alt="" width="449" height="240"></div>
+   <p class="grow">使うほど延びる →</p>
+   <p class="mres">→ 答えが確か・トークンも少ない</p>
+  </div>
+  <div class="mbox">
+   <div class="t"><i>02</i><b>省エネ運行</b><small>＝ 読む量の制御</small></div>
+   <p class="s">AIが読む量を制御する</p>
+   <div class="bars">
+    <p class="cap">同じ仕事での、AIが読む量</p>
+    <div class="bar b1"><b>ふだんのAI</b><span class="t"></span><small>浅く読む → 見落とす</small></div>
+    <div class="bar b2"><b>全部読ませる</b><span class="t"></span><small>トークンを大量に使う</small></div>
+    <div class="bar b3"><b>スタコレ</b><span class="t"></span><small>要る所だけ深く → 確かで少ない</small></div>
+   </div>
+   <p class="mres">→ AI代と容量が下がる</p>
+  </div>
+ </div>
+ <div class="foot"><p class="punch">2つがそろうと、<br class="sp"><span><span class="nw">最適なアウトプットを、</span><span class="nw">最低のコストで。</span></span></p><a class="more w" href="detail/sodatsu.html#genri">効かせる原理を、くわしく →</a></div>
+ <p class="note">行き先と鍵（送る・決める）は、いつも人。トークン＝AIが読む・書く文字の量。棒の長さはイメージです。</p>
+</section>
+
+<!-- 04 主な機能 -->
+<section class="sec card kino rv" id="kino" aria-labelledby="h-kino">
+ <div class="shd"><div><p class="lab"><b>04</b>主な機能</p><h2 id="h-kino">主な機能は2つ。<br class="sp">受信箱と作業箱。</h2></div><div class="mores"><a class="more" href="detail/gamen.html">画面と機能を、くわしく →</a><a class="more" href="detail/tsukaimichi.html">使い道 →</a></div></div>
+ <div class="fns">
+  <div class="fx">
+   <h3>受信箱<small>連絡を、相手ごとに1本に</small></h3>
+   <div class="aru"><p><small>あるある｜AIを使っていない時</small>連絡ツールを見て回るだけで、時間が過ぎる</p><p><small>あるある｜AIを使っている時</small>やり取りをコピペして、AIに渡している</p></div>
+   <div class="mini" aria-label="受信箱の例：B社の束">
+    <p class="mh"><span>B社の束</span><span>どこから来ても1本に</span></p>
+    <div class="row sel"><span class="d">12/08</span><span class="t">LINE</span>契約日の相談<span class="n">NEW</span></div>
+    <div class="row"><span class="d">11/20</span><span class="t">メール</span>条件の修正の依頼</div>
+    <div class="row"><span class="d">10/15</span><span class="t">CW</span><span><span class="nw">決まり：</span><span class="nw">押印は電子で</span></span><span class="h">人が書く</span></div>
+    <div class="row dim"><span class="d">10/02</span><span class="t">メール</span>ひな形を送付</div>
+   </div>
+   <p class="fix">→ 解消：AIがタスクを拾って急ぎから並べ、経緯を読んで下書きする</p>
+  </div>
+  <div class="fx w">
+   <h3>作業箱<small>1件の仕事を、箱でAIと進める</small></h3>
+   <div class="aru"><p><small>あるある｜AIを使っていない時</small>担当が替わると、一からやり直し</p><p><small>あるある｜AIを使っている時</small>「ルールにして」と言っても、次は忘れている</p></div>
+   <div class="mini" aria-label="作業箱の例：B社の契約">
+    <p class="mh"><span>作業箱：B社の契約</span><span>1件の仕事の箱</span></p>
+    <div class="grid4"><div>目的と基準<span>期限 12/15</span></div><div>決まりと見本<span>押印は電子で（B社）</span></div><div>材料とやること<span>署名用URLを送る</span></div><div>記録<span>12/09 上長「この条件でよい」</span></div></div>
+   </div>
+   <p class="fix">→ 解消：決まりが箱に残り、AIは箱を読んでから動く</p>
+  </div>
+ </div>
+ <div class="band"><p>連絡は受信箱、仕事は作業箱。<span><span class="nw">使うほど、</span>経緯とノウハウが溜まる。</span></p></div>
+ <p class="note" style="margin-top:12px">CW＝Chatwork。例は説明用です。</p>
+</section>
+
+<!-- 05 効き目 -->
+<section class="sec kk" id="kikime" aria-labelledby="h-kikime">
+ <div class="card l rv">
+  <p class="lab"><b>05</b>効き目の確かめ方</p>
+  <h2 id="h-kikime">使うほど、<br>任せられる仕事が増える。</h2>
+  <div class="legend"><span class="dn"><i></i>手直し・AI代 ▼</span><span class="up"><i></i>任せられる仕事 ▲</span></div>
+  <div class="plot">
+   <svg viewBox="0 0 1000 400" role="img" aria-label="手直し・AI代の線が下がり、任せられる仕事の線が上がって、途中で入れ替わるイメージ図">
+    <line x1="10" y1="0" x2="10" y2="392" stroke="#cfd6e0" stroke-width="3"/><line x1="10" y1="392" x2="1000" y2="392" stroke="#cfd6e0" stroke-width="3"/>
+    <line x1="333" y1="0" x2="333" y2="392" stroke="#e3e8ef" stroke-width="2" stroke-dasharray="6 8"/><line x1="666" y1="0" x2="666" y2="392" stroke="#e3e8ef" stroke-width="2" stroke-dasharray="6 8"/>
+    <path class="ln" d="M60 30 C330 40 500 120 590 205 S 840 360 960 365" fill="none" stroke="#b8364a" stroke-width="9" stroke-linecap="round"/>
+    <path class="ln ln2" d="M60 370 C330 360 500 290 590 205 S 840 45 960 38" fill="none" stroke="#1665c0" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="590" cy="205" r="20" fill="#fff" stroke="#b07a2a" stroke-width="7"/>
+   </svg>
+   <span class="xing">入れ替わる</span>
+  </div>
+  <div class="xax"><span>初日</span><span>1週間</span><span>1か月</span><span>3か月</span></div>
+  <p class="punch">入れておくほど、<br class="sp"><span>手直しとAI代が減り、任せられる仕事が増える。</span></p>
+  <p class="note" style="margin-top:8px">線はイメージです。3か月は目安で、連絡の量で変わります。</p>
+ </div>
+ <div class="card r rv">
+  <p class="lab">診断</p>
+  <h3 style="font-size:30px;margin-top:8px">1週間で、<br>2つの診断が出る。</h3>
+  <ol class="dflow"><li><i>1</i><small>初日</small><b>入れる</b></li><li><i>2</i><small>1週間</small><b>ふだん通り</b></li><li><i>3</i><small>1週間後</small><b>診断</b></li></ol>
+  <div class="dcard"><b>自動化の診断</b><span>どの業務をAIに任せられるか</span></div>
+  <div class="dcard ai"><b>AI代の診断</b><span>どこまで下げられるか</span></div>
+  <p class="punch">自社の数字で、<span>次にAIに任せる業務と、抑えられるAI代が分かる。</span></p>
+  <div class="mores"><a class="more" href="detail/donyu.html">導入と診断を、くわしく →</a></div>
+ </div>
+</section>
+
+<!-- 06 費用 -->
+<section class="sec card hiyo rv" id="hiyo" aria-labelledby="h-hiyo">
+ <p class="lab"><b>06</b>費用</p>
+ <h2 id="h-hiyo">スタコレの費用は、<br class="sp">2つから選ぶ。</h2>
+ <div class="plans">
+  <div class="plan">
+   <div class="pt0"><h3>自分で入れる版</h3><span class="when">2027年1月から</span></div>
+   <p class="pr">無料</p>
+   <p class="sm">本体は無料・自己責任（自社での利用に限る）</p>
+   <hr><div class="op"><small>運用</small><p>自社で運用。サーバー代は自社で契約</p></div>
+  </div>
+  <div class="plan co">
+   <div class="pt0"><h3>会社で使う版</h3><span class="when">2027年2月から</span></div>
+   <p class="pr">月1万円<small>〜</small></p>
+   <p class="sm">つないだアカウントの人数で決まる</p>
+   <div class="tiers"><div><small>〜10名</small><b>1万円</b></div><div><small>〜20名</small><b>2万円</b></div><div><small>〜50名</small><b>3万円</b></div><div><small>〜100名</small><b>8万円</b></div><div><small>100名超</small><b>お見積り</b></div></div>
+   <p class="sm">50名を超えると、10名ごとに＋1万円</p>
+   <hr><div class="op"><small>運用</small><p>運用はスタコレが受け持つ。サーバー代込み</p></div>
+  </div>
+ </div>
+ <div class="foot"><p class="punch">無料で、ひとりで試せる。<br class="sp"><span>不安なら、一緒に。</span></p><a class="more" href="detail/security.html">運用の分担を、くわしく →</a></div>
+ <p class="note" style="margin-top:12px">金額は税別。AI代は別（使った分だけ）。</p>
+</section>
+
+<!-- 07 漫画と公式LINE -->
+<section class="sec mg" id="manga" aria-labelledby="h-manga">
+ <div class="card l rv">
+  <p class="lab"><b>07</b>漫画と公式LINE</p>
+  <h2 id="h-manga">漫画で読む、<br class="sp">スタコレのある毎日。</h2>
+  <div class="mgrid">
+   <div><p class="mg-h">あなたの立場で読む</p>
+    <div class="mrow">
+     <a class="mk" href="https://mgomita-ui.github.io/korehoshi-site/manga/shacho/" target="_blank" rel="noopener"><img src="img/manga_shacho.jpg" alt="漫画『会社のやり方は、残る。』の表紙" width="480" height="720"><i>経営者向け</i><span>『会社のやり方は、残る。』</span></a>
+     <a class="mk" href="https://mgomita-ui.github.io/korehoshi-site/manga/ore/" target="_blank" rel="noopener"><img src="img/manga_ore.jpg" alt="漫画『全部、俺がやります。』の表紙" width="480" height="720"><i>フリーランス向け</i><span>『全部、俺がやります。』</span></a>
+     <a class="mk" href="https://mgomita-ui.github.io/korehoshi-site/manga/jimu/" target="_blank" rel="noopener"><img src="img/manga_jimu.jpg" alt="漫画『今日は、早く帰れる。』の表紙" width="480" height="720"><i>一般事務の方向け</i><span>『今日は、早く帰れる。』</span></a>
+    </div></div>
+   <div><p class="mg-h">AIの未来を読む</p>
+    <div class="mrow two">
+     <a class="mk" href="https://kasoku-art-preview.m-gomita.workers.dev/read/" target="_blank" rel="noopener"><img src="img/manga_kasoku.jpg" alt="漫画『加速の結末』の絵" width="640" height="400"><i>このままAIが進展していったら</i><span>『加速の結末』</span></a>
+     <a class="mk" href="https://gensoku-manga.m-gomita.workers.dev/" target="_blank" rel="noopener"><img src="img/manga_gensoku.jpg" alt="漫画『減速の結末』の表紙" width="480" height="720"><i>AIの進展が一定の水準で止まったら</i><span>『減速の結末』</span></a>
+    </div></div>
+  </div>
+ </div>
+ <div class="card lbox rv">
+  <p>まずは公式LINEで、<br>一言どうぞ</p>
+  <div class="qr"><img src="img/line_qr.png" alt="公式LINEの友だち追加QRコード" width="145" height="145"></div>
+  <p class="nm">公式LINE</p>
+  <a class="btn y" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINEを開く</a>
+  <p class="qn">パソコンからは、QRコードで。</p>
+ </div>
+</section>
+
+<section class="ybar rv" aria-label="はじめる">
+ <p>入れるだけで、<br class="sp">AIが自社を覚える。</p>
+ <a class="btn" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINEを開く</a>
+</section>
+</main>
+<footer class="ft"><div class="ft-in">
+ <a class="logo" href="index.html"><img class="s" src="img/star.png" alt="" width="160" height="166"><img class="w" src="img/wordmark_white.png" alt="STAKORE スタコレ" width="480" height="80"></a>
+ <nav class="ft-links" aria-label="フッター"><a href="index.html">トップ</a><a href="detail/gamen.html">画面と機能</a><a href="detail/sodatsu.html">育つ仕組みと原理</a><a href="detail/tsukaimichi.html">使い道</a><a href="detail/donyu.html">導入と診断</a><a href="detail/security.html">セキュリティと運用の分担</a><a href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINE</a></nav>
+ <p class="ft-note">ページ内の会社・人・画面のデータは、すべて架空です。</p>
+</div></footer>
+<script src="js/site.js"></script>
+</body>
+</html>

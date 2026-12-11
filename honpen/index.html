@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>スタコレ｜入れるだけで、AIが自社を覚える。</title>
+<meta name="description" content="手直しが激減する、ブーストメモリー。スタコレは、AIの外に会社の記憶を置き、どのAIにも同じ経緯とノウハウを読ませます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@500;700;800&display=swap">
+<style>
+:root{
+  --ink:#16201d; --ink2:#46524e; --ink3:#7a8682;
+  --paper:#ffffff; --note:#f3f5f4; --note2:#e8ecea; --rule:#d5dcd9;
+  --accent:#0b7a62; --accent2:#0e9f80; --accent-soft:#e3f2ed;
+  --red:#b8323f; --gold:#b5832a;
+  --main-w:68%;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-size:16px;line-height:1.75;font-feature-settings:"palt";-webkit-font-smoothing:antialiased;word-break:auto-phrase}
+.num{font-family:Inter,"Noto Sans JP",sans-serif;font-feature-settings:"tnum"}
+a{color:inherit}
+svg text{font-family:"Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif}
+
+/* ===== header ===== */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.top-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px max(20px,env(safe-area-inset-left,0px)) 12px max(20px,env(safe-area-inset-right,0px))}
+.logo{font-family:Inter,sans-serif;font-weight:800;letter-spacing:.16em;font-size:17px;display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo i{display:inline-block;width:10px;height:10px;background:var(--accent);transform:rotate(45deg)}
+.nav{display:flex;gap:18px;font-size:13.5px;color:var(--ink2);margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none}
+.nav a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:4px;font-weight:700;font-size:15.5px;text-decoration:none;border:2px solid var(--accent);white-space:nowrap}
+.btn.pri{background:var(--accent);color:#fff}
+.btn.sec{background:#fff;color:var(--accent)}
+.top .btn{min-height:38px;padding:0 16px;font-size:13.5px}
+
+/* ===== two-layer grid ===== */
+.wrap{max-width:1280px;margin:0 auto;position:relative}
+.wrap::before{content:"";position:absolute;top:0;bottom:0;left:var(--main-w);right:0;background:var(--note);border-left:1px solid var(--rule);z-index:0}
+.sec{position:relative;z-index:1;display:grid;grid-template-columns:var(--main-w) 1fr;border-bottom:1px solid var(--rule)}
+.main{padding:72px 56px 80px max(20px,env(safe-area-inset-left,0px));min-width:0}
+.notes{padding:72px max(20px,env(safe-area-inset-right,0px)) 56px 28px;min-width:0;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+
+/* main typography */
+.kicker{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.kicker .no{font-family:Inter,sans-serif;font-weight:800;font-size:15px;color:var(--accent);letter-spacing:.06em}
+.kicker .lb{font-size:13.5px;font-weight:700;letter-spacing:.12em;color:var(--ink3)}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.32;font-weight:900;margin:0 0 18px;letter-spacing:-.005em;text-wrap:balance}
+.lead{font-size:18px;color:var(--ink2);max-width:40em;margin:0 0 36px}
+.band{margin-top:40px;padding:16px 0 0;border-top:3px solid var(--ink);font-size:18px;font-weight:700;line-height:1.6}
+.band em{font-style:normal;color:var(--accent)}
+.small{font-size:13px;color:var(--ink3);margin-top:10px}
+
+/* notes */
+.nlabel{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;color:var(--ink3);font-weight:700;margin-bottom:14px}
+.nlabel::after{content:"";flex:1;height:1px;background:var(--rule)}
+.note{border-top:1px solid var(--rule);padding:14px 0 16px}
+.note:first-of-type{border-top:0;padding-top:0}
+.note h4{margin:0 0 6px;font-size:14.5px;color:var(--ink);line-height:1.5;display:flex;gap:8px}
+.note h4 .fn{font-family:Inter,sans-serif;font-size:11.5px;font-weight:800;color:#fff;background:var(--accent);border-radius:3px;padding:1px 6px;height:fit-content;margin-top:2px;white-space:nowrap}
+.note p{margin:0 0 8px}
+.note ul{margin:4px 0 8px;padding-left:1.15em}
+.note li{margin:2px 0}
+.mini{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;background:#fff;margin:6px 0 8px}
+.mini th,.mini td{border:1px solid var(--note2);padding:5px 7px;text-align:left;vertical-align:top}
+.mini th{background:var(--note2);color:var(--ink);font-weight:700}
+.mini td.r{text-align:right;white-space:nowrap}
+details.more{margin-top:6px}
+details.more summary{cursor:pointer;list-style:none;font-weight:700;color:var(--accent);font-size:13px;display:inline-flex;align-items:center;gap:6px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋";display:inline-grid;place-items:center;width:18px;height:18px;border:1.5px solid var(--accent);border-radius:50%;font-size:11px;line-height:1}
+details.more[open] summary::before{content:"－"}
+details.more .body{margin-top:8px;padding:10px 12px;background:#fff;border-left:3px solid var(--accent)}
+.src{font-size:11.5px;color:var(--ink3)}
+
+/* ===== hero ===== */
+.hero .main{padding-top:84px;padding-bottom:88px}
+.mission{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--accent);border:1.5px solid var(--accent);padding:3px 12px;border-radius:2px;margin-bottom:26px}
+.hero h1{font-size:clamp(40px,6.4vw,82px);line-height:1.12;font-weight:900;margin:0 0 22px;letter-spacing:-.02em}
+.hero h1 span{display:block}
+.hero h1 .ac{color:var(--accent)}
+.hero .sub{font-size:clamp(18px,2vw,23px);font-weight:700;margin:0 0 10px}
+.hero .sub2{font-size:16.5px;color:var(--ink2);margin:0 0 34px;max-width:36em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-fig{margin-top:56px}
+
+/* ===== checklist ===== */
+.chk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.chk .col{padding:18px 18px 8px 0;border-right:1px solid var(--rule);min-width:0}
+.chk .col+.col{padding-left:18px}
+.chk .col:last-child{border-right:0}
+.chk h3{font-size:16px;margin:0 0 10px;line-height:1.45}
+.chk h3.r{color:var(--red)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px dashed var(--rule);font-size:15px;line-height:1.55;cursor:pointer}
+.chk input{appearance:none;flex:none;width:20px;height:20px;border:1.8px solid var(--ink3);border-radius:3px;margin-top:2px;display:grid;place-items:center;cursor:pointer;background:#fff}
+.chk input:checked{background:var(--accent);border-color:var(--accent)}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk .n{font-family:Inter,sans-serif;font-size:12px;color:var(--ink3);font-weight:700;margin-top:2px;flex:none;width:20px}
+.score{display:flex;align-items:baseline;gap:12px;margin-top:22px;padding:16px 20px;background:var(--accent-soft)}
+.score b{font-family:Inter,sans-serif;font-size:40px;color:var(--accent);line-height:1}
+.score span{font-size:15.5px}
+
+/* ===== generic figure blocks ===== */
+.fig{width:100%;height:auto;display:block}
+.figwrap{overflow-x:auto}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.box{border:1.5px solid var(--ink);padding:20px 22px;min-width:0;background:#fff}
+.box h3{margin:0 0 4px;font-size:22px;font-weight:900}
+.box .tag{font-size:13px;color:var(--ink3);font-weight:700;letter-spacing:.08em}
+.aru{margin:14px 0 0;padding:0;list-style:none}
+.aru li{padding:10px 0;border-top:1px dashed var(--rule);font-size:15px}
+.aru li small{display:block;font-size:12px;color:var(--ink3);font-weight:700;letter-spacing:.06em}
+.solve{margin-top:12px;padding:12px 14px;background:var(--accent-soft);font-weight:700;font-size:15px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.three > div{padding:22px 20px 22px 0;border-right:1px solid var(--rule);min-width:0}
+.three > div+div{padding-left:20px}
+.three > div:last-child{border-right:0}
+.three .bn{font-family:Inter,sans-serif;font-weight:800;font-size:36px;color:var(--accent);line-height:1}
+.three h3{font-size:21px;margin:8px 0 2px;font-weight:900}
+.three .eq{font-size:13.5px;font-weight:700;color:var(--ink3);margin-bottom:10px}
+.three p{margin:0 0 10px;font-size:15px}
+.three .res{font-weight:700;font-size:15px;border-top:1px solid var(--rule);padding-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--note2);color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.4fr;gap:0;align-items:stretch;border-top:3px solid var(--ink)}
+.flow > div{padding:20px 16px 20px 0;min-width:0}
+.flow > div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.flow .d{font-family:Inter,sans-serif;font-weight:800;font-size:13px;color:var(--accent);letter-spacing:.06em}
+.flow h3{margin:4px 0 4px;font-size:19px;font-weight:900}
+.flow p{margin:0;font-size:14.5px;color:var(--ink2)}
+.diag{display:grid;gap:10px}
+.diag .dg{background:var(--ink);color:#fff;padding:14px 16px}
+.diag .dg b{display:block;font-size:17px}
+.diag .dg span{font-size:13.5px;opacity:.85}
+
+/* pricing */
+.price{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:28px}
+.plan{border-top:5px solid var(--ink);padding-top:18px;min-width:0}
+.plan.saas{border-top-color:var(--accent)}
+.plan .pn{font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--ink3)}
+.plan .pv{font-family:Inter,"Noto Sans JP",sans-serif;font-size:46px;font-weight:800;line-height:1.1;margin:6px 0 4px}
+.plan .pv small{font-size:20px;font-weight:700}
+.plan .when{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:12px}
+.plan ul{margin:0;padding-left:1.15em;font-size:15px}
+.tiers{width:100%;border-collapse:collapse;margin:12px 0 8px;font-size:15px}
+.tiers th,.tiers td{border-bottom:1px solid var(--rule);padding:9px 6px;text-align:center}
+.tiers th{font-size:13px;color:var(--ink3);font-weight:700}
+.tiers td{font-family:Inter,"Noto Sans JP",sans-serif;font-weight:800;font-size:19px}
+
+/* closing */
+.closing .main{padding-bottom:96px}
+.manga{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:8px 0 30px}
+.manga a{display:flex;flex-direction:column;border:1px solid var(--rule);padding:12px 10px;font-size:13px;line-height:1.5;background:#fff;min-width:0;color:var(--ink);text-decoration:none;transition:border-color .15s}
+.manga a:hover{border-color:var(--accent)}
+.manga .rd{margin-top:auto;padding-top:8px;color:var(--accent);font-weight:700;font-size:12.5px}
+.manga b{display:block;font-size:14.5px;margin-bottom:4px}
+.manga .who{color:var(--ink3);font-size:12px}
+.final{background:var(--ink);color:#fff;padding:32px 30px}
+.final h3{margin:0 0 6px;font-size:26px;font-weight:900}
+.final p{margin:0 0 20px;opacity:.85}
+.final .btn.pri{background:var(--accent2);border-color:var(--accent2)}
+.final .btn.sec{background:transparent;color:#fff;border-color:#fff}
+
+footer{border-top:1px solid var(--rule);padding:26px max(20px,env(safe-area-inset-left,0px)) 40px max(20px,env(safe-area-inset-right,0px));font-size:12.5px;color:var(--ink3);max-width:1280px;margin:0 auto;line-height:1.8}
+
+/* mobile: notes collapse under section */
+.mtoggle{display:none}
+@media (max-width:900px){
+  .wrap::before{display:none}
+  .sec{grid-template-columns:1fr}
+  .main{padding:48px max(20px,env(safe-area-inset-right,0px)) 28px max(20px,env(safe-area-inset-left,0px))}
+  .notes{background:var(--note);border-top:1px solid var(--rule);padding:0 max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
+  .notes > .inner{display:none;padding-bottom:22px}
+  .notes.open > .inner{display:block}
+  .mtoggle{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:52px;background:none;border:0;font:inherit;font-weight:700;font-size:14.5px;color:var(--accent);cursor:pointer;padding:0}
+  .mtoggle::after{content:"＋";font-size:18px}
+  .notes.open .mtoggle::after{content:"－"}
+  .nav{display:none}
+  .pair,.price{grid-template-columns:1fr}
+  .three,.chk{grid-template-columns:1fr}
+  .three > div,.chk .col{border-right:0;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .three > div+div,.chk .col+.col{padding-left:0}
+  .flow{grid-template-columns:1fr}
+  .flow > div+div{border-left:0;border-top:1px solid var(--rule);padding-left:0}
+  .manga{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero .main{padding-top:52px;padding-bottom:40px}
+  .top .btn{display:none}
+  .figwrap > svg.fig{min-width:600px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#top"><i></i>STAKORE</a>
+    <nav class="nav">
+      <a href="#trouble">困りごと</a><a href="#boost">ブーストメモリー</a><a href="#feature">主な機能</a><a href="#how">しくみ</a><a href="#grow">使うほど</a><a href="#diag">診断</a><a href="#price">はじめ方</a>
+    </nav>
+    <a class="btn pri" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINEで一言</a>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+
+<!-- ================= HERO ================= -->
+<section class="sec hero">
+  <div class="main">
+    <div class="mission">AI対応不全から人類を救う</div>
+    <h1><span>入れるだけで、</span><span><span class="ac">AIが自社を</span>覚える。</span></h1>
+    <p class="sub">手直しが激減する、ブーストメモリー。</p>
+    <p class="sub2">自動で経緯を覚え、ノウハウを貯め、タスクを管理する。連絡ツールもAIも、いまのまま。</p>
+    <div class="ctas">
+      <a class="btn pri" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">まずは公式LINEで、一言どうぞ</a>
+      <a class="btn sec" href="#price">費用を見る</a>
+    </div>
+
+    <div class="hero-fig figwrap">
+      <svg class="fig" viewBox="0 0 760 300" role="img" aria-label="いろいろなAIが、AIの外に置いたスタコレの会社の記憶を読み、仕事のたびに溜める">
+        <defs>
+          <marker id="up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b7a62"/></marker>
+          <marker id="dn" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a8682"/></marker>
+        </defs>
+        <!-- AIs -->
+        <g font-size="14" font-weight="700">
+          <rect x="10" y="10" width="170" height="58" fill="#fff" stroke="#16201d" stroke-width="1.5"/>
+          <text x="95" y="35" text-anchor="middle">Claude Code・Codex</text><text x="95" y="56" text-anchor="middle" font-size="12" font-weight="400" fill="#46524e">設計・点検</text>
+          <rect x="200" y="10" width="170" height="58" fill="#fff" stroke="#16201d" stroke-width="1.5"/>
+          <text x="285" y="35" text-anchor="middle">Gemini など</text><text x="285" y="56" text-anchor="middle" font-size="12" font-weight="400" fill="#46524e">量の多い下書き</text>
+          <rect x="390" y="10" width="170" height="58" fill="#fff" stroke="#16201d" stroke-width="1.5"/>
+          <text x="475" y="35" text-anchor="middle">Genspark など</text><text x="475" y="56" text-anchor="middle" font-size="12" font-weight="400" fill="#46524e">資料・画像・動画</text>
+          <rect x="580" y="10" width="170" height="58" fill="#fff" stroke="#7a8682" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="665" y="35" text-anchor="middle" fill="#46524e">これからのAI</text><text x="665" y="56" text-anchor="middle" font-size="12" font-weight="400" fill="#7a8682">出たら付け替える</text>
+        </g>
+        <g stroke-width="2">
+          <line x1="80" y1="168" x2="80" y2="78" stroke="#0b7a62" marker-end="url(#up)"/>
+          <line x1="110" y1="80" x2="110" y2="166" stroke="#7a8682" stroke-dasharray="4 4" marker-end="url(#dn)"/>
+          <line x1="270" y1="168" x2="270" y2="78" stroke="#0b7a62" marker-end="url(#up)"/>
+          <line x1="300" y1="80" x2="300" y2="166" stroke="#7a8682" stroke-dasharray="4 4" marker-end="url(#dn)"/>
+          <line x1="460" y1="168" x2="460" y2="78" stroke="#0b7a62" marker-end="url(#up)"/>
+          <line x1="490" y1="80" x2="490" y2="166" stroke="#7a8682" stroke-dasharray="4 4" marker-end="url(#dn)"/>
+          <line x1="650" y1="168" x2="650" y2="78" stroke="#0b7a62" stroke-dasharray="2 4" marker-end="url(#up)"/>
+        </g>
+        <text x="575" y="126" font-size="12.5" fill="#0b7a62" font-weight="700">↑ どのAIも、同じ経緯を読む</text>
+        <text x="575" y="146" font-size="12.5" fill="#7a8682" font-weight="700">↓ 仕事のたびに、ここへ溜まる</text>
+        <!-- memory -->
+        <rect x="10" y="176" width="740" height="112" fill="#16201d"/>
+        <text x="34" y="212" fill="#fff" font-size="22" font-weight="900">スタコレ</text>
+        <text x="34" y="236" fill="#c9d4d0" font-size="13">AIの外に置いた、会社の記憶</text>
+        <g font-size="15" font-weight="700">
+          <rect x="250" y="196" width="150" height="72" fill="#0b7a62"/><text x="325" y="238" text-anchor="middle" fill="#fff">相手の経緯</text>
+          <rect x="414" y="196" width="150" height="72" fill="#0b7a62"/><text x="489" y="238" text-anchor="middle" fill="#fff">業務のノウハウ</text>
+          <rect x="578" y="196" width="150" height="72" fill="#fff"/><text x="653" y="238" text-anchor="middle" fill="#16201d">会社の決まり</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <aside class="notes">
+    <button class="mtoggle" type="button">このページの読み方</button>
+    <div class="inner">
+      <div class="nlabel">注釈欄</div>
+      <div class="note">
+        <h4><span class="fn">読み方</span>左だけで、流れが分かる</h4>
+        <p>左の太い列が本編です。読むだけで、スタコレが何をして、どう始めるかが分かります。</p>
+        <p>この灰色の欄は、提案書の巻末（A〜G）の中身です。気になった所だけ、横を見てください。＋を押すと、さらにくわしく開きます。</p>
+      </div>
+      <div class="note">
+        <h4><span class="fn">言葉</span>AI対応不全とは</h4>
+        <p>AIと自社のあいだを、人が埋めている状態。原因は、ひとつ。AIに会社の記憶がないこと。</p>
+      </div>
+      <div class="note">
+        <h4><span class="fn">注</span>例について</h4>
+        <p>例に出てくる会社・人・画面のデータは、すべて架空です。AIの名前は例です。つなぎ口（MCPなど）のあるAIを、仕事ごとに使い分けます。</p>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<!-- ================= 01 困りごと ================= -->
+<section class="sec" id="trouble">
+  <div class="main">
+    <div class="kicker"><span class="no">01</span><span class="lb">困りごと</span></div>
+    <h2>AI化に足りないのは、相手の経緯と業務のノウハウ</h2>
+    <p class="lead">いまのAIが知っているのは、世の中の共通の知識だけ。だから毎回、経緯を打ち直し、資料を貼り直し、言い方・確かめ方を伝え直している。</p>
+
+    <h3 style="font-size:21px;margin:0 0 14px;font-weight:900">AI対応不全、いくつ当てはまりますか？</h3>
+    <div class="chk" id="chk">
+      <div class="col">
+        <h3>① AIが、会社を知らない</h3>
+        <label><span class="n">01</span><input type="checkbox">答えが一般論で、自社らしくない</label>
+        <label><span class="n">02</span><input type="checkbox">毎回、経緯と資料を貼り直す</label>
+        <label><span class="n">03</span><input type="checkbox">「ルールにして」と言っても、次は忘れている</label>
+        <label><span class="n">04</span><input type="checkbox">手直しが多く、結局、自分でやる</label>
+      </div>
+      <div class="col">
+        <h3>② 人が、AIに疲れる</h3>
+        <label><span class="n">05</span><input type="checkbox">AIで速くなった分、仕事が増えるだけ</label>
+        <label><span class="n">06</span><input type="checkbox">AIの答えを確かめるだけで、頭が疲れる</label>
+        <label><span class="n">07</span><input type="checkbox">どこまでAIに任せていいか、分からない</label>
+        <label><span class="n">08</span><input type="checkbox">AI化するほど、自分たちの価値が揺らぐ</label>
+      </div>
+      <div class="col">
+        <h3 class="r">③ 会社が、AIを活かせない</h3>
+        <label><span class="n">09</span><input type="checkbox">担当が休む・辞めると、仕事が止まる</label>
+        <label><span class="n">10</span><input type="checkbox">ベテランのノウハウが、AIにも後輩にも渡らない</label>
+        <label><span class="n">11</span><input type="checkbox">AIを使いこなすのは、社内の一部の人だけ</label>
+        <label><span class="n">12</span><input type="checkbox">AI代は増えるのに、効果が見えない</label>
+      </div>
+    </div>
+    <div class="score"><b class="num" id="cnt">0</b><span>／12　当てはまるものに、印を付けてみてください。</span></div>
+
+    <div class="band">どれも、AIと自社のあいだを人が埋めている症状。原因は、ひとつ。<em>AIに会社の記憶がないこと。</em></div>
+  </div>
+  <aside class="notes">
+    <button class="mtoggle" type="button">くわしく：会社の記憶とは（巻末C）</button>
+    <div class="inner">
+      <div class="nlabel">巻末C　経緯とノウハウを効かせる原理</div>
+      <div class="note">
+        <h4><span class="fn">C-1</span>相手の経緯 × 業務のノウハウ。交わる所で、AIが判断する</h4>
+        <table class="mini">
+          <tr><th></th><th>営業</th><th>契約</th><th>請求</th></tr>
+          <tr><th>A社</th><td>●●●</td><td>●●●●</td><td>●</td></tr>
+          <tr><th>B社</th><td>●●●●</td><td style="background:#fbe9eb;font-weight:700;color:#b8323f">いまの1件</td><td></td></tr>
+          <tr><th>C社</th><td>●●</td><td></td><td>●●●</td></tr>
+        </table>
+        <p>いまの1件（B社の契約）は、横の「B社の経緯の束」と、縦の「契約のノウハウの束」を読んで動く。終わると、両方の束に足す。その全体に「会社の決まり」（言い方・確かめ方・送る前の手順）がかかる。</p>
+        <details class="more"><summary>束の中身を見る</summary>
+          <div class="body">
+            <p><b>B社の経緯の束</b>（事実・決まり・約束）</p>
+            <ul><li>約束　12/15に締結。更新は1か月前に連絡</li><li>決まり　押印は電子で</li><li>担当　窓口は総務部、決めるのは部長</li><li>好み　連絡はChatworkで、要点を先に</li></ul>
+            <p><b>契約のノウハウの束</b>（どの相手の契約にも使える型）</p>
+            <ul><li>決まり　条件の修正は、上長の確認が先</li><li>OKの形　電子署名で戻った契約書</li><li>NGの形　金額の書き方で差し戻された版</li><li>手順　ひな形 → 条件 → 上長 → 署名</li></ul>
+            <p class="src">仕事を1件こなすたびに、束に1本ずつ足される。次の仕事は、この束を読んでから始まる。例は説明用です。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<!-- ================= 02 ブーストメモリー ================= -->
+<section class="sec" id="boost">
+  <div class="main">
+    <div class="kicker"><span class="no">02</span><span class="lb">ブーストメモリー</span></div>
+    <h2>繰り返すほど効いてくる、会社の記憶</h2>
+    <p class="lead">説明するのは最初だけ。集めて、溜めて、AIが分担して作り、人が確かめて送る。直した所は、次の決まりになる。</p>
+    <div class="figwrap">
+      <svg class="fig" viewBox="0 0 760 430" role="img" aria-label="集める、溜まる、AIが分担して作る、人が確かめて送る、の循環。中心はブーストメモリー">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b7a62"/></marker></defs>
+        <g transform="translate(26 0)"><circle cx="250" cy="215" r="150" fill="none" stroke="#d5dcd9" stroke-width="2"/>
+        <path d="M330 88 A150 150 0 0 1 388 160" fill="none" stroke="#0b7a62" stroke-width="2.5" marker-end="url(#ar)"/>
+        <path d="M392 280 A150 150 0 0 1 330 342" fill="none" stroke="#0b7a62" stroke-width="2.5" marker-end="url(#ar)"/>
+        <path d="M168 342 A150 150 0 0 1 110 270" fill="none" stroke="#0b7a62" stroke-width="2.5" marker-end="url(#ar)"/>
+        <path d="M108 160 A150 150 0 0 1 170 88" fill="none" stroke="#0b7a62" stroke-width="2.5" marker-end="url(#ar)"/>
+        <circle cx="250" cy="215" r="78" fill="#16201d"/>
+        <text x="250" y="206" text-anchor="middle" fill="#fff" font-size="19" font-weight="900">ブースト</text>
+        <text x="250" y="230" text-anchor="middle" fill="#fff" font-size="19" font-weight="900">メモリー</text>
+        <text x="250" y="254" text-anchor="middle" fill="#8fd9c4" font-size="11.5" font-weight="700">AIの外の、会社の記憶</text>
+        <g font-weight="700">
+          <rect x="170" y="38" width="160" height="62" fill="#fff" stroke="#16201d" stroke-width="1.5"/>
+          <text x="184" y="64" font-size="17" font-weight="900">1 集める</text><text x="184" y="88" font-size="12.5" fill="#0b7a62">受信箱｜連絡が1か所に</text>
+          <rect x="350" y="184" width="190" height="62" fill="#fff" stroke="#16201d" stroke-width="1.5"/>
+          <text x="362" y="210" font-size="17" font-weight="900">2 溜まる</text><text x="362" y="234" font-size="12.5" fill="#0b7a62">作業箱｜経緯が勝手に残る</text>
+          <rect x="160" y="330" width="180" height="62" fill="#fff" stroke="#16201d" stroke-width="1.5"/>
+          <text x="174" y="356" font-size="17" font-weight="900">3 AIが分担して作る</text><text x="174" y="380" font-size="12.5" fill="#b5832a">仕事ごとに向いたAIで</text>
+          <rect x="-24" y="184" width="176" height="62" fill="#fff" stroke="#b8323f" stroke-width="2"/>
+          <text x="-12" y="210" font-size="17" font-weight="900">4 人が確かめて送る</text><text x="-12" y="234" font-size="12.5" fill="#b8323f">直した所が決まりに</text>
+        </g>
+        </g>
+        <!-- right effects -->
+        <g>
+          <text x="572" y="70" font-size="14" font-weight="900" fill="#16201d">自動で繰り返すほど</text>
+          <line x1="572" y1="82" x2="758" y2="82" stroke="#16201d" stroke-width="2"/>
+          <text x="572" y="128" font-size="26" font-weight="900" fill="#0b7a62">↑</text><text x="598" y="122" font-size="16" font-weight="900">AIの自動化が進む</text><text x="598" y="142" font-size="12.5" fill="#46524e">任せられる仕事が増える</text>
+          <text x="572" y="208" font-size="26" font-weight="900" fill="#0b7a62">↑</text><text x="598" y="202" font-size="16" font-weight="900">クオリティが上がる</text><text x="598" y="222" font-size="12.5" fill="#46524e">答えが自社らしくなる</text>
+          <text x="572" y="288" font-size="26" font-weight="900" fill="#b5832a">↓</text><text x="598" y="282" font-size="16" font-weight="900">AI代が下がる</text><text x="598" y="302" font-size="12.5" fill="#46524e">使い分けて、説明し直しも減る</text>
+        </g>
+      </svg>
+    </div>
+    <div class="band">説明するのは最初だけ。<em>自動で繰り返すほど、自動化が進み、クオリティが上がり、AI代が下がる。</em></div>
+    <p class="small">AI代の下がり方は、使い方と契約で変わります。</p>
+  </div>
+  <aside class="notes">
+    <button class="mtoggle" type="button">くわしく：育つ仕組み（巻末B・地図）</button>
+    <div class="inner">
+      <div class="nlabel">巻末　全体の地図・B　ノウハウが育つ仕組み</div>
+      <div class="note">
+        <h4><span class="fn">地図</span>入れておくだけで溜まり、使うほど育つ</h4>
+        <table class="mini">
+          <tr><th>STEP</th><th>中身</th></tr>
+          <tr><td>1 ほったらかしでも溜まる</td><td>相手の経緯・返事の下書き（受信箱）</td></tr>
+          <tr><td>2 使うほど、ノウハウが高まる</td><td>自社の決まり・仕事のやり方（作業箱）</td></tr>
+          <tr><td>3 いろいろなことに使える</td><td>業務管理・日報・引き継ぎ・人事評価</td></tr>
+          <tr><td>4 診断して、上げていく</td><td>業務のレベル・AI代</td></tr>
+        </table>
+        <p>STEP 1だけでも効く。使い込むほど、STEP 4まで伸びる。</p>
+      </div>
+      <div class="note">
+        <h4><span class="fn">B-1</span>帰納：結果の出た仕事から、決まりを見つける</h4>
+        <p>A社・B社は「金額を1枚目に、2枚以内」でその日に決まった。C社は「金額は最後、10枚」で返事が1週間遅れた。→ AIが決まりを下書きし、営業の責任者が確かめて束に入れる。</p>
+      </div>
+      <div class="note">
+        <h4><span class="fn">B-2</span>演繹：見つけた決まりを、次の1件に当てはめる</h4>
+        <p>初めてのD社から「見積をください」。D社の経緯の束と、営業・提案のノウハウの束を読んで、1件目から自社のやり方で下書きする。結果も束に戻り、根拠が4件になる。</p>
+        <details class="more"><summary>同じ決まりの4か月を見る</summary>
+          <div class="body">
+            <table class="mini">
+              <tr><th>月</th><th>決まり</th><th>状態</th></tr>
+              <tr><td>9月</td><td>金額を1枚目に、2枚以内</td><td>できた</td></tr>
+              <tr><td>10月</td><td>同上（D社で1回で決まった）</td><td>確かめられた</td></tr>
+              <tr><td>11月</td><td>＋官公庁は、内訳を全部（E市役所で差し戻し）</td><td>直された</td></tr>
+              <tr><td>12月</td><td>＋官公庁は、内訳を全部（F町役場で1回で通った）</td><td>確かめられた</td></tr>
+            </table>
+            <p>当たれば根拠が増え、外れれば条件が付く。古くなれば書き換わる。直しはAIが提案し、人が確かめてから束に入る。例は説明用です。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<!-- ================= 03 主な機能 ================= -->
+<section class="sec" id="feature">
+  <div class="main">
+    <div class="kicker"><span class="no">03</span><span class="lb">主な機能</span></div>
+    <h2>主な機能は2つ。受信箱と作業箱</h2>
+    <p class="lead">連絡は受信箱、仕事は作業箱。使うほど、経緯とノウハウが溜まる。</p>
+    <div class="pair">
+      <div class="box">
+        <div class="tag">連絡を、相手ごとに1本に</div>
+        <h3>受信箱</h3>
+        <ul class="aru">
+          <li><small>あるある｜AIを使っていない時</small>連絡ツールを見て回るだけで、時間が過ぎる</li>
+          <li><small>あるある｜AIを使っている時</small>やり取りをコピペして、AIに渡している</li>
+        </ul>
+        <div class="solve">→ AIがタスクを拾って急ぎから並べ、経緯を読んで下書きする</div>
+      </div>
+      <div class="box">
+        <div class="tag">1件の仕事を、箱でAIと進める</div>
+        <h3>作業箱</h3>
+        <ul class="aru">
+          <li><small>あるある｜AIを使っていない時</small>担当が替わると、一からやり直し</li>
+          <li><small>あるある｜AIを使っている時</small>「ルールにして」と言っても、次は忘れている</li>
+        </ul>
+        <div class="solve">→ 決まりが箱に残り、AIは箱を読んでから動く</div>
+      </div>
+    </div>
+    <div class="band">連絡のとりまとめも、AIの活用も、ひとつの画面で。<em>漏れがなくなり、仕事が速くなる。</em></div>
+    <p class="small">LINE／LINEグループ／メール／Chatwork／Messenger／LINE WORKS の連絡が、ひとつの画面にまとまります。つなげるツールは、版によって違います。</p>
+  </div>
+  <aside class="notes">
+    <button class="mtoggle" type="button">くわしく：画面と機能（巻末A）</button>
+    <div class="inner">
+      <div class="nlabel">巻末A　画面と機能</div>
+      <div class="note">
+        <h4><span class="fn">A-1</span>受信箱：連絡を相手ごとにまとめ、急ぎから返す</h4>
+        <table class="mini">
+          <tr><th colspan="2">B社の束　どこから来ても1本に</th></tr>
+          <tr><td class="num">12/08</td><td>LINE　契約日の相談</td></tr>
+          <tr><td class="num">11/20</td><td>メール　条件の修正の依頼</td></tr>
+          <tr><td class="num">10/15</td><td>CW　決まり：押印は電子で（人が書く）</td></tr>
+          <tr><td class="num">9/10</td><td>LINE　初回の打合せ</td></tr>
+        </table>
+        <p><b>AIが覚えている経緯</b>　担当：総務部、決めるのは部長／決まり：押印は電子で／約束：12/15までに締結</p>
+        <p><b>次の返事の下書き</b>「12/15でいかがでしょうか。押印は電子で進めます。署名用のURLをお送りします。」→ 人が確かめて送る</p>
+      </div>
+      <div class="note">
+        <h4><span class="fn">A-2</span>作業箱：1件の仕事を箱にまとめて、AIと進める</h4>
+        <p>受信箱の1件で「仕事にする」を押すと箱ができ、B社の経緯と契約のノウハウが最初から入る。</p>
+        <details class="more"><summary>箱の4つの区画を見る</summary>
+          <div class="body">
+            <ul>
+              <li><b>目的と基準</b>　OK＝署名済みの契約書が戻る／期限 12/15</li>
+              <li><b>決まりと見本</b>　押印は電子で（B社）／OKの形：前回の契約書／NGの形：差し戻された版</li>
+              <li><b>材料とやること</b>　修正案.pdf　✓条件を反映　✓上長の確認　□署名用URLを送る</li>
+              <li><b>記録</b>　12/08 箱ができた／12/09 上長「この条件でよい」／12/10 B社「来週署名します」</li>
+            </ul>
+            <p>終わると、B社の経緯は更新・改善され、契約のノウハウが身につく。例は説明用です。</p>
+          </div>
+        </details>
+      </div>
+      <div class="note">
+        <h4><span class="fn">A-3</span>いつもどおりでいい</h4>
+        <p>連絡ツールもAIも、いま使っているもののまま。特別な入力もいらない。ツールやAIを替えても、溜まった経緯とノウハウはスタコレに残る。「任せます」で、勝手に送られない。データの置き場所は、会社が決める。</p>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<!-- ================= 04-05 しくみ ================= -->
+<section class="sec" id="how">
+  <div class="main">
+    <div class="kicker"><span class="no">04</span><span class="lb">しくみ</span></div>
+    <h2>レールで走り、AIを乗り分け、トークンを抑える</h2>
+    <p class="lead">車で例えると、スタコレはどの車（AI）にも付けられるカーナビ。自動運転・ハイブリッド・省エネ運行の、制御システムです。行き先と鍵（送る・決める）は、いつも人。</p>
+    <div class="three">
+      <div>
+        <div class="bn">01</div>
+        <h3>自動運転</h3>
+        <div class="eq">＝ レール</div>
+        <p>自社の決まり・やり方・経緯がレールになる。使うほど延び、慣れた仕事から、AIに任せられる。</p>
+        <div class="res">→ 答えが確かで、自社らしい</div>
+      </div>
+      <div>
+        <div class="bn">02</div>
+        <h3>ハイブリッド</h3>
+        <div class="eq">＝ AIの乗り分け</div>
+        <p>仕事ごとに、向いたAIへ回す。どのAIも、同じ会社の記憶を読む。</p>
+        <div class="chips"><span class="chip">設計・点検 → Claude Code・Codex</span><span class="chip">量の多い下書き → Gemini など</span><span class="chip">資料・画像・動画 → Genspark など</span></div>
+        <div class="res">→ 仕事ごとに、向いたAIで動く</div>
+      </div>
+      <div>
+        <div class="bn">03</div>
+        <h3>省エネ運行</h3>
+        <div class="eq">＝ 読む量の制御</div>
+        <svg class="fig" viewBox="0 0 240 96" role="img" aria-label="同じ仕事でAIが読む量。ふだんのAIは浅く読み見落とす。全部読ませるとトークンを大量に使う。スタコレは要る所だけ深く読む">
+          <text x="0" y="14" font-size="11" fill="#46524e">ふだんのAI　浅く読む → 見落とす</text>
+          <rect x="0" y="20" width="56" height="9" fill="#b9c2bf"/>
+          <text x="0" y="46" font-size="11" fill="#46524e">全部読ませる　トークンを大量に使う</text>
+          <rect x="0" y="52" width="236" height="9" fill="#b8323f"/>
+          <text x="0" y="78" font-size="11" fill="#16201d" font-weight="700">スタコレ　要る所だけ深く読む</text>
+          <rect x="0" y="84" width="120" height="9" fill="#0b7a62"/>
+        </svg>
+        <div class="res">→ 確かで、読む量が少ない</div>
+      </div>
+    </div>
+    <div class="band">レールで確かに、乗り分けで質よく、読む量の制御で安く。<em>最適なアウトプットを、最低のコストで。</em></div>
+    <p class="small">トークン＝AIが読む・書く文字の量。AIの名前は例です。棒の長さはイメージです。</p>
+  </div>
+  <aside class="notes">
+    <button class="mtoggle" type="button">くわしく：AIとのすみ分け（巻末C）</button>
+    <div class="inner">
+      <div class="nlabel">巻末C　すみ分け</div>
+      <div class="note">
+        <h4><span class="fn">C-2</span>AIは替えてよい。会社の部分は、替えずに持つ</h4>
+        <table class="mini">
+          <tr><th>AIの側</th><td>モデル（頭脳）＋ハーネス（道具・手順・点検を付ける装具）。Claude Code・Codex・ほかのAI・これからのAI。誰でも同じ・替えてよい。</td></tr>
+          <tr><th>自分の側</th><td>スタコレ（会社の記憶と決まりの置き場）。相手の経緯・業務のノウハウ・会社の決まり。会社ごとに違う・替えずに持つ。</td></tr>
+        </table>
+        <p>AIの性能は、各社が勝手に上げてくれる。差がつくのは、会社の部分だけ。</p>
+        <details class="more"><summary>よくある質問</summary>
+          <div class="body">
+            <p><b>Q. ハーネスにも記憶はある？</b><br>あります（設定やメモリー機能）。ただ、そのハーネスの中にあるので、替えると引き継げず、自社で整理・管理もしにくくなります。</p>
+            <p><b>Q. Claude Code・Codexと競う？</b><br>競いません。そこに、御社の文脈とノウハウを足します。使っているAIのまま、答えが自社のものになります。</p>
+            <p class="src">つなぐには、AIの側につなぎ口（MCPなど）が要ります。</p>
+          </div>
+        </details>
+      </div>
+      <div class="note">
+        <h4><span class="fn">C-3</span>使い分けで、AI代を抑えながら質を上げる</h4>
+        <ul>
+          <li><b>AI代が下がる</b>　量の多い作業を、単価の安いAIに回せる</li>
+          <li><b>質が上がる</b>　作業は得意なAIに任せ、設計が得意なAIが点検する</li>
+          <li><b>外れにくい</b>　どのAIも、同じ経緯と決まりを読んで動く</li>
+        </ul>
+        <p class="src">定額の契約では、利用の上限に当たりにくくなる形で効きます。</p>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<!-- ================= 06 使うほど ================= -->
+<section class="sec" id="grow">
+  <div class="main">
+    <div class="kicker"><span class="no">05</span><span class="lb">使うほど</span></div>
+    <h2>使うほど、任せられる仕事が増える</h2>
+    <p class="lead">決まりを見つけ、次に当て、外れたら直す。入れておくほど、手直しとAI代が減り、任せられる仕事が増える。</p>
+    <div class="figwrap">
+      <svg class="fig" viewBox="0 0 760 290" role="img" aria-label="初日から3か月までのイメージ。手直し・AI代の線は下がり、任せられる仕事の線は上がり、1週間と1か月の間で入れ替わる">
+        <line x1="60" y1="240" x2="740" y2="240" stroke="#16201d" stroke-width="1.5"/>
+        <g font-size="13" fill="#46524e" text-anchor="middle">
+          <text x="80" y="264">初日</text><text x="290" y="264">1週間</text><text x="500" y="264">1か月</text><text x="720" y="264">3か月</text>
+        </g>
+        <g stroke="#e3e8e6"><line x1="290" y1="30" x2="290" y2="240"/><line x1="500" y1="30" x2="500" y2="240"/><line x1="720" y1="30" x2="720" y2="240"/></g>
+        <path d="M80 50 C 250 70, 360 120, 420 140 S 640 205, 720 215" fill="none" stroke="#b8323f" stroke-width="4"/>
+        <path d="M80 220 C 250 205, 360 165, 420 140 S 640 70, 720 52" fill="none" stroke="#0b7a62" stroke-width="4"/>
+        <circle cx="420" cy="140" r="7" fill="#16201d"/>
+        <rect x="430" y="104" width="104" height="26" fill="#16201d"/><text x="482" y="122" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">入れ替わる</text>
+        <text x="100" y="40" font-size="14" font-weight="700" fill="#b8323f">手直し・AI代 ▼</text>
+        <text x="610" y="40" font-size="14" font-weight="700" fill="#0b7a62">任せられる仕事 ▲</text>
+      </svg>
+    </div>
+    <div class="band">入れておくほど、<em>手直しとAI代が減り、任せられる仕事が増える。</em></div>
+    <p class="small">線はイメージです。3か月は目安で、連絡の量で変わります。</p>
+  </div>
+  <aside class="notes">
+    <button class="mtoggle" type="button">くわしく：溜まったものの使い道（巻末D）</button>
+    <div class="inner">
+      <div class="nlabel">巻末D　溜まったものの使い道</div>
+      <div class="note">
+        <h4><span class="fn">D-1</span>業務管理と日報にも使える</h4>
+        <p>集計や報告のために、新しく入力しない。ふだんの仕事が、そのまま業務管理と日報になる。</p>
+        <table class="mini">
+          <tr><th colspan="2">日報（下書き）　12月9日 田中</th></tr>
+          <tr><td colspan="2">B社：契約日の返事を送った／D社：見積を作成して送った／明日：B社に署名用URL</td></tr>
+          <tr><th>鈴木</th><td style="color:#b8323f">A社の請求　金額の確認で3日止まっている → 声をかける</td></tr>
+        </table>
+      </div>
+      <div class="note">
+        <h4><span class="fn">D-2</span>引き継ぎと人事評価の材料にも</h4>
+        <p>担当が休んでも、代わりの人は箱と束を読むだけで、次の一手から始められる。だれが何を仕上げ、どんなノウハウを会社に残したかが、申告や記憶ではなく、記録から見える。</p>
+        <details class="more"><summary>例を見る</summary>
+          <div class="body">
+            <p><b>田中さんの3か月</b>　<span class="num">142</span>件 対応した連絡／<span class="num">38</span>件 仕上げた仕事／<span class="num">3</span>件 引き受けた箱</p>
+            <p><b>会社に足したノウハウ</b>　契約：条件の修正は、上長の確認が先／見積：官公庁は、内訳を全部つける</p>
+            <p class="src">評価を決めるのは人。スタコレは、その材料をそろえる。名前と数字は説明用の例です。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<!-- ================= 07 診断 ================= -->
+<section class="sec" id="diag">
+  <div class="main">
+    <div class="kicker"><span class="no">06</span><span class="lb">診断</span></div>
+    <h2>1週間で、2つの診断が出る</h2>
+    <p class="lead">入れておくだけ。自社の数字で、次にAIに任せる業務と、抑えられるAI代が分かる。</p>
+    <div class="flow">
+      <div><div class="d">1　初日</div><h3>入れる</h3><p>連絡ツールをつなぐ。やり取りはいつも通り。</p></div>
+      <div><div class="d">2　1週間</div><h3>ふだん通り</h3><p>経緯が、相手・案件ごとに溜まり始める。</p></div>
+      <div><div class="d">3　1週間後</div><h3>診断</h3><p>結果が、そのまま次の提案になる。</p></div>
+      <div class="diag">
+        <div class="dg"><b>自動化の診断</b><span>どの業務をAIに任せられるか</span></div>
+        <div class="dg" style="background:#0b7a62"><b>AI代の診断</b><span>どこまで下げられるか</span></div>
+      </div>
+    </div>
+    <div class="band">例え話ではなく、<em>自社の数字で「何を任せ、どこを抑えるか」が分かる。</em></div>
+  </div>
+  <aside class="notes">
+    <button class="mtoggle" type="button">くわしく：診断の中身（巻末E）</button>
+    <div class="inner">
+      <div class="nlabel">巻末E　導入と診断</div>
+      <div class="note">
+        <h4><span class="fn">E-1</span>業務ごとに、AIに任せられる度合いを0〜100で出す</h4>
+        <table class="mini">
+          <colgroup><col style="width:30%"><col style="width:56%"><col style="width:14%"></colgroup><tr><th>業務</th><th colspan="2">ある会社の1週間後</th></tr>
+          <tr><td>連絡・返信</td><td><div style="height:8px;width:70%;background:#0b7a62"></div></td><td class="r num">70</td></tr>
+          <tr><td>見積</td><td><div style="height:8px;width:55%;background:#0b7a62"></div></td><td class="r num">55</td></tr>
+          <tr><td>契約</td><td><div style="height:8px;width:40%;background:#b8323f"></div></td><td class="r num">40</td></tr>
+          <tr><td>請求</td><td><div style="height:8px;width:25%;background:#0b7a62"></div></td><td class="r num">25</td></tr>
+          <tr><td>採用</td><td><div style="height:8px;width:10%;background:#0b7a62"></div></td><td class="r num">10</td></tr>
+        </table>
+        <p>0＝毎回、人が一から。100＝AIに任せ、人は確かめて決めるだけ。業務の分け方は会社ごと。全体で1つの点数にはしない。数字は例です。</p>
+      </div>
+      <div class="note">
+        <h4><span class="fn">E-2</span>作業ごとにトークンを分けて見て、抑え方を決める</h4>
+        <ul>
+          <li><b>要る所だけ読む</b>　経緯とノウハウの束があるので、探し回らない</li>
+          <li><b>記録は要点だけ残す</b>　会話の本文は保管し、AIには要点を渡す</li>
+          <li><b>業務に合わせて、AIと深さを選ぶ</b>　溜まって任せられる業務ほど、単価の安いAI・浅い考え方で足りる</li>
+        </ul>
+        <details class="more"><summary>診断で見るもの</summary>
+          <div class="body">
+            <ul><li>どの業務に、どれだけ連絡と作業があるか</li><li>AIに任せた所と、人が直した所</li><li>経緯とノウハウが、どこまで溜まっているか</li><li>使ったAIの種類・考える深さ・読んだ量</li></ul>
+            <p class="src">入れる前と後のAI代を、同じ作業で比べて見せます。下がる割合は、入れる前後を測ってお示しします。診断の項目は、提供までに変わることがあります。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<!-- ================= 08 はじめ方 ================= -->
+<section class="sec" id="price">
+  <div class="main">
+    <div class="kicker"><span class="no">07</span><span class="lb">はじめ方</span></div>
+    <h2>スタコレの費用は、2つから選ぶ</h2>
+    <p class="lead">無料で、ひとりで試せる。不安なら、一緒に。</p>
+    <div class="price">
+      <div class="plan">
+        <div class="pn">自走モデル</div>
+        <div class="pv">無料</div>
+        <div class="when">2027年1月から</div>
+        <ul>
+          <li>本体は無料・自己責任（自社での利用に限る）</li>
+          <li>自社で運用。サーバー代は自社で契約</li>
+        </ul>
+      </div>
+      <div class="plan saas">
+        <div class="pn">SaaSモデル</div>
+        <div class="pv"><span class="num">月1万円</span><small>〜</small></div>
+        <div class="when">2027年2月から・つないだアカウントの人数で決まる</div>
+        <div class="figwrap">
+          <table class="tiers">
+            <tr><th>〜10名</th><th>〜20名</th><th>〜50名</th><th>〜100名</th><th>100名超</th></tr>
+            <tr><td>1万円</td><td>2万円</td><td>3万円</td><td>8万円</td><td style="font-size:15px">お見積り</td></tr>
+          </table>
+        </div>
+        <ul>
+          <li>50名を超えると、10名ごとに＋1万円</li>
+          <li>運用はスタコレが受け持つ。サーバー代込み</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small">金額は税別。AI代は別（使った分だけ）。</p>
+  </div>
+  <aside class="notes">
+    <button class="mtoggle" type="button">くわしく：守りと運用の分担（巻末F・G）</button>
+    <div class="inner">
+      <div class="nlabel">巻末F　セキュリティと運用の分担</div>
+      <div class="note">
+        <h4><span class="fn">F-1</span>最初から入っている守り（無料でも外さない）</h4>
+        <ul>
+          <li>送るのは人。AIが書いた文は、人が押すまで出ない（あいさつ・受付は自動）</li>
+          <li>ほかのお客様へ送った文面を、手本にしない（最初はこの設定）</li>
+          <li>ログインの守り。パスワード自体は保存しない</li>
+          <li>主な設定は、AI用の鍵では変えられない</li>
+        </ul>
+        <p class="src">「データが社外に出ない」わけではありません。届いた連絡は、読みと下書きのために、Cloudflareと選んだ各社のAIで処理されます。</p>
+      </div>
+      <div class="note">
+        <h4><span class="fn">F-2</span>自走とSaaSで、運用の分担が違う</h4>
+        <table class="mini">
+          <tr><th></th><th>自走</th><th>SaaS</th></tr>
+          <tr><td>置き場所</td><td>自分のCloudflareに立てる</td><td>こちらで用意・運用</td></tr>
+          <tr><td>更新・手当て</td><td>自分で当てる</td><td>こちらで当てる</td></tr>
+          <tr><td>鍵・バックアップ</td><td>自己責任</td><td>こちらが受け持つ</td></tr>
+        </table>
+        <p class="src">SaaSのオプション（ご相談・別見積）：自社サーバーで構築／社外に出さない処理・組織の権限。</p>
+      </div>
+      <div class="nlabel" style="margin-top:18px">巻末G　広がり方の設計</div>
+      <div class="note">
+        <h4><span class="fn">G-1</span>自分で作るも、一緒に作るも、任せて回すもよし</h4>
+        <table class="mini">
+          <tr><th>自走</th><td>自分で構築・改良。守りも含めて自己責任。無料</td></tr>
+          <tr><th>伴走</th><td>環境から一緒に構築。自社の形に改良。ご相談</td></tr>
+          <tr><th>SaaS</th><td>ホスティングはこちらで。月1万円〜</td></tr>
+        </table>
+        <p>どのモデルも、本体は同じ。違うのは、どこまで自社で回すか。</p>
+        <details class="more"><summary>SaaL・ライセンス・ギミック</summary>
+          <div class="body">
+            <p><b>SaaL（Software as a License）</b>　SaaSを包み、ノウハウの数だけ増やす。パートナーが自社のノウハウを載せたSaaSを届け、多様になる。</p>
+            <p><b>ライセンス</b>　自社で使うのは、利用条件の範囲で自由。他社に使う・他社にコンサルするときは、ライセンス契約を結び、代理店・パートナーになれる。</p>
+            <p><b>ギミックとマーケット</b>　本体は小さいまま。ほかのSaaSとつなぐ・AIの機能を応用する・公式のオプション、を必要な分だけ足す。良いものはマーケットで会社を越えて広がる。</p>
+            <p class="src">特許・商標は、いずれも出願中です。ライセンス契約・開発の条件は、個別にご相談ください。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<!-- ================= 09 漫画と公式LINE ================= -->
+<section class="sec closing" id="start">
+  <div class="main">
+    <div class="kicker"><span class="no">08</span><span class="lb">漫画と公式LINE</span></div>
+    <h2>漫画で読む、スタコレのある毎日</h2>
+    <div class="manga">
+      <a href="https://mgomita-ui.github.io/korehoshi-site/manga/shacho/" target="_blank" rel="noopener"><span class="who">経営者向け</span><b>会社のやり方は、残る。</b><span class="rd">読む →</span></a>
+      <a href="https://mgomita-ui.github.io/korehoshi-site/manga/ore/" target="_blank" rel="noopener"><span class="who">フリーランス向け</span><b>全部、俺がやります。</b><span class="rd">読む →</span></a>
+      <a href="https://mgomita-ui.github.io/korehoshi-site/manga/jimu/" target="_blank" rel="noopener"><span class="who">一般事務の方向け</span><b>今日は、早く帰れる。</b><span class="rd">読む →</span></a>
+      <a href="https://kasoku-art-preview.m-gomita.workers.dev/read/" target="_blank" rel="noopener"><span class="who">このままAIが進展していったら</span><b>加速の結末</b><span class="rd">読む →</span></a>
+      <a href="https://gensoku-manga.m-gomita.workers.dev/" target="_blank" rel="noopener"><span class="who">AIの進展が一定の水準で止まったら</span><b>減速の結末</b><span class="rd">読む →</span></a>
+    </div>
+    <div class="final">
+      <h3>まずは公式LINEで、一言どうぞ</h3>
+      <p>AI対応不全から人類を救う。まずは公式LINEから。</p>
+      <div class="ctas">
+        <a class="btn pri" href="https://line.me/R/ti/p/@792rwave" target="_blank" rel="noopener">公式LINEに登録する</a>
+        <a class="btn sec" href="#price">費用をもう一度見る</a>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <button class="mtoggle" type="button">くわしく：導入後の進め方（巻末E）</button>
+    <div class="inner">
+      <div class="nlabel">巻末E　導入後の進め方</div>
+      <div class="note">
+        <h4><span class="fn">E-3</span>入れたら、1週間で分かり、3か月で任せられる</h4>
+        <table class="mini">
+          <tr><td class="num">初日</td><td>入れる。連絡ツールをつなぐ</td></tr>
+          <tr><td class="num">1週間</td><td>ふだん通り。経緯が溜まり始める</td></tr>
+          <tr><td class="num">1週間後</td><td>診断 → 改善の提案</td></tr>
+          <tr><td class="num">〜3か月</td><td>任せる仕事を増やし、AIの使い方を最適に</td></tr>
+        </table>
+        <p>まず無料で、ひとりで試せる。設定が不安なら、一緒に入れられます。3か月は目安です。連絡の量で変わります。</p>
+      </div>
+    </div>
+  </aside>
+</section>
+
+</div>
+
+<footer>
+  STAKORE（スタコレ）｜手直しが激減する、ブーストメモリー。<br>
+  特許・商標は出願中です。例に出てくる会社・人・画面のデータは、すべて架空です。AIの名前は例です。金額は税別、AI代は別です。
+</footer>
+
+<script>
+(function(){
+  var boxes=document.querySelectorAll('#chk input');
+  var cnt=document.getElementById('cnt');
+  function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++});cnt.textContent=n;}
+  boxes.forEach(function(b){b.addEventListener('change',upd)});
+  document.querySelectorAll('.mtoggle').forEach(function(btn){
+    btn.addEventListener('click',function(){btn.parentElement.classList.toggle('open');});
+  });
+})();
+</script>
+</body>
+</html>

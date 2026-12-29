@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>スタコレ｜本物の受信箱を体験</title>
-<meta name="description" content="職種を選ぶと、本物の受信箱を30分お貸しします。登録なし。中身はすべて架空のデータで、だれにも何も送られません。">
+<title>スタコレ｜デモ</title>
+<meta name="description" content="同じ1通の返事を、いつものやり方とスタコレでくらべる2分のデモ。登録なし。中身はすべて架空のデータです。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/site.css?v=20261129p">
@@ -59,6 +59,16 @@
 .w{padding:0 16px}
 @media(min-width:700px){.w{padding:0 24px}}
 </style>
+<style>
+.two{display:block;max-width:420px;margin:18px auto 0;border-radius:20px;overflow:hidden;background:#0B2A5B;box-shadow:0 14px 34px rgba(11,42,91,.22);text-decoration:none}
+.two img{display:block;width:100%;height:auto}
+.twb{display:block;margin:0;padding:18px 16px;background:#FFC61A;color:#0B2A5B;text-align:center}
+.twb b{display:block;font-size:21px;letter-spacing:.04em}.twb small{display:block;margin-top:2px;font-size:14px}
+.twn{text-align:center;font-size:13px;color:#5b6472;margin:8px 0 12px}
+.role{display:flex;flex-direction:column}.role .st{margin-top:auto}
+.jb{margin:64px auto 22px;padding-top:40px;border-top:1px solid #d9e2ec;text-align:center;scroll-margin-top:80px}
+.jb h2{font-size:24px;margin:0 0 10px}.jb p{max-width:34em;margin:0 auto;line-height:1.9;text-wrap:pretty}
+</style>
 </head>
 <body>
 
@@ -69,25 +79,35 @@
 
 <main>
 <section class="tk"><div class="w">
-  <div class="kk">本物で体験</div>
-  <h1>あなたの仕事で、<br>スタコレを動かしてみる。</h1>
-  <p class="lead">職種を選ぶと、本物の受信箱を<b>30分</b>お貸しします。登録は要りません。<br>中身は架空のデータで、どこにも何も送られません。</p>
+  <div class="kk">2分のデモ</div>
+  <h1>返事を出す操作が、<br>22回から、6回に。</h1>
+  <p class="twn">データは架空、回数はこのデモの例での目安です。</p>
+  <p class="lead">スタコレは、会社の経緯と決まりを<br>AIに覚えさせる道具です。</p>
+  <a class="two" href="2fun.html">
+    <img src="img/2fun.png" alt="デモの画面。押す場所に「ここを押す」と出る" width="780" height="560">
+    <span class="twb"><b>デモをはじめる</b><small>光る所を押して見るだけ・登録なし</small></span>
+  </a>
+
+  <div class="jb" id="jibun">
+    <div class="kk">30分の体験</div>
+    <h2>本物の画面を、自分で触る</h2>
+    <p>職種を選ぶと、本物の受信箱を<b>30分</b>お貸しします。最初にやることは、画面が案内します。中身は架空で、どこにも送られません。</p>
+  </div>
 
   <div class="roles" id="roles">
     <button class="role main" data-role="営業" type="button">
-      <span class="tagl">おすすめ</span>
-      <span class="nm">営業</span>
-      <span class="ds">お客様からの見積・日程・値下げの相談に、過去のやりとりを踏まえた返事の下書きを作って、確かめて送る流れを体験します。</span>
+            <span class="nm">営業</span>
+      <span class="ds">「前回と同じ条件で、2台追加」の見積もり依頼に返事をします。</span>
       <span class="st"><span class="badge" data-badge>空きを確認中</span>体験をはじめる</span>
     </button>
     <button class="role" data-role="経理" type="button">
       <span class="nm">経理</span>
-      <span class="ds">請求・支払い・領収書の問い合わせに、記録をもとに返事を作って、期日の約束まで拾います。</span>
+      <span class="ds">「先日お願いした形で」の支払い相談に<span style="white-space:nowrap">返事をします。</span></span>
       <span class="st"><span class="badge" data-badge>空きを確認中</span>体験をはじめる</span>
     </button>
     <button class="role" data-role="総務" type="button">
       <span class="nm">総務</span>
-      <span class="ds">社内外の手続き・問い合わせの連絡を、AIが先に読んで、返す順番と下書きまで整えます。</span>
+      <span class="ds">「前と同じモニターをもう1台」の相談に返事をします。</span>
       <span class="st"><span class="badge" data-badge>空きを確認中</span>体験をはじめる</span>
     </button>
   </div>
@@ -102,8 +122,8 @@
 </div></section>
 
 <section class="soft ct" id="contact"><div class="w">
-  <h2>自分の仕事で試したい方へ</h2>
-  <p>会社で使う版（2027年2月〜の予定）で、自社のLINE公式・チャットワーク・メールにつないで使いたい方は、公式LINEでご相談ください。クラファン版のお試し版はありません。</p>
+  <h2>自分の会社で使いたい方へ</h2>
+  <p>会社で使う版（2027年2月〜の予定）で、自社のLINE公式・チャットワーク・メールにつないで使いたい方は、公式LINEでご相談ください。</p>
   <a class="btn" href="https://line.me/R/ti/p/@792rwave">公式LINEで相談する</a>
 </div></section>
 </main>

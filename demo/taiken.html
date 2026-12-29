@@ -67,6 +67,7 @@
 .twn{text-align:center;font-size:13px;color:#5b6472;margin:8px 0 12px}
 .role{display:flex;flex-direction:column}.role .st{margin-top:auto}
 .jb{margin:64px auto 22px;padding-top:40px;border-top:1px solid #d9e2ec;text-align:center;scroll-margin-top:80px}
+.jb .btn.go{margin-top:20px;min-width:260px;justify-content:center}.twn2{font-size:13px;color:#5b6472;margin:12px auto 0!important}.jb.s{margin-top:56px}.jb.s h2{font-size:20px}
 .jb h2{font-size:24px;margin:0 0 10px}.jb p{max-width:34em;margin:0 auto;line-height:1.9;text-wrap:pretty}
 </style>
 </head>
@@ -89,9 +90,16 @@
   </a>
 
   <div class="jb" id="jibun">
-    <div class="kk">30分の体験</div>
-    <h2>本物の画面を、自分で触る</h2>
-    <p>職種を選ぶと、本物の受信箱を<b>30分</b>お貸しします。最初にやることは、画面が案内します。中身は架空で、どこにも送られません。</p>
+    <div class="kk">触ってみる</div>
+    <h2>朝の連絡を、自分でさばく</h2>
+    <p>職種を選ぶと、届いた連絡が並びます。<br>返事を頼んで、確かめて、送るまで。</p>
+    <a class="btn go" id="tryGo" href="sp.html">触ってみる</a>
+    <p class="twn2">登録なし・架空のデータ・どこにも送られません</p>
+  </div>
+
+  <div class="jb s" id="honmono">
+    <h2>本物の受信箱も借りられます</h2>
+    <p>本物の受信箱を<b>30分</b>お貸しします。</p>
   </div>
 
   <div class="roles" id="roles">
@@ -134,6 +142,8 @@
 </div></footer>
 
 <script>
+// パソコンではパソコン版の体験を開く
+if (window.matchMedia("(min-width:900px)").matches) document.getElementById("tryGo").href = "pc.html";
 (function () {
   // 貸し出しの受付（Worker korehoshi-taiken）。変えるときはここだけ
   var API = "https://korehoshi-taiken.m-gomita.workers.dev";
